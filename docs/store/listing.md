@@ -31,15 +31,18 @@ Free, with no ads and no account. Your places stay on your phone.
 
 SOURCES
 Every item links to its official source:
-- Gazettes: Department of Government Printing, documents.gov.lk
-- Fuel prices: Ceylon Petroleum Corporation, ceypetco.gov.lk
-- Exchange rates and market prices: Central Bank of Sri Lanka, cbsl.gov.lk
-- Wholesale prices: HARTI, harti.gov.lk
-- Exam notices: Department of Examinations, doenets.lk
-- Government jobs: Public Service Commission, psc.gov.lk
-- Power cuts: the CEB's EDLCare, edlcare.edl.lk
-- LP gas: Litro Gas, litrogas.com, and Laugfs Gas, laugfsgas.lk
+- Gazettes: Department of Government Printing, https://documents.gov.lk
+- Fuel prices: Ceylon Petroleum Corporation, https://ceypetco.gov.lk
+- Exchange rates and market prices: Central Bank of Sri Lanka, https://www.cbsl.lk/eresearch/
+- Wholesale prices: Hector Kobbekaduwa Agrarian Research and Training Institute (HARTI)
+- Exam notices: Department of Examinations, https://www.doenets.lk
+- Government jobs: the weekly Gazette (above) and the Public Service Commission
+- Power cuts: the CEB's EDLCare, https://edlcare.edl.lk
+- LP gas: Litro Gas, https://www.litrogas.com
+- LP gas: Laugfs Gas, https://www.laugfsgas.lk
 - Public holidays: Google's public Sri Lanka holiday calendar
+
+The sites of HARTI and the Public Service Commission, and the Central Bank's main site, open only from within Sri Lanka, so they are named here without links.
 
 Lanka Radar is an independent app by ShipKnot. It is not affiliated with or endorsed by the Government of Sri Lanka or any of these sources.
 ```
