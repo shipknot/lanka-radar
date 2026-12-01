@@ -4721,10 +4721,12 @@
   "2514/31": {
     "files": {
       "si": "extra-gazette-content/PG 8152 (S)_1795251671.pdf",
-      "en": "extra-gazette-content/PG 8152 - I (I) (E) Special Commodity Levy. Act, No.48 of 2007_1795251678.pdf"
+      "en": "extra-gazette-content/PG 8152 - I (I) (E) Special Commodity Levy. Act, No.48 of 2007_1795251678.pdf",
+      "ta": "extra-gazette-content/PG 8152 (T)_1796125368.pdf"
     },
     "reader": 6,
-    "title_en": "SPECIAL COMMODITY LEVY ACT, No. 48 OF 2007 Order under Section 2"
+    "title_en": "SPECIAL COMMODITY LEVY ACT, No. 48 OF 2007 Order under Section 2",
+    "title_ta": "2007 ஆம் ஆண்டின் 48 ஆம் இலக்க விசேட வியாபாரப் பண்ட அறவீட்டுச் சட்டத்தின்"
   },
   "2513/03": {
     "files": {
@@ -4832,5 +4834,15 @@
     },
     "reader": 6,
     "title_en": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Revocation of Order under Section 4(1)"
+  },
+  "2517/05": {
+    "files": {
+      "si": "extra-gazette-content/PG 8190 (S)_1796125468.pdf",
+      "ta": "extra-gazette-content/PG 8190 (T)_1796125475.pdf",
+      "en": "extra-gazette-content/PG 8190 (E)_1796125484.pdf"
+    },
+    "reader": 6,
+    "title_en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE YATIYANTHOTA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
+    "title_ta": "(262 ஆம் அத்தியாயமான) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் யட்டியந்தோட்டை பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
   }
 }

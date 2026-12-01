@@ -1,0 +1,25 @@
+{
+  "id": "weekly-2516-74dcd1c5",
+  "source": "weekly",
+  "topic": "exams",
+  "issuer": "Ministry of Public Administration, Provincial Councils and Local Government",
+  "headline": {
+    "en": "Third Efficiency Bar Examination for Grade I Officers of the Sri Lanka Grama Niladhari Service-2026",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-11-20",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(20.11.2026)%20-%20Press_1796125562.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20Part%20I-II%20A%20(S)%20press_1796023551.pdf"
+  },
+  "data": {
+    "week": "2026-11-20",
+    "section": "exams",
+    "page": 21,
+    "number": "2516"
+  },
+  "alert": false
+}

@@ -1,0 +1,26 @@
+{
+  "id": "weekly-2516-2d7ccfdc",
+  "source": "weekly",
+  "topic": "jobs",
+  "issuer": "Registrar General's Department",
+  "headline": {
+    "en": "Recruitment to Grade III of the Primary Semi- Skilled Service Category (Book Binder) Post",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-11-20",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(20.11.2026)%20-%20Press_1796125562.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20Part%20I-II%20A%20(S)%20press_1796023551.pdf"
+  },
+  "data": {
+    "week": "2026-11-20",
+    "section": "vacancies",
+    "page": 4,
+    "number": "2516",
+    "closes": "2026-12-11"
+  },
+  "alert": false
+}

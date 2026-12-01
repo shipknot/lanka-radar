@@ -786,6 +786,45 @@
         "weekly-2515-f5cd1672",
         "weekly-2515-9f3092de"
       ]
+    },
+    "2026-11-20": {
+      "file": "gazette-content/I-II(A) - (E) (20.11.2026) - Press_1796125562.pdf",
+      "reader": 1,
+      "number": "2516",
+      "notices": [
+        {
+          "section": "vacancies",
+          "title": "Recruitment to Grade III of the Primary Semi- Skilled Service Category (Book Binder) Post",
+          "page": 4,
+          "issuer": "Registrar General's Department",
+          "closes": "2026-12-11"
+        },
+        {
+          "section": "vacancies",
+          "title": "Recruitment on open basis to the posts in Primary Level Semi-skilled Service Category fallen vacant in the Irrigation Department - 2026",
+          "page": 9,
+          "issuer": "Ministry of Agriculture, Livestock, Land and Irrigation",
+          "closes": "2026-11-30"
+        },
+        {
+          "section": "vacancies",
+          "title": "Recruitment on open basis to the Post of Hydrological Survey Labourer (III) in Primary Level Semi- skilled Service Category in the Irrigation Department - 2026",
+          "page": 12,
+          "closes": "2026-12-21"
+        },
+        {
+          "section": "exams",
+          "title": "Third Efficiency Bar Examination for Grade I Officers of the Sri Lanka Grama Niladhari Service-2026",
+          "page": 21,
+          "issuer": "Ministry of Public Administration, Provincial Councils and Local Government"
+        }
+      ],
+      "items": [
+        "weekly-2516-2d7ccfdc",
+        "weekly-2516-e3646b34",
+        "weekly-2516-d1986043",
+        "weekly-2516-74dcd1c5"
+      ]
     }
   }
 }
