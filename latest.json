@@ -141,7 +141,7 @@
       "issuer": "Election Commission",
       "headline": {
         "en": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Welikanda Pradeshiya Sabha",
-        "ta": null
+        "ta": "உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் (262 ஆம் அத்தியாயம்) 10அ(1)(அ) ஆம் பிரிவின் கீழான அறிவித்தல் வெலிகந்த பிரதேச சபை"
       },
       "keyNumbers": [],
       "published": "2026-11-20",
@@ -149,14 +149,16 @@
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208175%20(E)_1795761878.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208175%20(S)_1795761870.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208175%20(S)_1795761870.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208175%20(T)%20IV(B)%2010%C3%A0%C2%AE%C2%85(1)(%C3%A0%C2%AE%C2%85)_1796201253.pdf"
       },
       "data": {
         "number": "2515/34",
         "group": "elections",
         "languages": [
           "en",
-          "si"
+          "si",
+          "ta"
         ],
         "title": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Welikanda Pradeshiya Sabha"
       },
