@@ -4863,16 +4863,20 @@
   },
   "2516/20": {
     "files": {
-      "si": "extra-gazette-content/PG 8185 (S)_1796213208.pdf"
+      "si": "extra-gazette-content/PG 8185 (S)_1796213208.pdf",
+      "ta": "extra-gazette-content/PG 8185 (T)_1796299841.pdf"
     },
-    "reader": 6
+    "reader": 6,
+    "title_ta": "உள்ளூராட்சித் திணைக்களம் - வடமாகாணம் 2012 ஆம் ஆண்டின் 22 ஆம் இலக்க உள்ளூர் அதிகார சபைகள் தேர்தல்கள் (திருத்தச்) சட்டம் 66(எ) பிரிவின் கீழான அறிவித்தல்"
   },
   "2515/36": {
     "files": {
+      "ta": "extra-gazette-content/PG 8177  (T)_1796299806.pdf",
       "si": "extra-gazette-content/PG 8177 (S)_1796213153.pdf",
       "en": "extra-gazette-content/PG 8177 (E)_1796213160.pdf"
     },
     "reader": 6,
-    "title_en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MANMUNAI SOUTH AND ERUVIL PATTU PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+    "title_en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MANMUNAI SOUTH AND ERUVIL PATTU PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
+    "title_ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் மண்முனை தெற்கு மற்றும் எருவில்பற்று பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
   }
 }

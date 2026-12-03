@@ -5,20 +5,22 @@
   "issuer": "Election Commission",
   "headline": {
     "en": "Election Commission",
-    "ta": null
+    "ta": "உள்ளூராட்சித் திணைக்களம் - வடமாகாணம் 2012 ஆம் ஆண்டின் 22 ஆம் இலக்க உள்ளூர் அதிகார சபைகள் தேர்தல்கள் (திருத்தச்) சட்டம் 66(எ) பிரிவின் கீழான அறிவித்தல்"
   },
   "keyNumbers": [],
   "published": "2026-11-25",
   "effective": null,
   "links": {
     "page": "https://documents.gov.lk/web/extra_gazettes",
-    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208185%20(S)_1796213208.pdf"
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208185%20(S)_1796213208.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208185%20(T)_1796299841.pdf"
   },
   "data": {
     "number": "2516/20",
     "group": "elections",
     "languages": [
-      "si"
+      "si",
+      "ta"
     ]
   },
   "alert": true
