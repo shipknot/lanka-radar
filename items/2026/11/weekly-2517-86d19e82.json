@@ -1,0 +1,26 @@
+{
+  "id": "weekly-2517-86d19e82",
+  "source": "weekly",
+  "topic": "jobs",
+  "issuer": "Inland Revenue Department",
+  "headline": {
+    "en": "Recruitment on contract basis to the post of Bungalow Keeper in the Primary Semi Skilled Service Category 2026 - Nuwara Eliya Circuit Bungalow",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-11-27",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(27.11.2026)%20-%20Press%20(E)_1796377539.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.27%20Part%20I-II%20A%20(S)%20tem._1796037815.pdf"
+  },
+  "data": {
+    "week": "2026-11-27",
+    "section": "vacancies",
+    "page": 6,
+    "number": "2517",
+    "closes": "2026-12-18"
+  },
+  "alert": false
+}

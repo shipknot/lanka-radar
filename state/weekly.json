@@ -825,6 +825,51 @@
         "weekly-2516-d1986043",
         "weekly-2516-74dcd1c5"
       ]
+    },
+    "2026-11-27": {
+      "file": "gazette-content/I-II(A) - (27.11.2026) - Press (E)_1796377539.pdf",
+      "reader": 1,
+      "number": "2517",
+      "notices": [
+        {
+          "section": "vacancies",
+          "title": "Recruitment to Grade III of the Office Employees' Service in the Combined Service",
+          "page": 4,
+          "issuer": "Ministry of Ports and Civil Aviation",
+          "closes": "2026-12-12"
+        },
+        {
+          "section": "vacancies",
+          "title": "Recruitment on contract basis to the post of Bungalow Keeper in the Primary Semi Skilled Service Category 2026 - Nuwara Eliya Circuit Bungalow",
+          "page": 6,
+          "issuer": "Inland Revenue Department",
+          "closes": "2026-12-18"
+        },
+        {
+          "section": "vacancies",
+          "title": "Recruitment to the Post of Bungalow Keeper in the Primary Semi Skilled Service Category of the Inland Revenue Department on Contract Basis",
+          "page": 9
+        },
+        {
+          "section": "exams",
+          "title": "Efficiency Bar Examinations for Officers in Grade III of Class 1, Grade II of Class 1 and Grade I of Class 1 of Sri Lanka Information and Communication Technology Service - 2026",
+          "page": 11,
+          "issuer": "Ministry of Public Administration, Provincial Councils and Local Government"
+        },
+        {
+          "section": "exams",
+          "title": "Efficiency Bar Examinations for Officers in Grade III of Class 3, Grade II of Class 3, Grade I of Class 3, Grade II of Class 2 and Grade I of Class 2 of Sri Lanka Information and Communication Technology Service - 2026",
+          "page": 16,
+          "issuer": "Ministry of Public Administration, Provincial Councils and Local Government"
+        }
+      ],
+      "items": [
+        "weekly-2517-62a8e131",
+        "weekly-2517-86d19e82",
+        "weekly-2517-7b8675d3",
+        "weekly-2517-b80a93fc",
+        "weekly-2517-0fb6e4b1"
+      ]
     }
   }
 }
