@@ -2,6 +2,11 @@
   "schema": 1,
   "months": [
     {
+      "month": "2026-12",
+      "count": 1,
+      "hash": "083e0d4e7d254980"
+    },
+    {
       "month": "2026-11",
       "count": 74,
       "hash": "74cb1d3ecf167c76"

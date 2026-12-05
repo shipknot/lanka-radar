@@ -2,6 +2,36 @@
   "schema": 1,
   "items": [
     {
+      "id": "gazette-2517-48",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Department of Census and Statistics",
+      "headline": {
+        "en": "Department of Census and Statistics - The Census Ordinance (Chapter 143) Order under Section 2",
+        "ta": "தொகைமதிப்புக் கட்டளைச் சட்டம் (அத்தியாயம் 143) 2 ஆம் பிரிவின் கீழ் பிறப்பிக்கப்படும் கட்டளை"
+      },
+      "keyNumbers": [],
+      "published": "2026-12-03",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048676%20-%20Census%20Ordinance_1796468902.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048676%20(S)_1796468893.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048676%20(T)%20I-I_1796468912.pdf"
+      },
+      "data": {
+        "number": "2517/48",
+        "group": "prices-taxes",
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "THE CENSUS ORDINANCE (CHAPTER 143)"
+      },
+      "alert": true
+    },
+    {
       "id": "gazette-2517-05",
       "source": "gazettes",
       "topic": "gazettes",
@@ -6225,31 +6255,6 @@
           "ta"
         ],
         "title": "IMPORTS AND EXPORTS (CONTROL) ACT, No. 1 OF 1969"
-      },
-      "alert": true
-    },
-    {
-      "id": "gazette-2508-15",
-      "source": "gazettes",
-      "topic": "gazettes",
-      "issuer": "Ministry of Labour",
-      "headline": {
-        "en": "Ministry of Labour",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-09-30",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48054(S)(C)%20%20%5BI%20-%20I%5D%20%20-%20131%20%5BIndustrial%20Disputes%5D%20MA_1791608862.pdf"
-      },
-      "data": {
-        "number": "2508/15",
-        "group": "labour",
-        "languages": [
-          "si"
-        ]
       },
       "alert": true
     }
