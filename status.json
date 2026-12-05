@@ -1,46 +1,46 @@
 {
   "schema": 1,
-  "checked": "2026-12-04T23:11:28Z",
+  "checked": "2026-12-05T00:11:57Z",
   "sources": {
     "holidays": {
-      "lastRun": "2026-12-04T23:11:28Z",
-      "lastSuccess": "2026-12-04T23:11:28Z",
+      "lastRun": "2026-12-05T00:11:57Z",
+      "lastSuccess": "2026-12-05T00:11:57Z",
       "lastError": null,
       "failures": 0
     },
     "rates": {
-      "lastRun": "2026-12-04T23:11:28Z",
-      "lastSuccess": "2026-12-04T23:11:28Z",
+      "lastRun": "2026-12-05T00:11:57Z",
+      "lastSuccess": "2026-12-05T00:11:57Z",
       "lastError": null,
       "failures": 0
     },
     "gazettes": {
-      "lastRun": "2026-12-04T23:11:28Z",
-      "lastSuccess": "2026-12-04T23:11:28Z",
+      "lastRun": "2026-12-05T00:11:57Z",
+      "lastSuccess": "2026-12-05T00:11:57Z",
       "lastError": null,
       "failures": 0
     },
     "exams": {
-      "lastRun": "2026-12-04T23:11:28Z",
-      "lastSuccess": "2026-12-04T23:11:28Z",
+      "lastRun": "2026-12-05T00:11:57Z",
+      "lastSuccess": "2026-12-05T00:11:57Z",
       "lastError": null,
       "failures": 0
     },
     "gas": {
-      "lastRun": "2026-12-04T23:11:28Z",
-      "lastSuccess": "2026-12-04T23:11:28Z",
+      "lastRun": "2026-12-05T00:11:57Z",
+      "lastSuccess": "2026-12-05T00:11:57Z",
       "lastError": null,
       "failures": 0
     },
     "weekly": {
-      "lastRun": "2026-12-04T23:11:28Z",
-      "lastSuccess": "2026-12-04T23:11:28Z",
+      "lastRun": "2026-12-05T00:11:57Z",
+      "lastSuccess": "2026-12-05T00:11:57Z",
       "lastError": null,
       "failures": 0
     },
     "laugfs": {
-      "lastRun": "2026-12-04T23:11:28Z",
-      "lastSuccess": "2026-12-04T23:11:28Z",
+      "lastRun": "2026-12-05T00:11:57Z",
+      "lastSuccess": "2026-12-05T00:11:57Z",
       "lastError": null,
       "failures": 0
     }
