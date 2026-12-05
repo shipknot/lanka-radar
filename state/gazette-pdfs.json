@@ -4899,5 +4899,21 @@
     "unknown_glyphs": [
       8097
     ]
+  },
+  "2516/28": {
+    "files": {
+      "si": "extra-gazette-content/PG 8179 (S)_1796461758.pdf",
+      "en": "extra-gazette-content/PG 8179 (E)_1796461765.pdf"
+    },
+    "reader": 6,
+    "title_en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MANNAR PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+  },
+  "2515/33": {
+    "files": {
+      "si": "extra-gazette-content/PG 8174 (S)_1796461722.pdf",
+      "en": "extra-gazette-content/PG 8174 (E)_1796461730.pdf"
+    },
+    "reader": 6,
+    "title_en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE WALIKAMAM EAST PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
   }
 }
