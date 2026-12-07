@@ -190,6 +190,34 @@
       "alert": false
     },
     {
+      "id": "gazette-2516-40",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Ministry of Labour",
+      "headline": {
+        "en": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Order under Section 4(1)",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-27",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48591(E)(C)%20%20%5BI%20-%20I%5D_1796639027.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48591(S)(C)%20%20%5BI%20-%20I%5D_1796639019.pdf"
+      },
+      "data": {
+        "number": "2516/40",
+        "group": "labour",
+        "languages": [
+          "en",
+          "si"
+        ],
+        "title": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Order under Section 4(1)"
+      },
+      "alert": true
+    },
+    {
       "id": "gazette-2516-29",
       "source": "gazettes",
       "topic": "gazettes",
@@ -270,6 +298,31 @@
         "languages": [
           "si",
           "ta"
+        ]
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2516-09",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Ministry of Labour",
+      "headline": {
+        "en": "Ministry of Labour",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-23",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48568(S)(C)%20%20%5BI%20-%20I%5D_1796638907.pdf"
+      },
+      "data": {
+        "number": "2516/09",
+        "group": "labour",
+        "languages": [
+          "si"
         ]
       },
       "alert": true

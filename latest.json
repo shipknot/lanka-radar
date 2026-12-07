@@ -219,6 +219,34 @@
       "alert": false
     },
     {
+      "id": "gazette-2516-40",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Ministry of Labour",
+      "headline": {
+        "en": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Order under Section 4(1)",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-27",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48591(E)(C)%20%20%5BI%20-%20I%5D_1796639027.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48591(S)(C)%20%20%5BI%20-%20I%5D_1796639019.pdf"
+      },
+      "data": {
+        "number": "2516/40",
+        "group": "labour",
+        "languages": [
+          "en",
+          "si"
+        ],
+        "title": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Order under Section 4(1)"
+      },
+      "alert": true
+    },
+    {
       "id": "gazette-2516-29",
       "source": "gazettes",
       "topic": "gazettes",
@@ -299,6 +327,31 @@
         "languages": [
           "si",
           "ta"
+        ]
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2516-09",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Ministry of Labour",
+      "headline": {
+        "en": "Ministry of Labour",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-23",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48568(S)(C)%20%20%5BI%20-%20I%5D_1796638907.pdf"
+      },
+      "data": {
+        "number": "2516/09",
+        "group": "labour",
+        "languages": [
+          "si"
         ]
       },
       "alert": true
@@ -6195,66 +6248,6 @@
           "ta"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE PANADURA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
-      },
-      "alert": true
-    },
-    {
-      "id": "gazette-2508-28",
-      "source": "gazettes",
-      "topic": "gazettes",
-      "issuer": "Finance, Planning and Economic Development Department",
-      "headline": {
-        "en": "Finance, Planning and Economic Development Department - Monetary Policy Framwork Agreement",
-        "ta": "நிதியமைச்சருக்கும் இலங்கை மத்திய வங்கிக்கும் இடையிலான நாணயக் கொள்கைக் கட்டமைப்புசார் உடன்படிக்கை 2026, ஒற்றோபர் 01"
-      },
-      "keyNumbers": [],
-      "published": "2026-10-01",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048059%20(E)_1790938319.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048059%20(S)_1790938298.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2045059%20(T)%20I%20-%20I%20-_1790938308.pdf"
-      },
-      "data": {
-        "number": "2508/28",
-        "group": "prices-taxes",
-        "languages": [
-          "en",
-          "si",
-          "ta"
-        ],
-        "title": "MONETARY POLICY FRAMEWORK AGREEMENT BETWEEN THE MINISTER OF FINANCE AND THE CENTRAL BANK OF SRI LANKA October 01, 2026"
-      },
-      "alert": true
-    },
-    {
-      "id": "gazette-2508-27",
-      "source": "gazettes",
-      "topic": "gazettes",
-      "issuer": "Imports and Exports Control Department",
-      "headline": {
-        "en": "Imports and Exports Control Department - Imports and Exports (Control) Act, 01 of 1969",
-        "ta": "1969 ஆம் ஆண்டின் 1 ஆம் இலக்கம் கொண்ட இறக்குமதி மற்றும் ஏற்றுமதி (கட்டுப்பாட்டு)ச் சட்டம்"
-      },
-      "keyNumbers": [],
-      "published": "2026-10-01",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208048%20E)_1791971160.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208048%20(S)_1791971124.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208048%20(T)_1791971132.pdf"
-      },
-      "data": {
-        "number": "2508/27",
-        "group": "prices-taxes",
-        "languages": [
-          "en",
-          "si",
-          "ta"
-        ],
-        "title": "IMPORTS AND EXPORTS (CONTROL) ACT, No. 1 OF 1969"
       },
       "alert": true
     }
