@@ -4863,10 +4863,12 @@
   },
   "2516/20": {
     "files": {
+      "ta": "extra-gazette-content/PG 8185 (T)_1796299841.pdf",
       "si": "extra-gazette-content/PG 8185 (S)_1796213208.pdf",
-      "ta": "extra-gazette-content/PG 8185 (T)_1796299841.pdf"
+      "en": "extra-gazette-content/PG 8185 (E)_1796715993.pdf"
     },
     "reader": 6,
+    "title_en": "DEPARTMENT OF LOCAL GOVERNMENT - NORTHERN PROVINCE Notice under the Local Authorities Elections (Amendment) Act, No. 22 of 2012 Under Section 66(G)",
     "title_ta": "உள்ளூராட்சித் திணைக்களம் - வடமாகாணம் 2012 ஆம் ஆண்டின் 22 ஆம் இலக்க உள்ளூர் அதிகார சபைகள் தேர்தல்கள் (திருத்தச்) சட்டம் 66(எ) பிரிவின் கீழான அறிவித்தல்"
   },
   "2515/36": {
@@ -4939,5 +4941,15 @@
       "si": "extra-gazette-content/G48568(S)(C)  [I - I]_1796638907.pdf"
     },
     "reader": 6
+  },
+  "2517/25": {
+    "files": {
+      "ta": "extra-gazette-content/PG 8191 (T)_1796384177.pdf",
+      "si": "extra-gazette-content/PG 8191 (S)_1796716038.pdf",
+      "en": "extra-gazette-content/PG 8191 (E)_1796716046.pdf"
+    },
+    "reader": 6,
+    "title_en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MANNAR PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
+    "title_ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் மன்னார் பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
   }
 }
