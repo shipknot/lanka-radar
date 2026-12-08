@@ -1,0 +1,30 @@
+{
+  "id": "gazette-2518-03",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Election Commission",
+  "headline": {
+    "en": "Election Commission - Filling of a Vacancy under Paragraph 13 (B)",
+    "ta": "இலங்கைச் சனநாயக சோசலிசக் குடியரசு அரசியலமைப்பின் 99 ஆவது உறுப்புரையின் (13) (ஆ) உப உறுப்புரையின் கீழ் வெற்றிடமொன்றை நிரப்புதல்"
+  },
+  "keyNumbers": [],
+  "published": "2026-12-08",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208210%20(E)%20-%20I-I%20Election_1796734181.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208210%20(S)%20I-I%20%20-%20Election%20Commission_1796734154.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208210%20(T)%20I-I_1796734167.pdf"
+  },
+  "data": {
+    "number": "2518/03",
+    "group": "elections",
+    "languages": [
+      "en",
+      "si",
+      "ta"
+    ],
+    "title": "FILLING OF A VACANCY UNDER PARAGRAPH 13(B) OF ARTICLE 99 OF THE CONSTITUTION OF THE DEMOCRATIC SOCIALIST REPUBLIC OF SRI LANKA"
+  },
+  "alert": true
+}
