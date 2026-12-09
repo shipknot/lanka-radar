@@ -870,6 +870,37 @@
         "weekly-2517-b80a93fc",
         "weekly-2517-0fb6e4b1"
       ]
+    },
+    "2026-12-04": {
+      "file": "gazette-content/I-II(A) - (E) (04.12.2026) - Press_1796816854.pdf",
+      "reader": 1,
+      "number": "2518",
+      "notices": [
+        {
+          "section": "vacancies",
+          "title": "Recruitment to the post of Marine Engineer (Fisheries and Aquatic Resources) Grade III (in the Departmental Executive Category) of the Department of Fisheries and Aquatic Resources - 2026",
+          "page": 9,
+          "closes": "2027-01-01"
+        },
+        {
+          "section": "exams",
+          "title": "Efficiency Bar Examination of Sri Lanka Ayurvedic Medical Services - 2026",
+          "page": 15,
+          "issuer": "Ministry of Health & Mass Media",
+          "closes": "2026-12-18"
+        },
+        {
+          "section": "exams",
+          "title": "Open Competitive Examination for Recruitment to the Post of Technical Officer (Biomedical) in Grade III of the Supervisory Management Assistant Non-Technical/Technical Service Category (MN 03 - 2006 - A), Ministry of Health and Mass Media - 2026",
+          "page": 30,
+          "issuer": "Ministry of Health and Mass Media"
+        }
+      ],
+      "items": [
+        "weekly-2518-b27b6616",
+        "weekly-2518-64fe1e31",
+        "weekly-2518-f164500a"
+      ]
     }
   }
 }

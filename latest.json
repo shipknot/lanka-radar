@@ -2,6 +2,29 @@
   "schema": 1,
   "items": [
     {
+      "id": "exam-2494",
+      "source": "exams",
+      "topic": "exams",
+      "issuer": "Department of Examinations",
+      "headline": {
+        "en": "Special Notice",
+        "ta": "விசேட அறிவித்தல்"
+      },
+      "keyNumbers": [],
+      "published": "2026-12-09",
+      "effective": null,
+      "links": {
+        "page": "https://www.doenets.lk/news",
+        "pdf_en": "https://www.doenets.lk/images/resources/NEWS/priven_notice_1796828958934.pdf",
+        "pdf_si": "https://www.doenets.lk/images/resources/NEWS/priven_notice_1796828964469.pdf",
+        "pdf_ta": "https://www.doenets.lk/images/resources/NEWS/priven_notice_1796828971477.pdf"
+      },
+      "data": {
+        "kind": "notice"
+      },
+      "alert": true
+    },
+    {
       "id": "gazette-2518-03",
       "source": "gazettes",
       "topic": "gazettes",
@@ -30,6 +53,80 @@
         "title": "FILLING OF A VACANCY UNDER PARAGRAPH 13(B) OF ARTICLE 99 OF THE CONSTITUTION OF THE DEMOCRATIC SOCIALIST REPUBLIC OF SRI LANKA"
       },
       "alert": true
+    },
+    {
+      "id": "weekly-2518-f164500a",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Ministry of Health and Mass Media",
+      "headline": {
+        "en": "Open Competitive Examination for Recruitment to the Post of Technical Officer (Biomedical) in Grade III of the Supervisory Management Assistant Non-Technical/Technical Service Category (MN 03 - 2006 - A), Ministry of Health and Mass Media - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-04",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(04.12.2026)%20-%20Press_1796816854.pdf"
+      },
+      "data": {
+        "week": "2026-12-04",
+        "section": "exams",
+        "page": 30,
+        "number": "2518"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2518-b27b6616",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": null,
+      "headline": {
+        "en": "Recruitment to the post of Marine Engineer (Fisheries and Aquatic Resources) Grade III (in the Departmental Executive Category) of the Department of Fisheries and Aquatic Resources - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-04",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(04.12.2026)%20-%20Press_1796816854.pdf"
+      },
+      "data": {
+        "week": "2026-12-04",
+        "section": "vacancies",
+        "page": 9,
+        "number": "2518",
+        "closes": "2027-01-01"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2518-64fe1e31",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Ministry of Health & Mass Media",
+      "headline": {
+        "en": "Efficiency Bar Examination of Sri Lanka Ayurvedic Medical Services - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-04",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(04.12.2026)%20-%20Press_1796816854.pdf"
+      },
+      "data": {
+        "week": "2026-12-04",
+        "section": "exams",
+        "page": 15,
+        "number": "2518",
+        "closes": "2026-12-18"
+      },
+      "alert": false
     },
     {
       "id": "gazette-2517-48",
@@ -634,6 +731,34 @@
           "si"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE WALIKAMAM EAST PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2515-30",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Nuwara Eliya Pradeshiya Sabha",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-20",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208171%20(E)_1796816938.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%20817%C3%A2%C2%80%C2%8D1%20(S)_1796816930.pdf"
+      },
+      "data": {
+        "number": "2515/30",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si"
+        ],
+        "title": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Nuwara Eliya Pradeshiya Sabha"
       },
       "alert": true
     },
@@ -6112,144 +6237,6 @@
         "closes": "2026-11-02"
       },
       "alert": false
-    },
-    {
-      "id": "weekly-2509-791c45b6",
-      "source": "weekly",
-      "topic": "exams",
-      "issuer": "Sri Lanka Railway Department",
-      "headline": {
-        "en": "Open Competitive Examination for Recruitment to the Post of Procurement Officer- Grade III in the Associate Officer Service Category in Sri Lanka Railway Department - 2026",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-02",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(02.10.2026)%20-%20(E)%20Press_1791541787.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.02%20Part%20I-II%20A%20(S)%20Gazettes%20New%2013.10.2026_1791887273.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2002.10.2026%20PRESS%20PDF%20----_1792131944.pdf"
-      },
-      "data": {
-        "week": "2026-10-02",
-        "section": "exams",
-        "page": 30,
-        "number": "2509",
-        "closes": "2026-10-26"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2509-637399d5",
-      "source": "weekly",
-      "topic": "exams",
-      "issuer": "Audit Service Commission",
-      "headline": {
-        "en": "Open Competitive Examination for Recruitment of Audit Officers to Class III of Grade II in field/ office-based service category of Sri Lanka State Audit Service - 2026",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-02",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(02.10.2026)%20-%20(E)%20Press_1791541787.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.02%20Part%20I-II%20A%20(S)%20Gazettes%20New%2013.10.2026_1791887273.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2002.10.2026%20PRESS%20PDF%20----_1792131944.pdf"
-      },
-      "data": {
-        "week": "2026-10-02",
-        "section": "exams",
-        "page": 38,
-        "number": "2509",
-        "closes": "2026-10-12"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2509-49f97e85",
-      "source": "weekly",
-      "topic": "jobs",
-      "issuer": null,
-      "headline": {
-        "en": "Notice Calling for Applications",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-02",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(02.10.2026)%20-%20(E)%20Press_1791541787.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.02%20Part%20I-II%20A%20(S)%20Gazettes%20New%2013.10.2026_1791887273.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2002.10.2026%20PRESS%20PDF%20----_1792131944.pdf"
-      },
-      "data": {
-        "week": "2026-10-02",
-        "section": "vacancies",
-        "page": 11,
-        "number": "2509",
-        "closes": "2026-10-30"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2509-34de3340",
-      "source": "weekly",
-      "topic": "jobs",
-      "issuer": "National Dangerous Drugs Control Board",
-      "headline": {
-        "en": "Applications are called from Sri Lankan citizens to fill the following vacancies in the National Dangerous Drugs Control Board",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-02",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(02.10.2026)%20-%20(E)%20Press_1791541787.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.02%20Part%20I-II%20A%20(S)%20Gazettes%20New%2013.10.2026_1791887273.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2002.10.2026%20PRESS%20PDF%20----_1792131944.pdf"
-      },
-      "data": {
-        "week": "2026-10-02",
-        "section": "vacancies",
-        "page": 9,
-        "number": "2509",
-        "closes": "2026-10-16"
-      },
-      "alert": false
-    },
-    {
-      "id": "gazette-2508-49",
-      "source": "gazettes",
-      "topic": "gazettes",
-      "issuer": "Elections Commission",
-      "headline": {
-        "en": "Elections Commission - Notice under Section 10 A (1) Thumpane P.S",
-        "ta": "உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் (262 ஆம் அத்தியாயம்) 10அ(1)(அ) ஆம் பிரிவின் கீழான அறிவித்தல் தும்பனை பிரதேச சபை"
-      },
-      "keyNumbers": [],
-      "published": "2026-10-02",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208045%20(E)_1791274723.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208045%20(S)_1791274714.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208045%20%20(T)_1791278407.pdf"
-      },
-      "data": {
-        "number": "2508/49",
-        "group": "elections",
-        "languages": [
-          "en",
-          "si",
-          "ta"
-        ],
-        "title": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Thumpane Pradeshiya Sabha"
-      },
-      "alert": true
     }
   ]
 }

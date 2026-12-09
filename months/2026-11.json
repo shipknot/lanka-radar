@@ -522,6 +522,34 @@
       "alert": true
     },
     {
+      "id": "gazette-2515-30",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Nuwara Eliya Pradeshiya Sabha",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-20",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208171%20(E)_1796816938.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%20817%C3%A2%C2%80%C2%8D1%20(S)_1796816930.pdf"
+      },
+      "data": {
+        "number": "2515/30",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si"
+        ],
+        "title": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Nuwara Eliya Pradeshiya Sabha"
+      },
+      "alert": true
+    },
+    {
       "id": "gazette-2515-29",
       "source": "gazettes",
       "topic": "gazettes",

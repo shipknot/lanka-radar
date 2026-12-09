@@ -3,6 +3,29 @@
   "month": "2026-12",
   "items": [
     {
+      "id": "exam-2494",
+      "source": "exams",
+      "topic": "exams",
+      "issuer": "Department of Examinations",
+      "headline": {
+        "en": "Special Notice",
+        "ta": "விசேட அறிவித்தல்"
+      },
+      "keyNumbers": [],
+      "published": "2026-12-09",
+      "effective": null,
+      "links": {
+        "page": "https://www.doenets.lk/news",
+        "pdf_en": "https://www.doenets.lk/images/resources/NEWS/priven_notice_1796828958934.pdf",
+        "pdf_si": "https://www.doenets.lk/images/resources/NEWS/priven_notice_1796828964469.pdf",
+        "pdf_ta": "https://www.doenets.lk/images/resources/NEWS/priven_notice_1796828971477.pdf"
+      },
+      "data": {
+        "kind": "notice"
+      },
+      "alert": true
+    },
+    {
       "id": "gazette-2518-03",
       "source": "gazettes",
       "topic": "gazettes",
@@ -31,6 +54,80 @@
         "title": "FILLING OF A VACANCY UNDER PARAGRAPH 13(B) OF ARTICLE 99 OF THE CONSTITUTION OF THE DEMOCRATIC SOCIALIST REPUBLIC OF SRI LANKA"
       },
       "alert": true
+    },
+    {
+      "id": "weekly-2518-f164500a",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Ministry of Health and Mass Media",
+      "headline": {
+        "en": "Open Competitive Examination for Recruitment to the Post of Technical Officer (Biomedical) in Grade III of the Supervisory Management Assistant Non-Technical/Technical Service Category (MN 03 - 2006 - A), Ministry of Health and Mass Media - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-04",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(04.12.2026)%20-%20Press_1796816854.pdf"
+      },
+      "data": {
+        "week": "2026-12-04",
+        "section": "exams",
+        "page": 30,
+        "number": "2518"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2518-b27b6616",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": null,
+      "headline": {
+        "en": "Recruitment to the post of Marine Engineer (Fisheries and Aquatic Resources) Grade III (in the Departmental Executive Category) of the Department of Fisheries and Aquatic Resources - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-04",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(04.12.2026)%20-%20Press_1796816854.pdf"
+      },
+      "data": {
+        "week": "2026-12-04",
+        "section": "vacancies",
+        "page": 9,
+        "number": "2518",
+        "closes": "2027-01-01"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2518-64fe1e31",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Ministry of Health & Mass Media",
+      "headline": {
+        "en": "Efficiency Bar Examination of Sri Lanka Ayurvedic Medical Services - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-04",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(04.12.2026)%20-%20Press_1796816854.pdf"
+      },
+      "data": {
+        "week": "2026-12-04",
+        "section": "exams",
+        "page": 15,
+        "number": "2518",
+        "closes": "2026-12-18"
+      },
+      "alert": false
     },
     {
       "id": "gazette-2517-48",
