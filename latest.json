@@ -164,7 +164,7 @@
       "topic": "gazettes",
       "issuer": "Election Commission",
       "headline": {
-        "en": "Election Commission",
+        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE PELMADULLA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
         "ta": "(262 ஆம் அத்தியாயமான) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் பெல்மடுல்ல பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
       },
       "keyNumbers": [],
@@ -172,6 +172,7 @@
       "effective": null,
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208194%20(E)%20%20IV%20(B)%20Filling%20of%20a%20Vacancy%2066A(1)%20(b)_1796900271.pdf",
         "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208194%20(S)_1796730858.pdf",
         "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208194%20(T)%20IV(B)_1796726164.pdf"
       },
@@ -179,9 +180,11 @@
         "number": "2517/29",
         "group": "elections",
         "languages": [
+          "en",
           "si",
           "ta"
-        ]
+        ],
+        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE PELMADULLA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
       },
       "alert": true
     },
@@ -558,7 +561,8 @@
       "links": {
         "page": "https://documents.gov.lk/web/gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(20.11.2026)%20-%20Press_1796125562.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20Part%20I-II%20A%20(S)%20press_1796023551.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20Part%20I-II%20A%20(S)%20press_1796023551.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20%20I-II%20A%20(T)%20B%2082850_1796899956.pdf"
       },
       "data": {
         "week": "2026-11-20",
@@ -584,7 +588,8 @@
       "links": {
         "page": "https://documents.gov.lk/web/gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(20.11.2026)%20-%20Press_1796125562.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20Part%20I-II%20A%20(S)%20press_1796023551.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20Part%20I-II%20A%20(S)%20press_1796023551.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20%20I-II%20A%20(T)%20B%2082850_1796899956.pdf"
       },
       "data": {
         "week": "2026-11-20",
@@ -610,7 +615,8 @@
       "links": {
         "page": "https://documents.gov.lk/web/gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(20.11.2026)%20-%20Press_1796125562.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20Part%20I-II%20A%20(S)%20press_1796023551.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20Part%20I-II%20A%20(S)%20press_1796023551.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20%20I-II%20A%20(T)%20B%2082850_1796899956.pdf"
       },
       "data": {
         "week": "2026-11-20",
@@ -635,7 +641,8 @@
       "links": {
         "page": "https://documents.gov.lk/web/gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(20.11.2026)%20-%20Press_1796125562.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20Part%20I-II%20A%20(S)%20press_1796023551.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20Part%20I-II%20A%20(S)%20press_1796023551.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20%20I-II%20A%20(T)%20B%2082850_1796899956.pdf"
       },
       "data": {
         "week": "2026-11-20",
@@ -741,7 +748,7 @@
       "issuer": "Election Commission",
       "headline": {
         "en": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Nuwara Eliya Pradeshiya Sabha",
-        "ta": null
+        "ta": "உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் (262 ஆம் அத்தியாயம்) 10அ(1)(அ) ஆம் பிரிவின் கீழான அறிவித்தல் நுவரெலியா பிரதேச சபை"
       },
       "keyNumbers": [],
       "published": "2026-11-20",
@@ -749,14 +756,16 @@
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208171%20(E)_1796816938.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%20817%C3%A2%C2%80%C2%8D1%20(S)_1796816930.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%20817%C3%A2%C2%80%C2%8D1%20(S)_1796816930.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208171%20(T)%20IV(B)%2010%C3%A0%C2%AE%C2%85(1)(%C3%A0%C2%AE%C2%85)_1796900252.pdf"
       },
       "data": {
         "number": "2515/30",
         "group": "elections",
         "languages": [
           "en",
-          "si"
+          "si",
+          "ta"
         ],
         "title": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Nuwara Eliya Pradeshiya Sabha"
       },

@@ -4965,17 +4965,21 @@
   "2517/29": {
     "files": {
       "ta": "extra-gazette-content/PG 8194 (T) IV(B)_1796726164.pdf",
-      "si": "extra-gazette-content/PG 8194 (S)_1796730858.pdf"
+      "si": "extra-gazette-content/PG 8194 (S)_1796730858.pdf",
+      "en": "extra-gazette-content/PG 8194 (E)  IV (B) Filling of a Vacancy 66A(1) (b)_1796900271.pdf"
     },
     "reader": 6,
+    "title_en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE PELMADULLA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
     "title_ta": "(262 ஆம் அத்தியாயமான) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் பெல்மடுல்ல பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
   },
   "2515/30": {
     "files": {
       "si": "extra-gazette-content/PG 817â1 (S)_1796816930.pdf",
-      "en": "extra-gazette-content/PG 8171 (E)_1796816938.pdf"
+      "en": "extra-gazette-content/PG 8171 (E)_1796816938.pdf",
+      "ta": "extra-gazette-content/PG 8171 (T) IV(B) 10à®(1)(à®)_1796900252.pdf"
     },
     "reader": 6,
-    "title_en": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Nuwara Eliya Pradeshiya Sabha"
+    "title_en": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Nuwara Eliya Pradeshiya Sabha",
+    "title_ta": "உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் (262 ஆம் அத்தியாயம்) 10அ(1)(அ) ஆம் பிரிவின் கீழான அறிவித்தல் நுவரெலியா பிரதேச சபை"
   }
 }
