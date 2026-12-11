@@ -13,7 +13,8 @@
   "links": {
     "page": "https://documents.gov.lk/web/gazettes",
     "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(27.11.2026)%20-%20Press%20(E)_1796377539.pdf",
-    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.27%20Part%20I-II%20A%20(S)%20tem._1796037815.pdf"
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.27%20Part%20I-II%20A%20(S)%20tem._1796037815.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.27%20%20I-II%20A%20(T)%20B%2082852_1796993591.pdf"
   },
   "data": {
     "week": "2026-11-27",

@@ -1,0 +1,23 @@
+{
+  "id": "exam-2499",
+  "source": "exams",
+  "topic": "exams",
+  "issuer": "Department of Examinations",
+  "headline": {
+    "en": "Special Notice",
+    "ta": "விசேட அறிவித்தல்;"
+  },
+  "keyNumbers": [],
+  "published": "2026-12-11",
+  "effective": null,
+  "links": {
+    "page": "https://www.doenets.lk/news",
+    "pdf_en": "https://www.doenets.lk/images/resources/NEWS/Special%20Notice%20COMMON%20EXAM_1796980742788.pdf",
+    "pdf_si": "https://www.doenets.lk/images/resources/NEWS/Special%20Notice%20COMMON%20EXAM_1796980747046.pdf",
+    "pdf_ta": "https://www.doenets.lk/images/resources/NEWS/Special%20Notice%20COMMON%20EXAM_1796980750621.pdf"
+  },
+  "data": {
+    "kind": "notice"
+  },
+  "alert": true
+}

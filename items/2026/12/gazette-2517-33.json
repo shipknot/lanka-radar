@@ -1,0 +1,28 @@
+{
+  "id": "gazette-2517-33",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Ministry of Labour",
+  "headline": {
+    "en": "THE INDUSTRIAL DISPUTES ACT (CHAPTER 131) OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Revocation of Order made under Section 4 (1)",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-12-02",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48664%20%5BE%5D%20Sec%201-1_1796983272.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48664%5BS%5D%20(1-1)_1796983262.pdf"
+  },
+  "data": {
+    "number": "2517/33",
+    "group": "labour",
+    "languages": [
+      "en",
+      "si"
+    ],
+    "title": "THE INDUSTRIAL DISPUTES ACT (CHAPTER 131) OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Revocation of Order made under Section 4 (1)"
+  },
+  "alert": true
+}

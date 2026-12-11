@@ -1,0 +1,33 @@
+{
+  "id": "exam-2497",
+  "source": "exams",
+  "topic": "exams",
+  "issuer": "Department of Examinations",
+  "headline": {
+    "en": "General Certificate of Education (Ordinary Level) Examination – 2026 Time Table (Amended)",
+    "ta": "கல்விப் பொதுத் தராதரப் பத்திர (சாதாரண நிலை)ப் பரீட்சை – 2026 கால அட்டவணை (திருத்தப்பட்டது)"
+  },
+  "keyNumbers": [],
+  "published": "2026-12-11",
+  "effective": null,
+  "links": {
+    "page": "https://www.doenets.lk/examcalendar",
+    "pdf_en": "https://www.doenets.lk/images/resources/EXCA/OL%20Amended%20timetable%20English%20-%202026_1796971342195.pdf",
+    "pdf_si": "https://www.doenets.lk/images/resources/EXCA/OL%20Amended%20Time%20Table%20Sinhala%202026_1796971347074.pdf",
+    "pdf_ta": "https://www.doenets.lk/images/resources/EXCA/OL%20TAMIL%20TIME%20TABLE%202026_1796971351662.pdf"
+  },
+  "data": {
+    "kind": "timetable",
+    "days": [
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19"
+    ]
+  },
+  "alert": true
+}

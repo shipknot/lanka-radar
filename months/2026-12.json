@@ -3,6 +3,62 @@
   "month": "2026-12",
   "items": [
     {
+      "id": "exam-2499",
+      "source": "exams",
+      "topic": "exams",
+      "issuer": "Department of Examinations",
+      "headline": {
+        "en": "Special Notice",
+        "ta": "விசேட அறிவித்தல்;"
+      },
+      "keyNumbers": [],
+      "published": "2026-12-11",
+      "effective": null,
+      "links": {
+        "page": "https://www.doenets.lk/news",
+        "pdf_en": "https://www.doenets.lk/images/resources/NEWS/Special%20Notice%20COMMON%20EXAM_1796980742788.pdf",
+        "pdf_si": "https://www.doenets.lk/images/resources/NEWS/Special%20Notice%20COMMON%20EXAM_1796980747046.pdf",
+        "pdf_ta": "https://www.doenets.lk/images/resources/NEWS/Special%20Notice%20COMMON%20EXAM_1796980750621.pdf"
+      },
+      "data": {
+        "kind": "notice"
+      },
+      "alert": true
+    },
+    {
+      "id": "exam-2497",
+      "source": "exams",
+      "topic": "exams",
+      "issuer": "Department of Examinations",
+      "headline": {
+        "en": "General Certificate of Education (Ordinary Level) Examination – 2026 Time Table (Amended)",
+        "ta": "கல்விப் பொதுத் தராதரப் பத்திர (சாதாரண நிலை)ப் பரீட்சை – 2026 கால அட்டவணை (திருத்தப்பட்டது)"
+      },
+      "keyNumbers": [],
+      "published": "2026-12-11",
+      "effective": null,
+      "links": {
+        "page": "https://www.doenets.lk/examcalendar",
+        "pdf_en": "https://www.doenets.lk/images/resources/EXCA/OL%20Amended%20timetable%20English%20-%202026_1796971342195.pdf",
+        "pdf_si": "https://www.doenets.lk/images/resources/EXCA/OL%20Amended%20Time%20Table%20Sinhala%202026_1796971347074.pdf",
+        "pdf_ta": "https://www.doenets.lk/images/resources/EXCA/OL%20TAMIL%20TIME%20TABLE%202026_1796971351662.pdf"
+      },
+      "data": {
+        "kind": "timetable",
+        "days": [
+          "2026-12-11",
+          "2026-12-12",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19"
+        ]
+      },
+      "alert": true
+    },
+    {
       "id": "exam-2494",
       "source": "exams",
       "topic": "exams",
@@ -156,6 +212,62 @@
           "ta"
         ],
         "title": "THE CENSUS ORDINANCE (CHAPTER 143)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2517-35",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Ministry of Labour",
+      "headline": {
+        "en": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Revocation of Order under Section 4(1)",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-02",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48663(E)(C)%20%20%5BI%20-%20I%5D_1796983213.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48663(S)(C)%20%20%5BI%20-%20I%5D_1796983160.pdf"
+      },
+      "data": {
+        "number": "2517/35",
+        "group": "labour",
+        "languages": [
+          "en",
+          "si"
+        ],
+        "title": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Revocation of Order under Section 4(1)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2517-33",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Ministry of Labour",
+      "headline": {
+        "en": "THE INDUSTRIAL DISPUTES ACT (CHAPTER 131) OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Revocation of Order made under Section 4 (1)",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-02",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48664%20%5BE%5D%20Sec%201-1_1796983272.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48664%5BS%5D%20(1-1)_1796983262.pdf"
+      },
+      "data": {
+        "number": "2517/33",
+        "group": "labour",
+        "languages": [
+          "en",
+          "si"
+        ],
+        "title": "THE INDUSTRIAL DISPUTES ACT (CHAPTER 131) OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Revocation of Order made under Section 4 (1)"
       },
       "alert": true
     },

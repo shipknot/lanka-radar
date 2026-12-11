@@ -1,47 +1,47 @@
 {
   "schema": 1,
-  "checked": "2026-12-11T03:31:19Z",
+  "checked": "2026-12-11T20:55:38Z",
   "sources": {
     "holidays": {
-      "lastRun": "2026-12-11T03:31:19Z",
-      "lastSuccess": "2026-12-11T03:31:19Z",
+      "lastRun": "2026-12-11T20:55:38Z",
+      "lastSuccess": "2026-12-11T20:55:38Z",
       "lastError": null,
       "failures": 0
     },
     "rates": {
-      "lastRun": "2026-12-11T03:31:19Z",
-      "lastSuccess": "2026-12-11T03:31:19Z",
+      "lastRun": "2026-12-11T20:55:38Z",
+      "lastSuccess": "2026-12-11T20:55:38Z",
       "lastError": null,
       "failures": 0
     },
     "gazettes": {
-      "lastRun": "2026-12-11T03:31:19Z",
-      "lastSuccess": "2026-12-11T03:31:19Z",
+      "lastRun": "2026-12-11T20:55:38Z",
+      "lastSuccess": "2026-12-11T20:55:38Z",
       "lastError": null,
       "failures": 0
     },
     "exams": {
-      "lastRun": "2026-12-11T03:31:19Z",
-      "lastSuccess": "2026-12-11T03:31:19Z",
+      "lastRun": "2026-12-11T20:55:38Z",
+      "lastSuccess": "2026-12-11T20:55:38Z",
       "lastError": null,
       "failures": 0
     },
     "gas": {
-      "lastRun": "2026-12-11T03:31:19Z",
+      "lastRun": "2026-12-11T20:55:38Z",
       "lastSuccess": "2026-12-07T13:20:31Z",
       "lastError": "ValueError: no dated price list image on the page",
-      "failures": 12,
+      "failures": 13,
       "alerted": true
     },
     "weekly": {
-      "lastRun": "2026-12-11T03:31:19Z",
-      "lastSuccess": "2026-12-11T03:31:19Z",
+      "lastRun": "2026-12-11T20:55:38Z",
+      "lastSuccess": "2026-12-11T20:55:38Z",
       "lastError": null,
       "failures": 0
     },
     "laugfs": {
-      "lastRun": "2026-12-11T03:31:19Z",
-      "lastSuccess": "2026-12-11T03:31:19Z",
+      "lastRun": "2026-12-11T20:55:38Z",
+      "lastSuccess": "2026-12-11T20:55:38Z",
       "lastError": null,
       "failures": 0
     }
