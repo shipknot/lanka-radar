@@ -79,6 +79,8 @@ GitHub starts scheduled runs late and skips most of them when it is busy: with a
 
 It needs one setting, made once by a repository admin: Settings > Environments > New environment, named `hourly`, with a wait timer of 60 minutes. An Hourly run that didn't wait stops the chain instead of starting the next run at once.
 
+Only an Hourly run less than two hours old counts as waiting. GitHub sometimes leaves a run stuck in its queue for good (an Hourly and a Scrape run on 7 December 2026); counted as waiting, such a run kept every later check from starting the chain again, and Scrape fell back to its schedule for nine days.
+
 GitHub emails a failed run only to whoever started it, and the chain's runs are started by GitHub's bot, so their scrapers run with `--no-alert`: an outage that reaches 3 failures in a row fails the next scheduled or manual run instead, once.
 
 ### Pausing a source the phone reads
