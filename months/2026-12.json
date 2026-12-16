@@ -59,6 +59,36 @@
       "alert": true
     },
     {
+      "id": "gazette-2518-22",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MARITIMEPATTU PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
+        "ta": "(262 ஆம் அத்தியாயமான) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் கரைதுறைப்பற்று பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
+      },
+      "keyNumbers": [],
+      "published": "2026-12-10",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208220%20(E)%20%20IV%20(B)%20Filling%20of%20a%20Vacancy%2066A(1)%20(b)_1797319817.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208220%20-%20Filling%20Vacancy%20-%20IV-B%20-%20(S)%2066A(1)(b)_1797319796.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208220%20(T)%20IV(B)%20%2066%C3%A0%C2%AE%C2%85(1)%20%C3%A0%C2%AE%C2%86%20262%20Filling%20a%20vacancy%20%C3%A0%C2%AE%C2%85%C3%A0%C2%AE%C2%A4%C3%A0%C2%AF%C2%81%C3%A0%C2%AE%C2%AE%C3%A0%C2%AE%C2%A4%C3%A0%C2%AE%C2%BF%C3%A0%C2%AE%C2%AF%C3%A0%C2%AE%C2%BF%C3%A0%C2%AE%C2%A9%C3%A0%C2%AF%C2%8D%C3%A0%C2%AE%C2%B1%C3%A0%C2%AE%C2%BF_1797319807.pdf"
+      },
+      "data": {
+        "number": "2518/22",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MARITIMEPATTU PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+      },
+      "alert": true
+    },
+    {
       "id": "exam-2494",
       "source": "exams",
       "topic": "exams",
