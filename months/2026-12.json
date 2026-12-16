@@ -74,7 +74,7 @@
         "page": "https://documents.gov.lk/web/extra_gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208220%20(E)%20%20IV%20(B)%20Filling%20of%20a%20Vacancy%2066A(1)%20(b)_1797319817.pdf",
         "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208220%20-%20Filling%20Vacancy%20-%20IV-B%20-%20(S)%2066A(1)(b)_1797319796.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208220%20(T)%20IV(B)%20%2066%C3%A0%C2%AE%C2%85(1)%20%C3%A0%C2%AE%C2%86%20262%20Filling%20a%20vacancy%20%C3%A0%C2%AE%C2%85%C3%A0%C2%AE%C2%A4%C3%A0%C2%AF%C2%81%C3%A0%C2%AE%C2%AE%C3%A0%C2%AE%C2%A4%C3%A0%C2%AE%C2%BF%C3%A0%C2%AE%C2%AF%C3%A0%C2%AE%C2%BF%C3%A0%C2%AE%C2%A9%C3%A0%C2%AF%C2%8D%C3%A0%C2%AE%C2%B1%C3%A0%C2%AE%C2%BF_1797319807.pdf"
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/new%20PG%208220%20(T)%20IV(B)%20%2066%C3%A0%C2%AE%C2%85(1)%20%C3%A0%C2%AE%C2%86%20262%20Filling%20a%20vacancy_1797391742.pdf"
       },
       "data": {
         "number": "2518/22",
@@ -168,6 +168,178 @@
           "ta"
         ],
         "title": "FILLING OF A VACANCY UNDER PARAGRAPH 13(B) OF ARTICLE 99 OF THE CONSTITUTION OF THE DEMOCRATIC SOCIALIST REPUBLIC OF SRI LANKA"
+      },
+      "alert": true
+    },
+    {
+      "id": "gas-litro-2026-12-05",
+      "source": "gas",
+      "topic": "prices",
+      "issuer": "Litro Gas Lanka",
+      "headline": {
+        "en": "Litro gas prices from 5 Dec 2026",
+        "ta": null
+      },
+      "keyNumbers": [
+        {
+          "label": "12.5 kg",
+          "value": 4365.0,
+          "unit": "LKR",
+          "previous": 4365.0
+        },
+        {
+          "label": "5 kg",
+          "value": 1750.0,
+          "unit": "LKR",
+          "previous": 1750.0
+        },
+        {
+          "label": "2.3 kg",
+          "value": 815.0,
+          "unit": "LKR",
+          "previous": 815.0
+        }
+      ],
+      "published": "2026-12-05",
+      "effective": "2026-12-05",
+      "links": {
+        "image": "https://www.litrogas.com/wp-content/uploads/2026/12/Price-List-refill-12-7.webp",
+        "page": "https://www.litrogas.com/price-list/"
+      },
+      "data": {
+        "sizes": [
+          "12.5 kg",
+          "5 kg",
+          "2.3 kg"
+        ],
+        "districts": {
+          "Ampara": [
+            4725.84,
+            1964.78,
+            990.62
+          ],
+          "Anuradhapura": [
+            4557.8,
+            1864.66,
+            907.55
+          ],
+          "Badulla": [
+            4671.02,
+            1932.7,
+            971.35
+          ],
+          "Batticaloa": [
+            4678.97,
+            1937.08,
+            967.26
+          ],
+          "Colombo": [
+            4365.0,
+            1750.0,
+            815.0
+          ],
+          "Galle": [
+            4468.54,
+            1811.5,
+            863.42
+          ],
+          "Gampaha": [
+            4365.0,
+            1750.0,
+            815.0
+          ],
+          "Hambantota": [
+            4558.85,
+            1865.3,
+            908.07
+          ],
+          "Jaffna": [
+            4753.13,
+            1981.0,
+            1004.12
+          ],
+          "Kalutara": [
+            4428.63,
+            1788.17,
+            843.71
+          ],
+          "Kandy": [
+            4496.12,
+            1828.09,
+            880.86
+          ],
+          "Kegalle": [
+            4408.67,
+            1775.85,
+            833.81
+          ],
+          "Kilinochchi": [
+            4681.73,
+            1938.47,
+            968.8
+          ],
+          "Kurunegala": [
+            4458.03,
+            1805.79,
+            858.21
+          ],
+          "Mannar": [
+            4629.74,
+            1907.51,
+            943.1
+          ],
+          "Matale": [
+            4524.37,
+            1845.52,
+            895.48
+          ],
+          "Matara": [
+            4502.14,
+            1831.51,
+            880.02
+          ],
+          "Monaragala": [
+            4661.77,
+            1926.59,
+            958.95
+          ],
+          "Mullaitivu": [
+            4681.73,
+            1938.47,
+            968.8
+          ],
+          "Nuwara Eliya": [
+            4598.37,
+            1889.09,
+            933.77
+          ],
+          "Polonnaruwa": [
+            4539.96,
+            1854.04,
+            898.71
+          ],
+          "Puttalam": [
+            4455.93,
+            1804.01,
+            857.22
+          ],
+          "Ratnapura": [
+            4483.56,
+            1820.27,
+            870.67
+          ],
+          "Trincomalee": [
+            4601.91,
+            1890.94,
+            929.34
+          ],
+          "Vavuniya": [
+            4629.74,
+            1907.51,
+            943.1
+          ]
+        },
+        "district": "Colombo"
       },
       "alert": true
     },
