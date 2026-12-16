@@ -29,9 +29,112 @@ def test_parse_prefers_the_full_size_image() -> None:
     assert gas.parse(html) == [(date(2026, 10, 6), f"{UPLOADS}/Price-List-06.10.2026.webp")]
 
 
-def test_parse_rejects_a_page_without_a_dated_list() -> None:
-    with pytest.raises(ValueError):
+def test_parse_rejects_a_page_without_a_list() -> None:
+    with pytest.raises(ValueError, match="no price list image"):
         gas.parse(f'<img data-src="{UPLOADS}/litro-small-logo.png">')
+
+
+# Since December 2026 the file name no longer carries the date.
+DECEMBER_PAGE = "litro_price_list_2026-12.html"
+DECEMBER = "https://www.litrogas.com/wp-content/uploads/2026/12/Price-List-refill-12-7.webp"
+DECEMBER_OCR = "litro_ocr_2026-12-05.txt"
+DECEMBER_IMAGE = "litro_price_list_2026-12-05.webp"
+
+
+def test_parse_finds_a_list_without_a_date_in_its_name(
+    fixture_bytes: Callable[[str], bytes],
+) -> None:
+    assert gas.parse(fixture_bytes(DECEMBER_PAGE).decode("utf-8")) == [(None, DECEMBER)]
+
+
+def test_printed_date_reads_the_effective_line(fixture_bytes: Callable[[str], bytes]) -> None:
+    text = fixture_bytes(DECEMBER_OCR).decode("utf-8")
+
+    assert gas.printed_date(text, DECEMBER) == date(2026, 12, 5)
+
+
+@pytest.mark.parametrize(
+    "line", ["Effective from 1st of Decernber 2026", "EFFECTIVE FROM 01 December, 2026"]
+)
+def test_printed_date_allows_for_ocr_slips(line: str) -> None:
+    assert gas.printed_date(line, DECEMBER) == date(2026, 12, 1)
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Effective from 05 of December 2028",  # a misread year, far from the upload
+        "Effective from 35 of December 2026",
+        "Effective from O5 of December 2026",
+        "District 12.5kg 5kg 2.3kg",
+    ],
+)
+def test_printed_date_rejects_a_misread_or_missing_date(line: str) -> None:
+    assert gas.printed_date(line, DECEMBER) is None
+
+
+def december_web(
+    fixture_bytes: Callable[[str], bytes], make_web: Callable[..., Any], images: list[str]
+) -> Any:
+    def image(request: httpx.Request) -> httpx.Response:
+        images.append(str(request.url))
+        return httpx.Response(200, content=fixture_bytes(DECEMBER_IMAGE))
+
+    page = fixture_bytes(DECEMBER_PAGE)
+    return make_web({".webp": image, "litrogas.com": lambda _: httpx.Response(200, content=page)})
+
+
+def test_run_files_a_list_under_the_date_printed_on_it(
+    fixture_bytes: Callable[[str], bytes],
+    make_web: Callable[..., Any],
+    store: Store,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    images: list[str] = []
+    web = december_web(fixture_bytes, make_web, images)
+    monkeypatch.setattr(ocr, "available", lambda: True)
+    monkeypatch.setattr(ocr, "table_text", lambda data: fixture_bytes(DECEMBER_OCR).decode())
+
+    assert gas.run(web, store, date(2026, 12, 16)) == 1
+
+    assert images == [DECEMBER]
+    item = json.loads((store.root / "items/2026/12/gas-litro-2026-12-05.json").read_text("utf-8"))
+    assert item["headline"]["en"] == "Litro gas prices from 5 Dec 2026"
+    assert item["links"]["image"] == DECEMBER
+    assert item["data"]["districts"]["Jaffna"] == [4753.13, 1981.0, 1004.12]
+
+    images.clear()
+    assert gas.run(web, store, date(2026, 12, 17)) == 0
+    assert images == []
+
+
+def test_run_fails_when_a_list_has_no_readable_date(
+    fixture_bytes: Callable[[str], bytes],
+    make_web: Callable[..., Any],
+    store: Store,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    web = december_web(fixture_bytes, make_web, [])
+    text = fixture_bytes(DECEMBER_OCR).decode().replace("Effective from 05 of December 2026", "")
+    monkeypatch.setattr(ocr, "available", lambda: True)
+    monkeypatch.setattr(ocr, "table_text", lambda data: text)
+
+    with pytest.raises(ValueError, match="no date printed on Price-List-refill-12-7.webp"):
+        gas.run(web, store, date(2026, 12, 16))
+
+
+def test_run_leaves_a_list_without_a_date_alone_without_ocr(
+    fixture_bytes: Callable[[str], bytes],
+    make_web: Callable[..., Any],
+    store: Store,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    images: list[str] = []
+    web = december_web(fixture_bytes, make_web, images)
+    monkeypatch.setattr(ocr, "available", lambda: False)
+
+    assert gas.run(web, store, date(2026, 12, 16)) == 0
+    assert images == []
 
 
 def test_run_makes_one_item_per_price_list(
@@ -94,6 +197,14 @@ def test_ocr_reads_the_price_list_image(fixture_bytes: Callable[[str], bytes]) -
     assert sizes == ["12.5 kg", "5 kg", "2.3 kg"]
     assert prices["Colombo"] == [4365.0, 1750.0, 815.0]
     assert prices["Jaffna"] == [4748.84, 1977.13, 999.25]
+
+
+@pytest.mark.skipif(not ocr.available(), reason="tesseract is not installed")
+def test_ocr_reads_the_date_printed_on_a_list(fixture_bytes: Callable[[str], bytes]) -> None:
+    text = ocr.table_text(fixture_bytes(DECEMBER_IMAGE))
+
+    assert gas.printed_date(text, DECEMBER) == date(2026, 12, 5)
+    assert gas.parse_prices(text)[1]["Jaffna"] == [4753.13, 1981.0, 1004.12]
 
 
 def test_run_reads_each_list_once_and_keeps_its_prices(

@@ -1,9 +1,12 @@
-"""LP gas prices from Litro. The price list is one image whose file name carries the date
-(e.g. Price-List-06.10.2026.webp), so a new file name means new prices.
+"""LP gas prices from Litro. The price list is one image, and a new image means new
+prices. Until December 2026 its file name carried the date (Price-List-06.10.2026.webp);
+newer names don't (Price-List-refill-12-7.webp, for prices from 5 December), so such a
+list is dated by the "Effective from" line printed on it.
 
 Each list's image is read once with OCR (see ocr.py) into a price per district for each
 cylinder size, checked (every district, every size, a sensible price per kilogram)
-before it is used. A list that can't be read stays a link to its image. The lists the
+before it is used. A list that can't be read stays a link to its image, unless its date
+can't be read either: then the run fails, since the list can't be filed. The lists the
 page no longer shows are read from their stored items.
 """
 
@@ -33,28 +36,62 @@ HEADLINE_DISTRICT = "Colombo"
 # A price per kilogram outside this is a misread digit.
 _PER_KG = (150.0, 900.0)
 
+# Groups: the year and month of the uploads folder, when the image went up.
 _IMAGE = re.compile(
-    r"https://www\.litrogas\.com/wp-content/uploads/[\w./%-]*?"
-    r"Price[-_ ]?List[-_ ]?(\d{1,2})[.\-_](\d{1,2})[.\-_](\d{4})[\w./%-]*?\.(?:webp|jpe?g|png)",
+    r"https://www\.litrogas\.com/wp-content/uploads/(\d{4})/(\d{2})/[\w.%-]*?"
+    r"Price[-_ ]?List[\w.%-]*?\.(?:webp|jpe?g|png)",
     re.IGNORECASE,
 )
+_DATED = re.compile(r"Price[-_ ]?List[-_ ]?(\d{1,2})[.\-_](\d{1,2})[.\-_](\d{4})", re.IGNORECASE)
+_RESIZED = re.compile(r"-\d+x\d+(?=\.\w+$)")
+_EFFECTIVE = re.compile(
+    r"Effective\s+from\s+(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([A-Za-z]+)\W*(\d{4})",
+    re.IGNORECASE,
+)
+_MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
+# A printed date further than this from the month the image went up is a misread.
+_UPLOAD_SLACK_DAYS = 62
 _SIZE = re.compile(r"(\d+(?:\.\d+)?)\s*kg", re.IGNORECASE)
 _PRICE = r"(\d[\d,]*\.\d{2})"
 _ROW = re.compile(rf"^\s*([A-Za-z][A-Za-z .']*?)\s+{_PRICE}\s+{_PRICE}\s+{_PRICE}\b")
 
 
-def parse(html: str) -> list[tuple[date, str]]:
-    """Each dated price list on the page, with its full-size image (the shortest URL;
-    the longer ones are resized copies such as -300x374.webp)."""
-    found: dict[date, str] = {}
+def parse(html: str) -> list[tuple[date | None, str]]:
+    """Each price list on the page: its full-size image (the shortest URL; the longer ones
+    are resized copies such as -300x374.webp) and the date its file name gives, if any."""
+    found: dict[str, str] = {}
     for match in _IMAGE.finditer(html):
-        day = date(int(match.group(3)), int(match.group(2)), int(match.group(1)))
         url = match.group(0)
-        if day not in found or len(url) < len(found[day]):
-            found[day] = url
+        key = _RESIZED.sub("", url)
+        if key not in found or len(url) < len(found[key]):
+            found[key] = url
     if not found:
-        raise ValueError("no dated price list image on the page")
-    return sorted(found.items())
+        raise ValueError("no price list image on the page")
+    lists: list[tuple[date | None, str]] = []
+    for url in found.values():
+        dated = _DATED.search(url.rsplit("/", 1)[-1])
+        day = date(int(dated[3]), int(dated[2]), int(dated[1])) if dated else None
+        lists.append((day, url))
+    return lists
+
+
+def printed_date(text: str, image: str) -> date | None:
+    """The date in the "Effective from 05 of December 2026" line printed on a list, from
+    its OCR text; None when it isn't there or reads as more than two months away from
+    the month the image went up."""
+    printed = _EFFECTIVE.search(text)
+    uploaded = _IMAGE.match(image)
+    if not printed or not uploaded:
+        return None
+    month = printed[2][:3].lower()
+    if month not in _MONTHS:
+        return None
+    try:
+        day = date(int(printed[3]), _MONTHS.index(month) + 1, int(printed[1]))
+    except ValueError:
+        return None
+    went_up = date(int(uploaded[1]), int(uploaded[2]), 1)
+    return day if abs((day - went_up).days) <= _UPLOAD_SLACK_DAYS else None
 
 
 def parse_prices(text: str) -> tuple[list[str], dict[str, list[float]]]:
@@ -127,35 +164,63 @@ def item_for(
     )
 
 
+def _read(web: Web, image: str) -> tuple[dict[str, Any], date | None]:
+    """The list's reading (its prices, or why they couldn't be read) and the date printed
+    on it. Raises httpx.HTTPError when the image can't be downloaded."""
+    web.pause(1.0)
+    data = web.get(image).content
+    reading: dict[str, Any] = {"image": image, "reader": READER}
+    printed = None
+    try:
+        text = ocr.table_text(data)
+        printed = printed_date(text, image)
+        reading["sizes"], reading["prices"] = parse_prices(text)
+    except (ValueError, OSError, subprocess.SubprocessError) as error:
+        reading["error"] = f"{type(error).__name__}: {error}"[:200]
+    return reading, printed
+
+
+def _date_of(web: Web, image: str, readings: dict[str, Any]) -> date | None:
+    """The date of a list whose file name has none: the one printed on it, read once and
+    kept as the date of its reading. None without OCR."""
+    for day, reading in readings.items():
+        if reading.get("image") == image:
+            return date.fromisoformat(day)
+    if not ocr.available():
+        return None
+    reading, printed = _read(web, image)
+    if printed is None:
+        raise ValueError(f"no date printed on {image.rsplit('/', 1)[-1]}")
+    readings[printed.isoformat()] = reading
+    return printed
+
+
 def run(web: Web, store: Store, today: date) -> int:
     on_page = parse(web.get(PAGE).text)
-    stored = {
+    found = {
         date.fromisoformat(item["effective"]): item["links"]["image"]
         for item in store.read_items(f"{NAME}-litro-")
         if item.get("effective") and item.get("links", {}).get("image")
     }
-    lists = sorted(({**stored, **dict(on_page)}).items())
-    lists = [(day, image) for day, image in lists if day >= HISTORY_START]
-
     readings: dict[str, Any] = (store.read_state(NAME) or {}).get("lists", {})
     if not ocr.available():
         print("gas: tesseract is not installed, so the price lists stay images")
+    for day, image in on_page:
+        listed = day or _date_of(web, image, readings)
+        if listed:
+            found[listed] = image
+    lists = sorted((day, image) for day, image in found.items() if day >= HISTORY_START)
+
     for day, image in lists:
         reading = readings.get(day.isoformat())
         if not ocr.available() or (
             reading and reading.get("image") == image and reading.get("reader") == READER
         ):
             continue
-        web.pause(1.0)
         try:
-            data = web.get(image).content
+            reading, _ = _read(web, image)
         except httpx.HTTPError:
             continue  # tried again on the next run
-        reading = {"image": image, "reader": READER}
-        try:
-            reading["sizes"], reading["prices"] = parse_prices(ocr.table_text(data))
-        except (ValueError, OSError, subprocess.SubprocessError) as error:
-            reading["error"] = f"{type(error).__name__}: {error}"[:200]
         readings[day.isoformat()] = reading
     store.write_state(NAME, {"lists": readings})
 
