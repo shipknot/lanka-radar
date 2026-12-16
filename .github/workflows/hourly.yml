@@ -39,11 +39,14 @@ jobs:
           fi
 
       # The next run first, so a hiccup starting Scrape can't break the chain. A
-      # run already waiting (one started by hand) carries the chain instead.
+      # run already waiting (one started by hand) carries the chain instead, if
+      # it is less than two hours old: an older one that never finished is stuck
+      # in GitHub's queue and would leave the chain with no next run.
       - name: Start the next run
         run: |
+          since=$(date -u -d '2 hours ago' +%Y-%m-%dT%H:%M:%SZ)
           waiting=$(gh api "repos/$GH_REPO/actions/workflows/hourly.yml/runs?per_page=20" \
-            --jq "[.workflow_runs[] | select(.status != \"completed\" and .id != $GITHUB_RUN_ID)] | length")
+            --jq "[.workflow_runs[] | select(.status != \"completed\" and .id != $GITHUB_RUN_ID and .created_at > \"$since\")] | length")
           if [ "$waiting" -eq 0 ]; then
             gh workflow run hourly.yml --ref main
           else

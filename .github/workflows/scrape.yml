@@ -79,7 +79,9 @@ jobs:
       # Started from here rather than on workflow_run: events from a run's own
       # token start no workflows (dispatches excepted), and the hourly chain's
       # runs are started with that token. A hiccup here waits for the next run.
+      # A run that failed to report an outage still committed its data.
       - name: Publish
+        if: ${{ !cancelled() }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -95,15 +97,19 @@ jobs:
         run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/scrape.yml/enable"
 
       # If no Hourly run is waiting (the first time, or after a GitHub hiccup),
-      # start one. A failure here mustn't fail the run, or Pages would skip it.
+      # start one. A waiting run is less than two hours old; an older one that
+      # never finished is one GitHub left stuck in its queue (as on 7 Dec 2026),
+      # and carries nothing. A failure here mustn't fail the run (and email you):
+      # the next run tries again.
       - name: Keep the hourly chain going
         if: ${{ !cancelled() }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          since=$(date -u -d '2 hours ago' +%Y-%m-%dT%H:%M:%SZ)
           waiting=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/hourly.yml/runs?per_page=20" \
-            --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+            --jq "[.workflow_runs[] | select(.status != \"completed\" and .created_at > \"$since\")] | length")
           if [ "$waiting" -eq 0 ]; then
             gh workflow run hourly.yml --repo "$GITHUB_REPOSITORY" --ref main
             echo "Started the hourly chain again."
