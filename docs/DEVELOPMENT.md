@@ -118,6 +118,10 @@ Every push to `main` that ships a change publishes a release (`.github/workflows
 - The Android version code is `major * 1000000 + minor * 1000 + patch`, so it always grows.
 - Each release carries the signed `lanka-radar-X.Y.Z.apk` (for 64-bit ARM phones), `lanka-radar-X.Y.Z.aab` (the bundle for Google Play, every CPU type, uploaded there by hand) and `SHA256SUMS.txt`. Both are signed with the same key and carry the same version code, so a phone can move between them without reinstalling. Notes come from `CHANGELOG.md` when it has a section for the version, otherwise from the commits.
 
+### Google Play
+
+The app is on Google Play in Sri Lanka, published by ShipKnot; its closed test track stays open in every country. The workflow never uploads to Play, so a release reaches Play's users only once its bundle is uploaded by hand: in Play Console, Test and release > Production > Create new release, upload `lanka-radar-X.Y.Z.aab` from the GitHub release, add release notes (500 characters at most) and save, then Send changes for review on the Publishing overview. Google reviews every update, usually within a few days, and an approved one goes live at once (managed publishing is off). Play App Signing holds a copy of the release key, so Play's builds are signed like the APK. The listing's texts and Play Console answers are in `docs/store/listing.md`; the description may link only to sites that open from abroad, since Play's reviewers check each link from outside Sri Lanka.
+
 ### Signing key (one time)
 
 Android only installs an update signed with the same key as the installed app, so every release uses one key. Create it once and keep a backup somewhere safe:

@@ -47,11 +47,17 @@ The sites of HARTI and the Public Service Commission, and the Central Bank's mai
 Lanka Radar is an independent app by ShipKnot. It is not affiliated with or endorsed by the Government of Sri Lanka or any of these sources.
 ```
 
-**Release notes** for the first release (500 at most)
+**Release notes** (500 at most) of the first production release (17 December 2026):
 
 ```text
-Lanka Radar's first release on Google Play: prices, notices, dates and power cuts from Sri Lanka's official sources, in one app.
+- Fuel, LP gas and market prices, with history
+- Gazettes, exam notices and government jobs
+- Holidays, long weekends and exam dates
+- Load shedding and power cuts at your places
+- Alerts only for what you switch on
 ```
+
+The closed test's first release had one line: "Lanka Radar's first release on Google Play: prices, notices, dates and power cuts from Sri Lanka's official sources, in one app."
 
 ## Store settings
 
