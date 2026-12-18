@@ -13,6 +13,7 @@
   "links": {
     "page": "https://documents.gov.lk/web/gazettes",
     "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(04.12.2026)%20-%20Press_1796816854.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.04%20Part%20I-II%20A%20(S)%20press_1797569541.pdf",
     "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.04%20%20I-II%20A%20(T)%20B%2082854_1797406931.pdf"
   },
   "data": {
