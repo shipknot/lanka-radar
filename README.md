@@ -15,6 +15,8 @@
 </p>
 
 <p align="center">
+  <a href="https://play.google.com/store/apps/details?id=app.lankaradar"><b>Get it on Google Play</b></a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="https://github.com/shipknot/lanka-radar/releases/latest"><b>Download the APK</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="#what-it-watches">What it watches</a>
@@ -156,11 +158,10 @@ flowchart LR
 
 ## Install
 
-1. Download the APK from the [latest release](https://github.com/shipknot/lanka-radar/releases/latest). It needs Android 7.0 or newer on a 64-bit (arm64) phone.
-2. Open it and allow installs from your browser or file manager when Android asks.
-3. For alerts on time, set the app's battery use to **No restrictions** (on Xiaomi phones, turn on **Autostart** too).
+- **Google Play**, in Sri Lanka: [Lanka Radar on Google Play](https://play.google.com/store/apps/details?id=app.lankaradar). Play keeps it up to date.
+- **APK**, anywhere: download it from the [latest release](https://github.com/shipknot/lanka-radar/releases/latest), open it and allow installs from your browser or file manager when Android asks. It needs Android 7.0 or newer on a 64-bit (arm64) phone, and a new release installs over the old one and keeps your data.
 
-A new release installs over the old one and keeps your data.
+Both are signed with the same key, so you can move from one to the other without uninstalling. For alerts on time, set the app's battery use to **No restrictions** (on Xiaomi phones, turn on **Autostart** too).
 
 ## Build it yourself
 
