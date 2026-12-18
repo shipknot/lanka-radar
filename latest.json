@@ -2,6 +2,34 @@
   "schema": 1,
   "items": [
     {
+      "id": "gazette-2519-02",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE NAMALOYA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-14",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208228%20(E)_1797594099.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208228%20(S)_1797594092.pdf"
+      },
+      "data": {
+        "number": "2519/02",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si"
+        ],
+        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE NAMALOYA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+      },
+      "alert": true
+    },
+    {
       "id": "exam-2499",
       "source": "exams",
       "topic": "exams",
@@ -6232,175 +6260,6 @@
           "ta"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE PUTTALAM PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
-      },
-      "alert": true
-    },
-    {
-      "id": "gas-litro-2026-10-06",
-      "source": "gas",
-      "topic": "prices",
-      "issuer": "Litro Gas Lanka",
-      "headline": {
-        "en": "Litro gas prices from 6 Oct 2026",
-        "ta": null
-      },
-      "keyNumbers": [
-        {
-          "label": "12.5 kg",
-          "value": 4365.0,
-          "unit": "LKR"
-        },
-        {
-          "label": "5 kg",
-          "value": 1750.0,
-          "unit": "LKR"
-        },
-        {
-          "label": "2.3 kg",
-          "value": 815.0,
-          "unit": "LKR"
-        }
-      ],
-      "published": "2026-10-06",
-      "effective": "2026-10-06",
-      "links": {
-        "image": "https://www.litrogas.com/wp-content/uploads/2026/10/Price-List-06.10.2026.webp",
-        "page": "https://www.litrogas.com/price-list/"
-      },
-      "data": {
-        "sizes": [
-          "12.5 kg",
-          "5 kg",
-          "2.3 kg"
-        ],
-        "districts": {
-          "Ampara": [
-            4721.84,
-            1961.18,
-            986.06
-          ],
-          "Anuradhapura": [
-            4555.7,
-            1863.0,
-            904.86
-          ],
-          "Badulla": [
-            4665.66,
-            1930.3,
-            968.25
-          ],
-          "Batticaloa": [
-            4675.1,
-            1933.57,
-            963.28
-          ],
-          "Colombo": [
-            4365.0,
-            1750.0,
-            815.0
-          ],
-          "Galle": [
-            4467.42,
-            1810.85,
-            861.73
-          ],
-          "Gampaha": [
-            4365.0,
-            1750.0,
-            815.0
-          ],
-          "Hambantota": [
-            4556.72,
-            1863.62,
-            905.38
-          ],
-          "Jaffna": [
-            4748.84,
-            1977.13,
-            999.25
-          ],
-          "Kalutara": [
-            4428.02,
-            1787.52,
-            842.45
-          ],
-          "Kandy": [
-            4493.68,
-            1827.53,
-            879.28
-          ],
-          "Kegalle": [
-            4408.23,
-            1775.87,
-            832.81
-          ],
-          "Kilinochchi": [
-            4678.23,
-            1935.41,
-            964.73
-          ],
-          "Kurunegala": [
-            4457.27,
-            1804.7,
-            856.67
-          ],
-          "Mannar": [
-            4626.83,
-            1905.04,
-            939.62
-          ],
-          "Matale": [
-            4521.43,
-            1844.14,
-            893.65
-          ],
-          "Matara": [
-            4500.65,
-            1830.48,
-            877.98
-          ],
-          "Monaragala": [
-            4658.5,
-            1923.74,
-            955.09
-          ],
-          "Mullaitivu": [
-            4678.23,
-            1935.41,
-            964.73
-          ],
-          "Nuwara Eliya": [
-            4594.12,
-            1887.62,
-            931.28
-          ],
-          "Polonnaruwa": [
-            4538.03,
-            1852.57,
-            896.25
-          ],
-          "Puttalam": [
-            4455.07,
-            1803.48,
-            855.64
-          ],
-          "Ratnapura": [
-            4481.97,
-            1819.44,
-            868.85
-          ],
-          "Trincomalee": [
-            4599.31,
-            1888.78,
-            926.17
-          ],
-          "Vavuniya": [
-            4626.83,
-            1905.04,
-            939.62
-          ]
-        },
-        "district": "Colombo"
       },
       "alert": true
     }
