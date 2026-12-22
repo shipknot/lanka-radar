@@ -1,0 +1,30 @@
+{
+  "id": "gazette-2519-23",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Election Commission",
+  "headline": {
+    "en": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Mirigama Pradeshiya Sabha",
+    "ta": "உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் (262 ஆம் அத்தியாயம்) 10அ(1)(அ) ஆம் பிரிவின் கீழான அறிவித்தல் மீரிகம பிரதேச சபை"
+  },
+  "keyNumbers": [],
+  "published": "2026-12-16",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208232%20(E)_1797938475.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208232%20(S)_1797938459.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208232%20(T)_1797921808.pdf"
+  },
+  "data": {
+    "number": "2519/23",
+    "group": "elections",
+    "languages": [
+      "en",
+      "si",
+      "ta"
+    ],
+    "title": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Mirigama Pradeshiya Sabha"
+  },
+  "alert": true
+}
