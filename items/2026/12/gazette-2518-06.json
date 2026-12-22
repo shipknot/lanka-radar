@@ -5,7 +5,7 @@
   "issuer": "Election Commission",
   "headline": {
     "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE CHAVAKACHCHERI URBAN COUNCIL UNDER SECTION 66A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
-    "ta": null
+    "ta": "(262 ஆம் அத்தியாயமான) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(அ) என்னும் பிரிவின் கீழ் சாவகச்சேரி நகர சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
   },
   "keyNumbers": [],
   "published": "2026-12-08",
@@ -13,14 +13,16 @@
   "links": {
     "page": "https://documents.gov.lk/web/extra_gazettes",
     "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208214%20(E)_1797938390.pdf",
-    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208214%20(S)_1797938382.pdf"
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208214%20(S)_1797938382.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208214%20(T)%20IV(B)_1797940932.pdf"
   },
   "data": {
     "number": "2518/06",
     "group": "elections",
     "languages": [
       "en",
-      "si"
+      "si",
+      "ta"
     ],
     "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE CHAVAKACHCHERI URBAN COUNCIL UNDER SECTION 66A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
   },
