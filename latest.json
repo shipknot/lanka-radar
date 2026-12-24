@@ -771,6 +771,34 @@
       "alert": true
     },
     {
+      "id": "gazette-2517-42",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Department of Labour",
+      "headline": {
+        "en": "SPECIAL ALLOWANCE PAYABLE TO WORKERS IN THE COCOA, CARDAMOM AND PEPPER GROWING AND MANUFACTURING TRADE",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-03",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48670(E)(C)%20%20%5BI-I%5D%20Koko_1797584029.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48670(S)(C)%20%20%5BI%20-%20I%5D%20KoKo_1797584012.pdf"
+      },
+      "data": {
+        "number": "2517/42",
+        "group": "labour",
+        "languages": [
+          "en",
+          "si"
+        ],
+        "title": "SPECIAL ALLOWANCE PAYABLE TO WORKERS IN THE COCOA, CARDAMOM AND PEPPER GROWING AND MANUFACTURING TRADE"
+      },
+      "alert": true
+    },
+    {
       "id": "gazette-2517-35",
       "source": "gazettes",
       "topic": "gazettes",
@@ -795,6 +823,34 @@
           "si"
         ],
         "title": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Revocation of Order under Section 4(1)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2517-34",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Ministry of Labour",
+      "headline": {
+        "en": "WAGES BOARDS ORDINANCE Notification WAGES BOARD FOR THE ENGINEERING TRADE",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-02",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48666%20(E)%20I-I%20Press_1797243731.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48666%20(S)%20I-I%20Press_1797243717.pdf"
+      },
+      "data": {
+        "number": "2517/34",
+        "group": "labour",
+        "languages": [
+          "en",
+          "si"
+        ],
+        "title": "WAGES BOARDS ORDINANCE Notification WAGES BOARD FOR THE ENGINEERING TRADE"
       },
       "alert": true
     },
@@ -6211,60 +6267,6 @@
         "page": 38,
         "number": "2510",
         "closes": "2026-11-09"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2510-85456cc3",
-      "source": "weekly",
-      "topic": "jobs",
-      "issuer": "Commission to Investigate Allegations of Bribery or Corruption",
-      "headline": {
-        "en": "Open Recruitment To The Post of Additional Director-General Of The Commission To Investigate Allegations Of Bribery Or Corruption - 2026",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-09",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(09.10.2026)%20-%20Press%20(E)_1792148816.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.09%20Part%20I-II%20A%20(S)%20press-_1792405264.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2009.10.2026%20Press_1792997331.pdf"
-      },
-      "data": {
-        "week": "2026-10-09",
-        "section": "vacancies",
-        "page": 12,
-        "number": "2510",
-        "closes": "2026-11-09"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2510-76d01e6c",
-      "source": "weekly",
-      "topic": "jobs",
-      "issuer": "Department of Government Factory",
-      "headline": {
-        "en": "Open Recruitment To Posts In The Primary Unskilled Service Category (PL 1) - 2026",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-09",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(09.10.2026)%20-%20Press%20(E)_1792148816.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.09%20Part%20I-II%20A%20(S)%20press-_1792405264.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2009.10.2026%20Press_1792997331.pdf"
-      },
-      "data": {
-        "week": "2026-10-09",
-        "section": "vacancies",
-        "page": 17,
-        "number": "2510",
-        "closes": "2026-11-06"
       },
       "alert": false
     }

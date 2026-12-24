@@ -1,0 +1,28 @@
+{
+  "id": "gazette-2517-42",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Department of Labour",
+  "headline": {
+    "en": "SPECIAL ALLOWANCE PAYABLE TO WORKERS IN THE COCOA, CARDAMOM AND PEPPER GROWING AND MANUFACTURING TRADE",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-12-03",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48670(E)(C)%20%20%5BI-I%5D%20Koko_1797584029.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48670(S)(C)%20%20%5BI%20-%20I%5D%20KoKo_1797584012.pdf"
+  },
+  "data": {
+    "number": "2517/42",
+    "group": "labour",
+    "languages": [
+      "en",
+      "si"
+    ],
+    "title": "SPECIAL ALLOWANCE PAYABLE TO WORKERS IN THE COCOA, CARDAMOM AND PEPPER GROWING AND MANUFACTURING TRADE"
+  },
+  "alert": true
+}
