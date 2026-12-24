@@ -1,0 +1,28 @@
+{
+  "id": "gazette-2518-10",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Election Commission",
+  "headline": {
+    "en": "LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Notice under Section 66g",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-12-08",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208217%20(E)%20%20IV%20(B)%20L.A.E.O%20Notices_1798100667.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208217%20-%20%20IV-B%20-%20(S)%20(66g)%20L.A.E.O%20Notices_1798100656.pdf"
+  },
+  "data": {
+    "number": "2518/10",
+    "group": "elections",
+    "languages": [
+      "en",
+      "si"
+    ],
+    "title": "LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Notice under Section 66g"
+  },
+  "alert": true
+}

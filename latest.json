@@ -2,6 +2,32 @@
   "schema": 1,
   "items": [
     {
+      "id": "gazette-2519-38",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Public Utilities Commission",
+      "headline": {
+        "en": "PUBLIC UTILITIES COMMISSION OF SRI LANKA Publishing of Revised Expenditure Budget - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-17",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208239%20-%20I%20(I)%20(E)%20Public%20Utilities%20Commission_1798100793.pdf"
+      },
+      "data": {
+        "number": "2519/38",
+        "group": "energy",
+        "languages": [
+          "en"
+        ],
+        "title": "PUBLIC UTILITIES COMMISSION OF SRI LANKA Publishing of Revised Expenditure Budget - 2026"
+      },
+      "alert": true
+    },
+    {
       "id": "gazette-2519-27",
       "source": "gazettes",
       "topic": "gazettes",
@@ -146,6 +172,34 @@
           "ta"
         ],
         "title": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Mirigama Pradeshiya Sabha"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2519-21",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Musali Pradeshiya Sabha",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-16",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208231%20(E)%20%20IV%20(B)%20%2010A(1)%20(a)%20L.A.E.O%20Notices_1798100721.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208231%20-%20%20IV-B%20-%20(S)%2010A(1)(a)%20(262)_1798100713.pdf"
+      },
+      "data": {
+        "number": "2519/21",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si"
+        ],
+        "title": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Musali Pradeshiya Sabha"
       },
       "alert": true
     },
@@ -365,6 +419,34 @@
         "languages": [
           "ta"
         ]
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2518-10",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Notice under Section 66g",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-08",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208217%20(E)%20%20IV%20(B)%20L.A.E.O%20Notices_1798100667.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208217%20-%20%20IV-B%20-%20(S)%20(66g)%20L.A.E.O%20Notices_1798100656.pdf"
+      },
+      "data": {
+        "number": "2518/10",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si"
+        ],
+        "title": "LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Notice under Section 66g"
       },
       "alert": true
     },
@@ -6185,86 +6267,6 @@
         "week": "2026-10-09",
         "section": "vacancies",
         "page": 9,
-        "number": "2510",
-        "closes": "2026-11-09"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2510-e38dd29c",
-      "source": "weekly",
-      "topic": "jobs",
-      "issuer": "Registrar General's Department",
-      "headline": {
-        "en": "Post of Registrar of Muslim Marriages (Sinhala)",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-09",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(09.10.2026)%20-%20Press%20(E)_1792148816.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.09%20Part%20I-II%20A%20(S)%20press-_1792405264.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2009.10.2026%20Press_1792997331.pdf"
-      },
-      "data": {
-        "week": "2026-10-09",
-        "section": "vacancies",
-        "page": 4,
-        "number": "2510",
-        "closes": "2026-11-09"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2510-b1b640ff",
-      "source": "weekly",
-      "topic": "exams",
-      "issuer": "Homeopathic Medical Council",
-      "headline": {
-        "en": "Applications are invited for the NVQ course for the employment of pharmaceutical Dispenser",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-09",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(09.10.2026)%20-%20Press%20(E)_1792148816.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.09%20Part%20I-II%20A%20(S)%20press-_1792405264.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2009.10.2026%20Press_1792997331.pdf"
-      },
-      "data": {
-        "week": "2026-10-09",
-        "section": "exams",
-        "page": 44,
-        "number": "2510"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2510-b14fb51f",
-      "source": "weekly",
-      "topic": "exams",
-      "issuer": "Ministry of Health and Mass Media",
-      "headline": {
-        "en": "Recruitment of B.Sc. (Nursing) Graduates for the Orientation and Coordination Course - 2026",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-09",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(09.10.2026)%20-%20Press%20(E)_1792148816.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.09%20Part%20I-II%20A%20(S)%20press-_1792405264.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2009.10.2026%20Press_1792997331.pdf"
-      },
-      "data": {
-        "week": "2026-10-09",
-        "section": "exams",
-        "page": 38,
         "number": "2510",
         "closes": "2026-11-09"
       },

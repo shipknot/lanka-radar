@@ -1,0 +1,26 @@
+{
+  "id": "gazette-2519-38",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Public Utilities Commission",
+  "headline": {
+    "en": "PUBLIC UTILITIES COMMISSION OF SRI LANKA Publishing of Revised Expenditure Budget - 2026",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-12-17",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208239%20-%20I%20(I)%20(E)%20Public%20Utilities%20Commission_1798100793.pdf"
+  },
+  "data": {
+    "number": "2519/38",
+    "group": "energy",
+    "languages": [
+      "en"
+    ],
+    "title": "PUBLIC UTILITIES COMMISSION OF SRI LANKA Publishing of Revised Expenditure Budget - 2026"
+  },
+  "alert": true
+}

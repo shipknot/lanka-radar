@@ -1,0 +1,28 @@
+{
+  "id": "gazette-2519-21",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Election Commission",
+  "headline": {
+    "en": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Musali Pradeshiya Sabha",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-12-16",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208231%20(E)%20%20IV%20(B)%20%2010A(1)%20(a)%20L.A.E.O%20Notices_1798100721.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208231%20-%20%20IV-B%20-%20(S)%2010A(1)(a)%20(262)_1798100713.pdf"
+  },
+  "data": {
+    "number": "2519/21",
+    "group": "elections",
+    "languages": [
+      "en",
+      "si"
+    ],
+    "title": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Musali Pradeshiya Sabha"
+  },
+  "alert": true
+}
