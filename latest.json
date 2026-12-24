@@ -711,6 +711,36 @@
       "alert": false
     },
     {
+      "id": "gazette-2517-59",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Public Utilities Commission of Sri Lanka",
+      "headline": {
+        "en": "Public Utilities Commission of Sri Lanka - Sri Lanka Electricity Act, No. 36 of 2024",
+        "ta": "2024 ஆம் ஆண்டின் 36 ஆம் இலக்க இலங்கை மின்சாரச் சட்டம் பிரிவு 28 இன் உட்பிரிவு (1) இன் கீழான கட்டளை"
+      },
+      "keyNumbers": [],
+      "published": "2026-12-04",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208204%20(E)_1797074551.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208204%20(S)%20I-I_1797070668.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208204%20(T)%20I-I_1797074540.pdf"
+      },
+      "data": {
+        "number": "2517/59",
+        "group": "energy",
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "SRI LANKA ELECTRICITY ACT, No. 36 OF 2024 Order under Sub section (1) of the Section 28"
+      },
+      "alert": true
+    },
+    {
       "id": "gazette-2517-48",
       "source": "gazettes",
       "topic": "gazettes",
@@ -6235,33 +6265,6 @@
         "page": 17,
         "number": "2510",
         "closes": "2026-11-06"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2510-33f70a63",
-      "source": "weekly",
-      "topic": "exams",
-      "issuer": "Sri Lanka Railway Department",
-      "headline": {
-        "en": "Open Written Competitive Examination for Recruitment to Railway Security (Male/Female) Grade III in the Railway Security Service of Sri Lanka Railway Department - 2026",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-09",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(09.10.2026)%20-%20Press%20(E)_1792148816.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.09%20Part%20I-II%20A%20(S)%20press-_1792405264.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2009.10.2026%20Press_1792997331.pdf"
-      },
-      "data": {
-        "week": "2026-10-09",
-        "section": "exams",
-        "page": 43,
-        "number": "2510",
-        "closes": "2026-10-16"
       },
       "alert": false
     }

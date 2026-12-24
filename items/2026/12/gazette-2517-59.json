@@ -1,0 +1,30 @@
+{
+  "id": "gazette-2517-59",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Public Utilities Commission of Sri Lanka",
+  "headline": {
+    "en": "Public Utilities Commission of Sri Lanka - Sri Lanka Electricity Act, No. 36 of 2024",
+    "ta": "2024 ஆம் ஆண்டின் 36 ஆம் இலக்க இலங்கை மின்சாரச் சட்டம் பிரிவு 28 இன் உட்பிரிவு (1) இன் கீழான கட்டளை"
+  },
+  "keyNumbers": [],
+  "published": "2026-12-04",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208204%20(E)_1797074551.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208204%20(S)%20I-I_1797070668.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208204%20(T)%20I-I_1797074540.pdf"
+  },
+  "data": {
+    "number": "2517/59",
+    "group": "energy",
+    "languages": [
+      "en",
+      "si",
+      "ta"
+    ],
+    "title": "SRI LANKA ELECTRICITY ACT, No. 36 OF 2024 Order under Sub section (1) of the Section 28"
+  },
+  "alert": true
+}
