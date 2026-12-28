@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lanka_radar/app/motion.dart';
+import 'package:lanka_radar/app/shown.dart';
 import 'package:lanka_radar/app/viz/underline_tabs.dart';
 import 'package:lanka_radar/core/data/feed_item.dart';
 import 'package:lanka_radar/core/format/dates.dart';
@@ -32,7 +33,7 @@ class _NoticesTabState extends State<NoticesTab> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<HomeCubit, HomeState>(
+    return WhileShown<HomeCubit, HomeState>(
       builder: (context, state) {
         final items = state.visibleItems;
         if (items == null) {

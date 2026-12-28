@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lanka_radar/app/motion.dart';
 import 'package:lanka_radar/app/share.dart';
+import 'package:lanka_radar/app/shown.dart';
 import 'package:lanka_radar/app/theme.dart';
 import 'package:lanka_radar/app/viz/marks.dart';
 import 'package:lanka_radar/app/viz/sparkline.dart';
@@ -145,7 +146,7 @@ class _PricesTabState extends State<PricesTab> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<HomeCubit, HomeState>(
+    return WhileShown<HomeCubit, HomeState>(
       buildWhen: _changed,
       builder: (context, state) {
         final now = state.nowCard;

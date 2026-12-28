@@ -46,7 +46,11 @@ class BackgroundSync {
     await _feed.refresh();
     await _feed.updatePhoneItems();
     try {
-      await _alerts.remindHolidays(await _phone.upcomingHolidays(), now: start);
+      await _alerts.remindHolidays(
+        await _phone.upcomingHolidays(),
+        now: start,
+        all: !await _alerts.appInFront(start),
+      );
     } on Exception {
       // Reminders that can't be scheduled now are scheduled on the next run;
       // they mustn't stop the alerts.

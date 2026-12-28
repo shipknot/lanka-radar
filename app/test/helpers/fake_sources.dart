@@ -84,6 +84,9 @@ class FakeSources {
   final reports = <String, List<int>>{};
   bool offline = false;
 
+  /// Sites that answer only once their future is done, by host.
+  final slow = <String, Future<void>>{};
+
   /// The hosts of the requests to the sources (the data site's not included).
   final requests = <String>[];
 
@@ -120,6 +123,7 @@ class FakeSources {
       };
     }
     requests.add(request.url.host);
+    await slow[request.url.host];
     final path = request.url.path;
     if (request.url.host == 'edlcare.edl.lk') {
       edlPaths.add(path);

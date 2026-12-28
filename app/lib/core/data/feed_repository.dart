@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:lanka_radar/core/data/data_branch.dart';
@@ -8,6 +9,14 @@ import 'package:lanka_radar/core/data/psc_jobs.dart';
 import 'package:lanka_radar/core/data/rate_moves.dart';
 import 'package:lanka_radar/core/data/search_text.dart';
 import 'package:lanka_radar/core/data/wholesale_prices.dart';
+
+/// Runs work that would hold the screen up: `Isolate.run` in the app, on
+/// another thread.
+typedef Apart = Future<T> Function<T>(FutureOr<T> Function() work);
+
+/// Runs it in place: in the background sync, which has no screen, and in
+/// tests, whose clock doesn't wait for other threads.
+Future<T> inPlace<T>(FutureOr<T> Function() work) async => work();
 
 /// The feed: items stored on the phone, refreshed from the data branch.
 ///
@@ -21,6 +30,7 @@ class FeedRepository {
   FeedRepository({
     required AppDatabase database,
     required DataBranch remote,
+    this._apart = inPlace,
     DateTime Function()? now,
   }) : _db = database,
        _branch = remote,
@@ -38,6 +48,7 @@ class FeedRepository {
 
   final AppDatabase _db;
   final DataBranch _branch;
+  final Apart _apart;
   final DateTime Function() _now;
 
   static const _lastVisit = 'lastVisit';
@@ -48,9 +59,28 @@ class FeedRepository {
   /// How many recent searches are kept.
   static const recentKept = 5;
 
-  /// Every stored item, newest first.
-  Stream<List<FeedItem>> watchItems() =>
-      _db.watchItems().map((rows) => [for (final row in rows) _item(row)]);
+  /// The rows [watchItems] gave last, and the items they were read into.
+  List<ItemRow> _rowsHeld = const [];
+  List<FeedItem> _itemsHeld = const [];
+
+  /// Every stored item, newest first. A change reads only the items it
+  /// touched again, and one that touched none gives the same list, so the
+  /// screens can tell at once that nothing is new.
+  Stream<List<FeedItem>> watchItems() => _db.watchItems().map(_itemsIn);
+
+  List<FeedItem> _itemsIn(List<ItemRow> rows) {
+    final held = {for (final (index, row) in _rowsHeld.indexed) row.id: index};
+    final items = <FeedItem>[];
+    var same = rows.length == _rowsHeld.length;
+    for (final (index, row) in rows.indexed) {
+      final at = held[row.id];
+      final known = at != null && _rowsHeld[at] == row;
+      items.add(known ? _itemsHeld[at] : _item(row));
+      same &= known && at == index;
+    }
+    _rowsHeld = rows;
+    return same ? _itemsHeld : _itemsHeld = items;
+  }
 
   /// Stored items whose headlines, issuer or number have a word starting with
   /// every word of [query], in any case; newest first.
@@ -221,7 +251,7 @@ class FeedRepository {
         }
         await _db.replaceMonth(
           month,
-          _rows(file.body, month, now),
+          await _rows(file.body, month, now),
           FileRow(path: path, hash: hash, fetchedAt: now),
         );
       }
@@ -291,7 +321,7 @@ class FeedRepository {
       }
       await _db.replaceTextMonth(
         month,
-        _textRows(file.body, month),
+        await _textRows(file.body, month),
         FileRow(path: path, hash: hash, fetchedAt: now),
       );
     }
@@ -301,20 +331,21 @@ class FeedRepository {
     );
   }
 
-  static List<TextsCompanion> _textRows(String body, String month) {
-    final json = jsonDecode(body) as Map<String, Object?>;
-    return [
-      for (final MapEntry(key: id, :value)
-          in (json['texts']! as Map<String, Object?>).entries)
-        if (value is String)
-          TextsCompanion.insert(
-            id: id,
-            month: month,
-            search: searchWords(value),
-            body: value,
-          ),
-    ];
-  }
+  Future<List<TextsCompanion>> _textRows(String body, String month) =>
+      _apart(() {
+        final json = jsonDecode(body) as Map<String, Object?>;
+        return [
+          for (final MapEntry(key: id, :value)
+              in (json['texts']! as Map<String, Object?>).entries)
+            if (value is String)
+              TextsCompanion.insert(
+                id: id,
+                month: month,
+                search: searchWords(value),
+                body: value,
+              ),
+        ];
+      });
 
   static FeedItem _item(ItemRow row) => FeedItem.fromJson(
     jsonDecode(row.json) as Map<String, Object?>,
@@ -330,13 +361,14 @@ class FeedRepository {
     ];
   }
 
-  static List<ItemsCompanion> _rows(String body, String month, DateTime now) {
-    final json = jsonDecode(body) as Map<String, Object?>;
-    return [
-      for (final raw in json['items']! as List<Object?>)
-        _row(raw! as Map<String, Object?>, month, now),
-    ];
-  }
+  Future<List<ItemsCompanion>> _rows(String body, String month, DateTime now) =>
+      _apart(() {
+        final json = jsonDecode(body) as Map<String, Object?>;
+        return [
+          for (final raw in json['items']! as List<Object?>)
+            _row(raw! as Map<String, Object?>, month, now),
+        ];
+      });
 
   static ItemsCompanion _row(
     Map<String, Object?> json,

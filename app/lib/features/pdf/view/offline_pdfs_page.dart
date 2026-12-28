@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lanka_radar/core/data/database.dart';
 import 'package:lanka_radar/core/format/dates.dart';
 import 'package:lanka_radar/core/format/headlines.dart';
+import 'package:lanka_radar/core/format/numbers.dart';
 import 'package:lanka_radar/core/pdf_store.dart';
 import 'package:lanka_radar/features/pdf/view/pdf_page.dart';
 
@@ -54,7 +55,7 @@ class OfflinePdfsPage extends StatelessWidget {
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                       child: Text(
                         '${rows.length} ${rows.length == 1 ? 'PDF' : 'PDFs'}, '
-                        '${size(total)}',
+                        '${fileSize(total)}',
                         style: muted,
                       ),
                     ),
@@ -66,7 +67,7 @@ class OfflinePdfsPage extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                         subtitle: Text(
-                          '${size(row.bytes)}$dot'
+                          '${fileSize(row.bytes)}$dot'
                           '${cardDate(row.openedAt, today: DateTime.now())}',
                         ),
                         trailing: IconButton(
@@ -89,8 +90,3 @@ class OfflinePdfsPage extends StatelessWidget {
     );
   }
 }
-
-/// 850 KB, 12.4 MB.
-String size(int bytes) => bytes < 1024 * 1024
-    ? '${(bytes / 1024).ceil()} KB'
-    : '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';

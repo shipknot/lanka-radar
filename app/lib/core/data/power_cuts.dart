@@ -275,10 +275,14 @@ double _toSegment(double ax, double ay, double bx, double by) {
 /// EDLCare's `outage-locations` answer for an area: a breakdown per entry, and
 /// maintenance once per job (EDLCare lists it once per line it covers, each
 /// with its own outline).
-List<Outage> parseOutages(String body) {
+List<Outage> parseOutages(String body) =>
+    outagesFrom(jsonDecode(body) as List<Object?>);
+
+/// [parseOutages] for an answer already decoded.
+List<Outage> outagesFrom(List<Object?> entries) {
   final breakdowns = <Outage>[];
   final jobs = <String, Outage>{};
-  for (final entry in jsonDecode(body) as List<Object?>) {
+  for (final entry in entries) {
     if (entry is! Map<String, Object?>) {
       continue;
     }

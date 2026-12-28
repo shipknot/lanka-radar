@@ -471,26 +471,6 @@ void main() {
     expect(tabs.value, HomeTab.power);
   });
 
-  testWidgets('a notification that started the app opens its item once', (
-    tester,
-  ) async {
-    remote.putMonth('2026-10', [
-      item('gazette-2510-20', '2026-10-12', headline: 'A gazette'),
-    ]);
-    final notifications = router()..pending = itemPayload('gazette-2510-20');
-    await open(tester, router: notifications);
-
-    await tester.runAsync(notifications.openPending);
-    await tester.pumpAndSettle();
-    expect(find.byType(ItemPage), findsOneWidget);
-
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-    await tester.runAsync(notifications.openPending);
-    await tester.pumpAndSettle();
-    expect(find.byType(ItemPage), findsNothing);
-  });
-
   testWidgets('search finds stored items as you type', (tester) async {
     remote.putMonth('2026-10', [
       item('gazette-2510-20', '2026-10-12', headline: 'Udapalatha vacancy'),

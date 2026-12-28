@@ -99,7 +99,7 @@ void main() {
     final opened = <Uri>[];
     await tester.pumpWidget(
       RepositoryProvider.value(
-        value: const AppInfo(version: '0.1.0 (1)'),
+        value: AppInfo(read: () async => '0.1.0 (1)'),
         child: MaterialApp(
           theme: AppTheme.light,
           home: AboutPage(
@@ -112,6 +112,7 @@ void main() {
       ),
     );
 
+    await tester.pump();
     expect(find.text('Version 0.1.0 (1)'), findsOneWidget);
     expect(
       find.textContaining('not affiliated with the Government of Sri Lanka'),

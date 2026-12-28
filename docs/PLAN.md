@@ -1,7 +1,7 @@
 # Lanka Radar plan
 
-Living document, updated as work proceeds. Last updated: 2026-12-18.
-Status: **M0 to M10 built, and half the redesign (M11a). M12 is done: Lanka Radar is on Google Play in Sri Lanka since 17 December 2026 (v0.21.1, the closed test's build), and on GitHub Releases for everyone else. The rest of the redesign moved to Later, with the other ideas for afterwards.**
+Living document, updated as work proceeds. Last updated: 2026-12-28.
+Status: **M0 to M12 built (M11 up to M11a): Lanka Radar is on Google Play in Sri Lanka since 17 December 2026 (v0.21.1), and on GitHub Releases for everyone else. Next: M13, a redesign of every main screen and a faster app, released together as 1.0; then the first promotion.**
 
 A personal Android app that watches Sri Lankan official sources (gazettes, price controls, fuel, exchange rates, holidays, exam notices) and tells you when something new lands. GitHub Actions does most of the watching and the app reads what it publishes; the two sources that only answer inside Sri Lanka are read by the app itself.
 
@@ -104,6 +104,18 @@ A personal Android app that watches Sri Lankan official sources (gazettes, price
   - Builds: the release workflow also builds an AAB with the same version and key and attaches it to the release; it is uploaded to Play by hand. geolocator's location foreground service (unused: the app asks for one position at a time) comes out of the manifest, so Play doesn't ask for a foreground service declaration; WorkManager's short service needs none. Versions stay automatic (no forced 1.0.0).
   - Order: the Play blockers first (permissions, the AAB, the data site), then the closed test (12 or more testers for 14 days: a testing community plus friends and family in Sri Lanka). The off-switch ships as a test update, as M11b would have before it moved to Later (27 Nov); then production access and a full rollout in Sri Lanka.
   - Accepted risk: with public traffic a phone source may block the app or change; the off-switch limits the harm, and its section says Paused until it is fixed.
+
+- **Redesign for 1.0 (M13 grilling, 2026-12-28, after two rounds of drawings and a clickable prototype with the day's data):**
+  - Why: too much scrolling, every screen looks the same, what matters doesn't stand out, and the app feels slow (opening, tabs, pages and above all scrolling). Promotion waits until this is done.
+  - Look: calm, like a finance app. Plain background, one teal accent, orange only for a price rise, a closing date and a power cut; graphs are the star and only where they need no explaining (prices, hours without power). Turned down: one strong colour per tab, coloured tiles sized by importance, a sentence with a plain list, and a bar graph of days off, which nobody could read.
+  - Today: only what is new or coming, the most important first and large; petrol, diesel, the dollar and the next holiday in one slim row.
+  - Prices: six icons, always all in sight (Fuel, Dollar, Gas, Food, Wholesale, Legal max), each opening its own page. The front has one large graph to drag, the foods moving fastest, then the daily prices.
+  - Notices: a job closing soon first, with its days left; then the latest in plain titles; routine election notices folded into one row.
+  - Dates: the whole year on one screen, holidays and long weekends marked; a month opens large with its days listed under it.
+  - Power: built around real cuts, since load shedding has happened on three days only (19 to 21 October): a radar with the place in the middle and the cuts around it, why the power is off and when it should be back, and the hours without power of the last 30 days. Load shedding shows only on days that have a schedule.
+  - First open: one screen to pick topics and a district; it can be skipped.
+  - English for now, with every text kept ready for Sinhala and Tamil.
+  - Built in small steps, each a GitHub release you can try; Google Play gets the finished 1.0 once, with new store pictures.
 
 ### Defaults (accepted 2026-10-16)
 
@@ -215,6 +227,21 @@ Screens:
 - Chart: draws in, scrub with ticks, ranges as underlined names, high, low and average as one range bar, changes with their bars.
 - Sources: the radar, each source a blip, nearer the centre the fresher, ochre once quiet; under it the list with times, no check marks.
 - Alerts: quiet hours as a 24 hour dial with its arc (drag either end); the switches as now. Offline PDFs: a bar of the space used out of 200 MB. Search and About: the new rows and title bar.
+
+### Redesign for 1.0 (M13)
+
+| Role | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| Background | `#FFFFFF` | `#0A1110` | the page; no box around a list |
+| Surface | `#F3F7F6` | `#121B1A` | the few cards: closing soon, the next holiday, a note |
+| Raised | `#E8EFED` | `#1B2725` | round icons, a chosen range, tracks |
+| Text, second, third | `#0C1614` `#5C6E69` `#95A49F` | `#EEF4F2` `#93A5A0` `#5F716C` | values, explanations, dates |
+| Teal | `#0B7F6E` | `#6FE0CB` | graphs, what can be tapped, a fall, a holiday |
+| Orange | `#B85E0A` | `#F5A65F` | a rise, a closing date, a power cut |
+
+- Type: Albert Sans. The main number 56 semibold with tight tracking, headings 15.5 semibold, rows 16 medium, details 13. Icons: Phosphor, duotone in round rows and filled for the chosen tab (MIT).
+- Motion says what changed: a graph draws itself once and slides into the next one when another price is picked, numbers roll, a month grows out of the year, a page comes from the side it goes back to. The radar's sweep is the only motion that never stops, and only while Power is on screen. Everything holds still with Android's animations off.
+- Speed is part of the design: the first screen before any chore, lists built as they are reached, nothing parsed on the thread that draws, hidden tabs asleep, and the phone's full refresh rate.
 
 ## Milestones
 
@@ -351,6 +378,18 @@ Published by ShipKnot in Sri Lanka; the decisions are under "Google Play (M12 gr
   - M12g3 (M11b and M11c, then new screenshots): dropped when M11b moved to Later; the store keeps its screenshots
 - [x] M12h (you): production access applied for once 12 or more testers had been in for 14 days, then production in Sri Lanka at full rollout; afterwards the README's install section got the Play link beside the APK (the data site's front page too), and the ShipKnot site a card
 
+### M13: Version 1.0
+
+The redesign; the decisions are under "Redesign for 1.0 (M13 grilling)" and the look under Design. Each step is a pull request with its tests.
+
+- [x] M13a, speed: the phone's full refresh rate, the first screen before the start-up chores, hidden tabs built late and asleep, month files read off the drawing thread, the phone's sources read side by side, load shedding groups looked up only when there is a schedule, PDFs that show how much has come
+- [ ] M13b, the kit (colours, icons, the graph, rolling numbers) and Prices with its six pages; a source that is down says so beside its last prices
+- [ ] M13c, Notices: closing soon, plain titles, more closing dates read from the notices themselves, a job gazette that is out in Sinhala or Tamil only
+- [ ] M13d, Dates: the year and its months; the official holidays, with the day after Vesak
+- [ ] M13e, Power: the radar, the cut on now, the hours without power
+- [ ] M13f, Today and the first open
+- [ ] M13g, the rest in the same look (notice, search, alerts, sources, about, the widget), checked on a phone in both modes; new store pictures; 1.0 to Google Play (you)
+
 ## Open questions
 
 - None right now.
@@ -364,7 +403,6 @@ Published by ShipKnot in Sri Lanka; the decisions are under "Google Play (M12 gr
 - Supermarket prices (Keells, Cargills, Glomark), if a fair way to read them turns up
 - More of the weekly gazettes (beyond vacancies and exams), Acts and Bills; water interruptions, if the Water Board starts publishing them
 - OCR (Tesseract, on GitHub's servers) for Tamil PDFs in a font the reader doesn't know, if one shows up
-- The rest of the redesign (M11b and M11c), set aside on 27 Nov
 
 ## Log
 
@@ -443,3 +481,5 @@ Published by ShipKnot in Sri Lanka; the decisions are under "Google Play (M12 gr
 | 2026-12-16 | The closed test: Play approved v0.21.1 on 1 December, once the description linked only sources that open from abroad, and 12 or more testers (a testing community and friends in Sri Lanka) stayed in for the 14 days, with no feedback sent and no app change needed. Over the same days the hourly chain had stopped: on 7 December GitHub left an Hourly run and a Scrape run stuck in its queue for good, and since the check for a waiting run counted the stuck one, no run started the chain again, so Scrape ran only on its schedule (about twice a day). A waiting run is now one less than two hours old, so a stuck run no longer counts. A run that fails to report an outage also publishes the data it committed. |
 | 2026-12-16 | Litro's prices had not updated since 7 December. Litro renamed its price list image (`Price-List-refill-12-7.webp`: no year, and not the prices' date, as the list itself says "Effective from 05 of December 2026"), so the reader found no dated list and the gas source failed from then on, while 23 of the 25 districts' prices had changed. A list whose file name has no date is now filed under the date printed on it, read by the same OCR as its prices and kept only when it falls within two months of the month the image went up; a list with no readable date fails the run rather than be filed under a guessed date. The IDs keep their form (`gas-litro-<date>`), so December's list is `gas-litro-2026-12-05`. |
 | 2026-12-18 | M12h: production access, applied for on 16 December once the closed test's 14 days were done, was granted the next day, and v0.21.1 (the closed test's build, the Prices fix included) went to production in Sri Lanka at full rollout, live on 17 December. The README and the data site's front page link the Play listing beside the APK, the ShipKnot site has a card, and DEVELOPMENT.md says how an update reaches Play: each release's AAB is uploaded by hand, then reviewed. M12 is done. |
+| 2026-12-28 | M13 grilled, over two rounds of drawings and a clickable prototype with the day's data: the decisions are under "Redesign for 1.0 (M13 grilling)", the look under Design, the steps under M13. One fact behind the new Power screen: EDLCare has listed load shedding on three days only since the app began (19 to 21 October); the rest of what it lists is breakdowns and maintenance. |
+| 2026-12-28 | M13a, speed. Since Flutter 3.29 the app's code runs on Android's main thread, so each slow plugin call and each file parsed there holds up the next frame. Measured with the day's live data in a debug build on a PC, good only for comparing: the first sync held up drawing 19 times, 1.2 seconds in all, now 3 times and 32 ms in all; the longest frame while the stored data arrives went from 315 to about 60 ms. The app now asks for the phone's fastest screen mode (Flutter doesn't, and many phones then keep it at 60 frames a second). The first screen comes before the notifications, the version and the background sync are set up; only a widget tap may hold the splash, for 300 ms at most, so the app opens on its tab. A tab is built when it is first opened, kept from then on, and sleeps while hidden. Month files are read on another thread, and of the items only the changed ones are read again. The phone's own sources are read side by side, each number shown once its site answers. At most 10 holiday reminders are set (it was every holiday known), and while the app is open only the missing ones, since the plugin writes its whole list again for each; the background sync still sets them all. The widget saves only what changed. Load shedding outlines, several MB for a place in no group, are fetched only while a schedule lists slots. A PDF shows how much of it has come, and one that gets nowhere for 8 seconds is asked for once more: the gazette site drops a connection now and then and is often fine a moment later. |

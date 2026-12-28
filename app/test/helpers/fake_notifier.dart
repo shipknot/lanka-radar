@@ -19,6 +19,9 @@ class FakeNotifier implements Notifier {
   /// The holiday reminders scheduled now.
   var reminders = <HolidayReminder>[];
 
+  /// Whether they were all set again, or only the new ones.
+  bool? allSetAgain;
+
   final powerAlerts = <PowerAlert>[];
   final weekly = <WeeklyAlert>[];
 
@@ -43,8 +46,13 @@ class FakeNotifier implements Notifier {
   Future<void> showFuelChange(String changes) async => fuelChanges.add(changes);
 
   @override
-  Future<void> scheduleHolidays(List<HolidayReminder> reminders) async =>
-      this.reminders = reminders;
+  Future<void> scheduleHolidays(
+    List<HolidayReminder> reminders, {
+    required bool all,
+  }) async {
+    this.reminders = reminders;
+    allSetAgain = all;
+  }
 
   @override
   Future<void> showPowerAlerts(List<PowerAlert> alerts) async =>

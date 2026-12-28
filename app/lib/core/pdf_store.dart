@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -26,6 +27,7 @@ class PdfStore {
     Future<Directory> Function()? folder,
     DateTime Function()? now,
     this.limit = 200 * 1024 * 1024,
+    this.patience = const Duration(seconds: 8),
   }) : _db = database,
        _client = client ?? http.Client(),
        _folder = folder ?? _defaultFolder,
@@ -37,6 +39,10 @@ class PdfStore {
   final DateTime Function() _now;
   final int limit;
 
+  /// How long a site has to start answering, before it is asked once more, and
+  /// how long a download may stand still.
+  final Duration patience;
+
   static Future<Directory> _defaultFolder() async =>
       Directory('${(await getApplicationSupportDirectory()).path}/pdfs');
 
@@ -44,7 +50,13 @@ class PdfStore {
   Stream<List<PdfRow>> watch() => _db.watchPdfs();
 
   /// The PDF at [url] on the phone: the copy kept, or downloaded now and kept.
-  Future<File> open(String url, {required String title}) async {
+  /// [onProgress] gets the bytes so far, and how many there will be when the
+  /// site says.
+  Future<File> open(
+    String url, {
+    required String title,
+    void Function(int bytes, int? of)? onProgress,
+  }) async {
     final folder = await _folder();
     final known = await _db.pdf(url);
     if (known != null) {
@@ -54,18 +66,7 @@ class PdfStore {
         return file;
       }
     }
-    final http.Response response;
-    try {
-      response = await _client
-          .get(Uri.parse(url), headers: {'User-Agent': userAgent})
-          .timeout(const Duration(minutes: 2));
-    } on Exception catch (error) {
-      throw PdfException("Couldn't download it ($error)");
-    }
-    final bytes = response.bodyBytes;
-    if (response.statusCode != 200 || !_isPdf(bytes)) {
-      throw PdfException("Couldn't download it (${response.statusCode})");
-    }
+    final bytes = await _download(Uri.parse(url), onProgress);
     final name = '${fileName(url)}.pdf';
     final file = File('${folder.path}/$name');
     await file.parent.create(recursive: true);
@@ -82,6 +83,37 @@ class PdfStore {
     );
     await _trim(folder);
     return file;
+  }
+
+  /// Reads the PDF at [url]. The sites drop a connection now and then and are
+  /// often fine a moment later, so one that gets nowhere is tried again.
+  Future<Uint8List> _download(
+    Uri url,
+    void Function(int bytes, int? of)? onProgress,
+  ) async {
+    for (var again = true; ; again = false) {
+      try {
+        final response = await _client
+            .send(http.Request('GET', url)..headers['User-Agent'] = userAgent)
+            .timeout(patience);
+        final body = BytesBuilder(copy: false);
+        await response.stream.timeout(patience).forEach((chunk) {
+          body.add(chunk);
+          onProgress?.call(body.length, response.contentLength);
+        });
+        final bytes = body.takeBytes();
+        if (response.statusCode != 200 || !_isPdf(bytes)) {
+          throw PdfException("Couldn't download it (${response.statusCode})");
+        }
+        return bytes;
+      } on PdfException {
+        rethrow;
+      } on Exception catch (error) {
+        if (!again) {
+          throw PdfException("Couldn't download it ($error)");
+        }
+      }
+    }
   }
 
   Future<bool> isSaved(String url) async =>

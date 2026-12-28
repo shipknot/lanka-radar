@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -20,12 +21,15 @@ class DataBranch {
   final http.Client _client;
   final Uri _base;
 
+  /// How long a file may take, on a slow connection too: past it the refresh
+  /// fails and says so.
+  static const _patience = Duration(minutes: 1);
+
   /// The file at [path], or null when it is unchanged since [etag].
   Future<Fetched?> get(String path, {String? etag}) async {
-    final response = await _client.get(
-      _base.resolve(path),
-      headers: {'If-None-Match': ?etag},
-    );
+    final response = await _client
+        .get(_base.resolve(path), headers: {'If-None-Match': ?etag})
+        .timeout(_patience);
     if (response.statusCode == 304) {
       return null;
     }

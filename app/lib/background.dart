@@ -23,7 +23,7 @@ void callbackDispatcher() {
   Workmanager().executeTask((task, input) async {
     final database = AppDatabase();
     try {
-      final notifier = await LocalNotifier.start();
+      final notifier = LocalNotifier();
       await BackgroundSync(
         feed: FeedRepository(database: database, remote: DataBranch()),
         phone: NowRepository(

@@ -58,6 +58,17 @@ void main() {
     },
   );
 
+  test('an answer in another shape is a failure like any other', () async {
+    sources.ceypetco = '["maintenance"]';
+
+    await phone.refresh();
+
+    final status = await phone.status(NowRepository.ceypetcoSource);
+    expect(status.lastSuccess, isNull);
+    expect(status.lastError, isNotNull);
+    expect((await phone.load(const [])).rates, isNotEmpty);
+  });
+
   test('a price CEYPETCO changes keeps the one before', () async {
     await phone.refresh();
     final json = jsonDecode(sources.ceypetco) as Map<String, Object?>;
@@ -439,7 +450,21 @@ void main() {
         });
       });
 
+      test('no group is looked up while nothing is scheduled', () async {
+        sources.powerSchedule = '[]';
+        await phone.refresh();
+        expect(await phone.groupsDue(), isFalse);
+        expect(sources.groupQueries, isEmpty);
+
+        // The sync that finds a schedule finds the group with it.
+        sources.powerSchedule = fixture('edlcare_load_shedding.json');
+        await phone.refresh();
+        expect((await phone.powerNow())!.places.single.group, 'V');
+      });
+
       test("a place's group is found from its point, once a day", () async {
+        await phone.refreshPower();
+        expect(await phone.groupsDue(), isTrue);
         await phone.refreshGroups();
         // Four groups at a time until the batch the place's group is in.
         expect(await phone.groupsDue(), isFalse);

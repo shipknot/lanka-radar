@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lanka_radar/app/motion.dart';
 import 'package:lanka_radar/app/segments.dart';
 import 'package:lanka_radar/app/share.dart';
+import 'package:lanka_radar/app/shown.dart';
 import 'package:lanka_radar/core/alerts/alerts_repository.dart';
 import 'package:lanka_radar/core/data/phone_sources.dart';
 import 'package:lanka_radar/core/data/power_cuts.dart';
@@ -37,7 +38,7 @@ class PowerTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<PowerCubit, PowerState>(
+    return WhileShown<PowerCubit, PowerState>(
       builder: (context, state) {
         final setup = state.setup;
         if (setup == null) {

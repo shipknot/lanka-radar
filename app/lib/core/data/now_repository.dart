@@ -131,48 +131,61 @@ class NowRepository {
   Map<String, String>? _names;
   (DateTime?, MarketPrices)? _parsedMarket;
 
-  /// Reads CEYPETCO and CBSL when the last try is older than [maxAge].
-  Future<void> refreshIfStale(Duration maxAge) async {
+  /// Reads the sources when the last try is older than [maxAge].
+  Future<void> refreshIfStale(
+    Duration maxAge, {
+    void Function()? onRead,
+  }) async {
     final last = await _db.setting(_lastRefresh);
     if (last != null && _now().difference(DateTime.parse(last)) < maxAge) {
       return;
     }
-    await refresh();
+    await refresh(onRead: onRead);
   }
 
   /// Reads the sources, each on its own: a failure is recorded with its source
-  /// and stops neither the others nor the feed.
-  Future<void> refresh() async {
+  /// and stops neither the others nor the feed. They are read side by side,
+  /// with [onRead] called as each is done, so a site that is slow to answer
+  /// holds up only itself; the Central Bank's two share its site and take
+  /// turns.
+  Future<void> refresh({void Function()? onRead}) async {
     await _db.saveSetting(_lastRefresh, _now().toIso8601String());
     await _readSwitches();
-    await _read(ceypetcoSource, () async {
-      final prices = await _ceypetco.activePrices();
-      await _db.saveFuelPrices([
-        for (final price in prices)
-          FuelPriceRow(
-            product: price.product,
-            effective: isoDay(price.effective),
-            price: price.price,
-          ),
-      ]);
-    });
-    await _read(cbslSource, () async {
-      final today = _today();
-      final rates = await _cbsl.usdRates(
-        from: today.subtract(const Duration(days: rateDays)),
-        to: today,
-      );
-      await _db.saveRates([
-        for (final MapEntry(key: day, value: rate) in rates.entries)
-          RateRow(day: isoDay(day), rate: rate),
-      ]);
-    });
-    await _readMarket();
-    await _readWholesale();
-    await _readPsc();
-    await refreshPower();
-    await refreshGroups();
+    await Future.wait([
+      for (final source in [
+        _readFuel(),
+        _readRates().then((_) => _readMarket()),
+        _readWholesale(),
+        _readPsc(),
+        refreshPower().then((_) => refreshGroups()),
+      ])
+        source.whenComplete(() => onRead?.call()),
+    ]);
   }
+
+  Future<void> _readFuel() => _read(ceypetcoSource, () async {
+    final prices = await _ceypetco.activePrices();
+    await _db.saveFuelPrices([
+      for (final price in prices)
+        FuelPriceRow(
+          product: price.product,
+          effective: isoDay(price.effective),
+          price: price.price,
+        ),
+    ]);
+  });
+
+  Future<void> _readRates() => _read(cbslSource, () async {
+    final today = _today();
+    final rates = await _cbsl.usdRates(
+      from: today.subtract(const Duration(days: rateDays)),
+      to: today,
+    );
+    await _db.saveRates([
+      for (final MapEntry(key: day, value: rate) in rates.entries)
+        RateRow(day: isoDay(day), rate: rate),
+    ]);
+  });
 
   /// The places the phone watches for power cuts.
   Future<PowerSetup> powerSetup() async =>
@@ -198,10 +211,7 @@ class NowRepository {
     final now = _now();
     final areas = await _stored(powerPath, 'areas');
     final groups = await _stored(groupsPath, 'places');
-    final listed = (await _db.file(schedulePath))?.body;
-    final schedule = listed == null
-        ? const <PlannedCut>[]
-        : parseSchedule(listed);
+    final schedule = await _schedule();
     PlaceCuts cutsAt(Place place) {
       final point = place.point!;
       // A group found for where the place was before it moved doesn't count.
@@ -225,7 +235,9 @@ class NowRepository {
         outages: onNow.isNotEmpty
             ? onNow
             : outagesAt(
-                parseOutages(jsonEncode(areas[place.area!.id] ?? const [])),
+                outagesFrom(
+                  areas[place.area!.id] as List<Object?>? ?? const [],
+                ),
                 point,
               ),
         ahead: [
@@ -240,6 +252,12 @@ class NowRepository {
       checked: (await status(powerSource)).lastSuccess,
       paused: (await paused()).contains(powerSource),
     );
+  }
+
+  /// Every group's load shedding slots as last listed; none on most days.
+  Future<List<PlannedCut>> _schedule() async {
+    final listed = (await _db.file(schedulePath))?.body;
+    return listed == null ? const [] : parseSchedule(listed);
   }
 
   /// Reads the outages of each area a place is in, and the load shedding
@@ -258,9 +276,9 @@ class NowRepository {
       Exception? failed;
       for (final id in ids) {
         try {
-          final body = await _edl.outages(id);
-          parseOutages(body);
-          areas[id] = jsonDecode(body);
+          final listed = jsonDecode(await _edl.outages(id)) as List<Object?>;
+          outagesFrom(listed);
+          areas[id] = listed;
         } on Exception catch (error) {
           failed = error;
           areas[id] = held[id];
@@ -296,10 +314,13 @@ class NowRepository {
   /// the rest, one group's outlines at a time. A place's group is looked up
   /// again after [groupCheck] ([noGroupCheck] when it is in none) and when it
   /// moves. A lookup that fails keeps what was found before. Nothing is looked
-  /// up while EDLCare is paused.
+  /// up while EDLCare is paused, or while no load shedding is scheduled: a
+  /// group's outlines are about 200 KB, and finding a place can take them all.
   Future<void> refreshGroups() async {
     final places = (await powerSetup()).ready;
-    if (places.isEmpty || (await paused()).contains(powerSource)) {
+    if (places.isEmpty ||
+        (await paused()).contains(powerSource) ||
+        (await _schedule()).isEmpty) {
       return;
     }
     final held = await _stored(groupsPath, 'places');
@@ -340,7 +361,7 @@ class NowRepository {
 
   /// Whether any place's group is due to be looked up ([refreshGroups]).
   Future<bool> groupsDue() async {
-    if ((await paused()).contains(powerSource)) {
+    if ((await paused()).contains(powerSource) || (await _schedule()).isEmpty) {
       return false;
     }
     final held = await _stored(groupsPath, 'places');
@@ -611,12 +632,15 @@ class NowRepository {
     );
   }
 
-  /// Reads `switches.json` from the data site. When it can't be read, the copy
-  /// read before stays; when the site has none, nothing is paused.
+  /// Reads `switches.json` from the data site. When it can't be read, or takes
+  /// longer than the numbers should wait for it, the copy read before stays;
+  /// when the site has none, nothing is paused.
   Future<void> _readSwitches() async {
     final held = await _db.file(switchesPath);
     try {
-      final fetched = await _remote.get(switchesPath, etag: held?.etag);
+      final fetched = await _remote
+          .get(switchesPath, etag: held?.etag)
+          .timeout(const Duration(seconds: 10));
       if (fetched != null) {
         await _db.saveFile(
           FileRow(
@@ -632,11 +656,12 @@ class NowRepository {
         await _db.dropFile(switchesPath);
       }
     } on Exception {
-      // Offline: the last copy stands.
+      // The last copy stands.
     }
   }
 
-  /// Reads [source] unless it is paused, recording how it went.
+  /// Reads [source] unless it is paused, recording how it went. A site that
+  /// answers in another shape than expected counts as a failure too.
   Future<void> _read(String source, Future<void> Function() read) async {
     if ((await paused()).contains(source)) {
       return;
@@ -647,7 +672,7 @@ class NowRepository {
     try {
       await read();
       after = SourceStatus(lastRun: now, lastSuccess: now);
-    } on Exception catch (error) {
+    } on Object catch (error) {
       after = SourceStatus(
         lastRun: now,
         lastSuccess: before.lastSuccess,

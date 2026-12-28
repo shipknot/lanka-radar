@@ -20,3 +20,8 @@ String amount(double value) {
 /// when the day's low and high are the same.
 String rangeText(double low, double high) =>
     low == high ? amount(low) : '${amount(low)}-${amount(high)}';
+
+/// 850 KB, 12.4 MB.
+String fileSize(int bytes) => bytes < 1024 * 1024
+    ? '${(bytes / 1024).ceil()} KB'
+    : '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';

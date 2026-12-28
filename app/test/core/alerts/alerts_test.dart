@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lanka_radar/core/alerts/alert_switches.dart';
 import 'package:lanka_radar/core/alerts/background_sync.dart';
@@ -340,6 +341,13 @@ void main() {
 
         await sync();
         expect(notifier.reminders.single.at, DateTime(2026, 10, 24, 19));
+        expect(notifier.allSetAgain, isTrue);
+
+        // Setting them all takes a while, which would show in the open app.
+        await fakeAlerts(database).appShown(now);
+        await sync();
+        expect(notifier.reminders, hasLength(1));
+        expect(notifier.allSetAgain, isFalse);
 
         await fakeAlerts(database).setSwitch(AlertSwitch.holidays, on: false);
         await sync();
@@ -600,6 +608,44 @@ Tamil name''');
       expect(
         HolidayReminder(holidays[1]).body,
         'Deepavali Festival Day (tentative)',
+      );
+    });
+
+    test('are set for the next ten', () {
+      final year = [
+        for (var month = 1; month <= 12; month++)
+          HolidayNow(day: DateTime(2027, month, 20), name: 'Poya $month'),
+      ];
+      final set = holidayReminders(year, now: DateTime(2027, 2));
+
+      expect(set, hasLength(remindersAhead));
+      expect(set.first.holiday, year[1]);
+      expect(set.last.holiday, year[10]);
+    });
+
+    test('already set are left alone, unless they say something else now', () {
+      final wanted = holidayReminders(holidays, now: DateTime(2026, 10));
+      PendingNotificationRequest set(
+        HolidayReminder reminder, {
+        String? body,
+      }) => PendingNotificationRequest(
+        notificationId(reminder.key),
+        reminder.title,
+        body ?? reminder.body,
+        holidaysPayload,
+      );
+
+      expect(remindersToSet(wanted, []), wanted);
+      expect(
+        remindersToSet(wanted, [for (final one in wanted) set(one)]),
+        isEmpty,
+      );
+      expect(
+        remindersToSet(wanted, [
+          set(wanted[0]),
+          set(wanted[1], body: 'Deepavali Festival Day'),
+        ]),
+        [wanted[1]],
       );
     });
   });

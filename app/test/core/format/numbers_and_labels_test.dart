@@ -13,6 +13,12 @@ void main() {
     expect(amount(-1250.5), '-1,250.50');
   });
 
+  test('file sizes: whole KB, then MB with one decimal', () {
+    expect(fileSize(300), '1 KB');
+    expect(fileSize(702464), '686 KB');
+    expect(fileSize(13002342), '12.4 MB');
+  });
+
   test('fuel names shorten to their common names', () {
     expect(shortLabel('Lanka Petrol 92 Octane'), 'Petrol 92');
     expect(shortLabel('Lanka Petrol 95 Octane Euro 4'), 'Petrol 95');

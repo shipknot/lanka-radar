@@ -18,7 +18,6 @@ class LankaRadarApp extends StatelessWidget {
     required this.alerts,
     required this.pdfs,
     required this.tabs,
-    this.info = const AppInfo(version: ''),
     this.homeWidget = const HomeScreenWidget(),
     this.sharing = const Sharing(),
     this.navigatorKey,
@@ -32,7 +31,6 @@ class LankaRadarApp extends StatelessWidget {
 
   /// The home screen's tab, which notifications can change.
   final TabSelection tabs;
-  final AppInfo info;
   final HomeScreenWidget homeWidget;
   final Sharing sharing;
 
@@ -47,7 +45,7 @@ class LankaRadarApp extends StatelessWidget {
         RepositoryProvider.value(value: now),
         RepositoryProvider.value(value: alerts),
         RepositoryProvider.value(value: pdfs),
-        RepositoryProvider.value(value: info),
+        RepositoryProvider(create: (context) => AppInfo()),
         RepositoryProvider.value(value: homeWidget),
         RepositoryProvider.value(value: sharing),
       ],
