@@ -5,18 +5,26 @@
   "issuer": "Department of Trade and Investment Policy",
   "headline": {
     "en": "Department of Trade and Investment Policy - Foreign Exchange Act No 12 of 2017 order under Section 22",
-    "ta": null
+    "ta": "2017ஆம் ஆண்டின் 12ஆம் இலக்க வெளிநாட்டுச் செலாவணிச் சட்டம் 22ஆம் பிரிவின் கீழான கட்டளை"
   },
   "keyNumbers": [],
   "published": "2026-06-18",
   "effective": null,
   "links": {
-    "page": "https://documents.gov.lk/web/extra_gazettes"
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/2493-38_E_1796096134.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/2493-38_S_1796096124.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/2493-38_T_1796096143.pdf"
   },
   "data": {
     "number": "2493/38",
     "group": "prices-taxes",
-    "languages": []
+    "languages": [
+      "en",
+      "si",
+      "ta"
+    ],
+    "title": "FOREIGN EXCHANGE ACT, No. 12 OF 2017 Order under Section 22"
   },
   "alert": true
 }

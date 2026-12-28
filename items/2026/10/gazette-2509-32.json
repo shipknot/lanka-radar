@@ -5,7 +5,7 @@
   "issuer": "Department of Labour",
   "headline": {
     "en": "Department of Labour - Wages Boards Ordinance",
-    "ta": null
+    "ta": "சம்பளச்சபைகள் கட்டளைச்சட்டம் அறிவித்தல் உணவகம் மற்றும் உணவு தயாரித்து வழங்கும் தொழில்"
   },
   "keyNumbers": [],
   "published": "2026-10-07",
@@ -13,14 +13,16 @@
   "links": {
     "page": "https://documents.gov.lk/web/extra_gazettes",
     "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48089%20(E)%20%5BI%20-I%5D%20(2)_1792659830.pdf",
-    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48089%20%7BS%7D%20%5BI%20-I%5D%20(1)_1792659823.pdf"
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48089%20%7BS%7D%20%5BI%20-I%5D%20(1)_1792659823.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48089%20(T)%20SEC%20I-I_1794631470.pdf"
   },
   "data": {
     "number": "2509/32",
     "group": "labour",
     "languages": [
       "en",
-      "si"
+      "si",
+      "ta"
     ],
     "title": "WAGES BOARDS ORDINANCE Notification WAGES BOARD FOR THE HOTEL AND CATERING TRADE"
   },

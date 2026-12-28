@@ -13,16 +13,14 @@
   "links": {
     "page": "https://documents.gov.lk/web/extra_gazettes",
     "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/2482-10_E_1784568075.pdf",
-    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/2482-10_S_1784568075.pdf",
-    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/2482-10_T_1784568075.pdf"
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/2482-10_S_1784568075.pdf"
   },
   "data": {
     "number": "2482/10",
     "group": "labour",
     "languages": [
       "en",
-      "si",
-      "ta"
+      "si"
     ],
     "title": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Revocation of Order under Section 4(1)"
   },

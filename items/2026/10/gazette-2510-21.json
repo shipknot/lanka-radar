@@ -5,21 +5,26 @@
   "issuer": "M/of Energy",
   "headline": {
     "en": "M/of Energy - Sri Lanka Sustainable Energy Authority Act No 35 of 2007",
-    "ta": null
+    "ta": "2007 ஆம் ஆண்டின் 35 ஆம் இலக்க, இலங்கை நிலைபெறுதகு சக்தி அதிகார சபைச் சட்டத்தின் 12 (1) ஆம் பிரிவின் கீழ் விடுக்கப்படும் கட்டளை"
   },
   "keyNumbers": [],
   "published": "2026-10-12",
   "effective": null,
   "links": {
     "page": "https://documents.gov.lk/web/extra_gazettes",
-    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048088%20(S)_1793707749.pdf"
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048088%20(E)_1793867763.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048088%20(S)_1793707749.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048088%20(T)%20%20I-I_1795692021.pdf"
   },
   "data": {
     "number": "2510/21",
     "group": "energy",
     "languages": [
-      "si"
-    ]
+      "en",
+      "si",
+      "ta"
+    ],
+    "title": "SRI LANKA SUSTAINABLE ENERGY AUTHORITY ACT, No. 35 of 2007 Order under Section 12(1)"
   },
   "alert": true
 }

@@ -1,0 +1,30 @@
+{
+  "id": "gazette-2515-04",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Election Commission",
+  "headline": {
+    "en": "THE LAND ACQUISITION ACT (CHAPTER 460) SCHEDULE Notice under Section 33 Village : Girakaduwa",
+    "ta": "காணி எடுத்தற் சட்டம் (அத்தியாயம் 460) அட்டவணை 33 ஆம் பிரிவின் கீழ் அறிவித்தல் 01. கிராமம் : கிராகடுவ"
+  },
+  "keyNumbers": [],
+  "published": "2026-11-16",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48532%20(E)%20Sec%2033_1796298807.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48532(S)%20Sec.%2033(S)_1796298824.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48532(T)%20SEC%2033_1796298862.pdf"
+  },
+  "data": {
+    "number": "2515/04",
+    "group": "elections",
+    "languages": [
+      "en",
+      "si",
+      "ta"
+    ],
+    "title": "THE LAND ACQUISITION ACT (CHAPTER 460) SCHEDULE Notice under Section 33 Village : Girakaduwa"
+  },
+  "alert": true
+}

@@ -468,6 +468,57 @@
       "alert": true
     },
     {
+      "id": "gazette-2512-35",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "M/ of Labour",
+      "headline": {
+        "en": "M/ of Labour - Collective Agreement between State bank of India and Ceylon Bank Employees Union 2024-207",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-10-28",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48413(E)%20(131)%20%20Industrial%20Disputes_1795691398.pdf"
+      },
+      "data": {
+        "number": "2512/35",
+        "group": "labour",
+        "languages": [
+          "en"
+        ],
+        "title": "THE INDUSTRIAL DISPUTES ACT - CHAPTER 131"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2512-34",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "M/ of Labour",
+      "headline": {
+        "en": "M/ of Labour - Industrial Dispute betwenn A.G. Bhagya and Ranaviru Seva Adhikariya",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-10-28",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48412(S)%20%20%5BI%20-%20I%5D%20%20-%20%5BThe%20Award%5D_1795413446.pdf"
+      },
+      "data": {
+        "number": "2512/34",
+        "group": "labour",
+        "languages": [
+          "si"
+        ]
+      },
+      "alert": true
+    },
+    {
       "id": "gazette-2512-33",
       "source": "gazettes",
       "topic": "gazettes",
@@ -1113,7 +1164,7 @@
       "issuer": "Elections Commission",
       "headline": {
         "en": "Elections Commission - Filling of a vacancy in the office of member of the Dehiaththakandiya P.S",
-        "ta": null
+        "ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(அ) ஆம் பிரிவின் கீழ் தெஹிஅத்தகண்டிய பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
       },
       "keyNumbers": [],
       "published": "2026-10-21",
@@ -1121,14 +1172,16 @@
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208098%20(E)_1793169369.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208098%20(S)_1793169361.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208098%20(S)_1793169361.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208098%20(T)_1794817510.pdf"
       },
       "data": {
         "number": "2511/48",
         "group": "elections",
         "languages": [
           "en",
-          "si"
+          "si",
+          "ta"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE DEHIATHTHAKANDIYA PRADESHIYA SABHA UNDER SECTION 66A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
       },
@@ -1141,18 +1194,51 @@
       "issuer": "Election Commission",
       "headline": {
         "en": "Election Commission - Revision of Electoral Registers",
-        "ta": null
+        "ta": "தேருநர் இடாப்பு மீளாய்வு பார்வையிட முடியும்."
       },
       "keyNumbers": [],
       "published": "2026-10-21",
       "effective": null,
       "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes"
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208040%20-%20I%20(I)%20(E)%20Revision%20of%20Electoral_1795171563.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208040%20(S)_1795171556.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208040%20(T)_1796106532.pdf"
       },
       "data": {
         "number": "2508/26",
         "group": "elections",
-        "languages": []
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "check the registration REVISION ORFe vEisLioEnC oTf OElRecAtoLra Rl REeGgiIsSteTrsE RS"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2511-32",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Ministry of Labour",
+      "headline": {
+        "en": "Ministry of Labour",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-10-20",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48359%20(S)(PM)%20%20%5BI%20-%20I%5D%20%20-%20Industrial%20Disputes%20-%20Extraordinary_1794810492.pdf"
+      },
+      "data": {
+        "number": "2511/32",
+        "group": "labour",
+        "languages": [
+          "si"
+        ]
       },
       "alert": true
     },
@@ -1303,18 +1389,26 @@
       "issuer": "Elections Commission",
       "headline": {
         "en": "Elections Commission - Order under Article 98 (8) of the Constitution Revision or Electoral Registers for the year 2026",
-        "ta": null
+        "ta": "இலங்கைச் சனநாயக சோசலிசக் குடியரசு அரசியலமைப்பின் 98 ஆவது உறுப்புரையின் (8) ஆவது உப உறுப்புரையின் கீழான கட்டளை"
       },
       "keyNumbers": [],
       "published": "2026-10-19",
       "effective": null,
       "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes"
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208086%20(E)_1797059456.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208086%20(S)_1797059441.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208086%20(T)_1797059448.pdf"
       },
       "data": {
         "number": "2511/02",
         "group": "elections",
-        "languages": []
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "CONSTITUTION OF THE DEMOCRATIC SOCIALIST REPUBLIC OF SRI LANKA Order under Article 98 (8) Of the Constitution"
       },
       "alert": true
     },
@@ -1649,7 +1743,7 @@
       "issuer": "Election Commission",
       "headline": {
         "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE KARACHCHI PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
-        "ta": null
+        "ta": "(262 ஆம் அத்தியாயமான) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் கரைச்சி பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
       },
       "keyNumbers": [],
       "published": "2026-10-16",
@@ -1657,14 +1751,16 @@
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208083%20(E)_1792655823.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208083%20(S)_1792655836.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208083%20(S)_1792655836.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208083%20(T)_1794563622.pdf"
       },
       "data": {
         "number": "2510/76",
         "group": "elections",
         "languages": [
           "en",
-          "si"
+          "si",
+          "ta"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE KARACHCHI PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
       },
@@ -1776,7 +1872,7 @@
         "page": "https://documents.gov.lk/web/extra_gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208079%20(E)_1792669974.pdf",
         "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208079%20(S)_1792669966.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208079%20(T)%20IV(B)%20%2066%C3%A0%C2%AE%C2%85(1)%20%C3%A0%C2%AE%C2%86%20262%20Filling%20a%20vacancy%20copy_1792751081.pdf"
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208079%20(T)%20New_1794898785.pdf"
       },
       "data": {
         "number": "2510/72",
@@ -1947,7 +2043,7 @@
       "issuer": "Department of Labour",
       "headline": {
         "en": "SPECIAL ALLOWANCE PAYBLE TO WORKERS IN THE COCOA, CARDAMOM AND PEPPER GROWING AND MANUFACTURING TRADE",
-        "ta": null
+        "ta": "கொக்கோ, ஏலம், மிளகு பயிரிடுதலுக்கும் உற்பத்திக்குமான தொழிலின் வேலையாட்களுக்கு செலுத்தத்தக்க விசேட படி"
       },
       "keyNumbers": [],
       "published": "2026-10-13",
@@ -1955,14 +2051,16 @@
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48280(E)%20%5BI%20-%20I%5D_1792652962.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48280%20%5BS%5D%20%5B1-1%5D_1792652945.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48280%20%5BS%5D%20%5B1-1%5D_1792652945.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48280%20(T)%20I-I_1795691364.pdf"
       },
       "data": {
         "number": "2510/45",
         "group": "labour",
         "languages": [
           "en",
-          "si"
+          "si",
+          "ta"
         ],
         "title": "SPECIAL ALLOWANCE PAYBLE TO WORKERS IN THE COCOA, CARDAMOM AND PEPPER GROWING AND MANUFACTURING TRADE"
       },
@@ -2125,21 +2223,26 @@
       "issuer": "M/of Energy",
       "headline": {
         "en": "M/of Energy - Sri Lanka Sustainable Energy Authority Act No 35 of 2007",
-        "ta": null
+        "ta": "2007 ஆம் ஆண்டின் 35 ஆம் இலக்க, இலங்கை நிலைபெறுதகு சக்தி அதிகார சபைச் சட்டத்தின் 12 (1) ஆம் பிரிவின் கீழ் விடுக்கப்படும் கட்டளை"
       },
       "keyNumbers": [],
       "published": "2026-10-12",
       "effective": null,
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048088%20(S)_1793707749.pdf"
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048088%20(E)_1793867763.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048088%20(S)_1793707749.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048088%20(T)%20%20I-I_1795692021.pdf"
       },
       "data": {
         "number": "2510/21",
         "group": "energy",
         "languages": [
-          "si"
-        ]
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "SRI LANKA SUSTAINABLE ENERGY AUTHORITY ACT, No. 35 of 2007 Order under Section 12(1)"
       },
       "alert": true
     },
@@ -2780,7 +2883,7 @@
       "issuer": "Department of Labour",
       "headline": {
         "en": "Department of Labour - Wages Boards Ordinance",
-        "ta": null
+        "ta": "சம்பளச்சபைகள் கட்டளைச்சட்டம் அறிவித்தல் உணவகம் மற்றும் உணவு தயாரித்து வழங்கும் தொழில்"
       },
       "keyNumbers": [],
       "published": "2026-10-07",
@@ -2788,14 +2891,16 @@
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48089%20(E)%20%5BI%20-I%5D%20(2)_1792659830.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48089%20%7BS%7D%20%5BI%20-I%5D%20(1)_1792659823.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48089%20%7BS%7D%20%5BI%20-I%5D%20(1)_1792659823.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48089%20(T)%20SEC%20I-I_1794631470.pdf"
       },
       "data": {
         "number": "2509/32",
         "group": "labour",
         "languages": [
           "en",
-          "si"
+          "si",
+          "ta"
         ],
         "title": "WAGES BOARDS ORDINANCE Notification WAGES BOARD FOR THE HOTEL AND CATERING TRADE"
       },
@@ -2883,6 +2988,32 @@
           "ta"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE COLOMBO MUNICIPAL COUNCIL UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2509-25",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Ministry of Labour",
+      "headline": {
+        "en": "THE INDUSTRIAL DISPUTES ACT – CHAPTER 131",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-10-06",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48081(E)(C)%20%5BI%20-%20I%5D_1793785750.pdf"
+      },
+      "data": {
+        "number": "2509/25",
+        "group": "labour",
+        "languages": [
+          "en"
+        ],
+        "title": "THE INDUSTRIAL DISPUTES ACT – CHAPTER 131"
       },
       "alert": true
     },

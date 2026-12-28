@@ -5,7 +5,7 @@
   "issuer": "Department of Labour",
   "headline": {
     "en": "SPECIAL ALLOWANCE PAYABLE TO WORKERS IN THE COCOA, CARDAMOM AND PEPPER GROWING AND MANUFACTURING TRADE",
-    "ta": null
+    "ta": "கொக்கோ, ஏலம், மிளகு பயிரிடுதலுக்கும் உற்பத்திக்குமான தொழிலின் வேலையாட்களுக்கு செலுத்தத்தக்க விசேட படி"
   },
   "keyNumbers": [],
   "published": "2026-09-23",
@@ -13,14 +13,16 @@
   "links": {
     "page": "https://documents.gov.lk/web/extra_gazettes",
     "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48016(E)(C)%20%20%5BI%20-%20I%5D_1790760858.pdf",
-    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48016(S)(C)%20%20%5BI%20-%20I%5D_1790760846.pdf"
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48016(S)(C)%20%20%5BI%20-%20I%5D_1790760846.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48016(T)%20(Cocco)%20MF%20%20%5BI%20-%20I%5D_1795691315.pdf"
   },
   "data": {
     "number": "2507/61",
     "group": "labour",
     "languages": [
       "en",
-      "si"
+      "si",
+      "ta"
     ],
     "title": "SPECIAL ALLOWANCE PAYABLE TO WORKERS IN THE COCOA, CARDAMOM AND PEPPER GROWING AND MANUFACTURING TRADE"
   },

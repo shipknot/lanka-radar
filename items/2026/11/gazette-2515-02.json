@@ -1,0 +1,30 @@
+{
+  "id": "gazette-2515-02",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Election Commission",
+  "headline": {
+    "en": "PARLIAMENTARY ELECTIONS ACT, No. 1 OF 1981 Notices under Subsection 7(5) and Subsection 9(3)(ii)",
+    "ta": "1981 ஆம் ஆண்டின் 1 ஆம் இலக்க பாராளுமன்றத் தேர்தல்கள் சட்டம்"
+  },
+  "keyNumbers": [],
+  "published": "2026-11-16",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208160%20(E)_1797064367.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208160%20(S)_1796980909.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208160%20(T)_1797667446.pdf"
+  },
+  "data": {
+    "number": "2515/02",
+    "group": "elections",
+    "languages": [
+      "en",
+      "si",
+      "ta"
+    ],
+    "title": "PARLIAMENTARY ELECTIONS ACT, No. 1 OF 1981 Notices under Subsection 7(5) and Subsection 9(3)(ii)"
+  },
+  "alert": true
+}

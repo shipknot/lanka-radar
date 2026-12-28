@@ -29,12 +29,12 @@
       "unit": "LKR"
     },
     {
-      "label": "Jack Macke-rel 155g",
+      "label": "Jack Mackerel 155g",
       "value": 260.0,
       "unit": "LKR"
     },
     {
-      "label": "Jack Macke-rel 425g",
+      "label": "Jack Mackerel 425g",
       "value": 600.0,
       "unit": "LKR"
     }
@@ -55,7 +55,8 @@
       "si",
       "ta"
     ],
-    "title": "CONSUMER AFFAIRS AUTHORITY ACT, NO 9 OF 2003 (Amended) Order under Section 20(5)"
+    "title": "CONSUMER AFFAIRS AUTHORITY ACT, NO 9 OF 2003 (Amended) Order under Section 20(5)",
+    "goods": "Tinned fish"
   },
   "alert": true
 }

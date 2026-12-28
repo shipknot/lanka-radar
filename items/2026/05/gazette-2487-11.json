@@ -12,12 +12,16 @@
   "effective": null,
   "links": {
     "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%207690%20(E)_1793169344.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%207690%20(S)_1793169335.pdf",
     "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%207690%20(T)_1792146325.pdf"
   },
   "data": {
     "number": "2487/11",
     "group": "elections",
     "languages": [
+      "en",
+      "si",
       "ta"
     ]
   },

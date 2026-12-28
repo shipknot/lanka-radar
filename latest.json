@@ -264,6 +264,31 @@
       "alert": true
     },
     {
+      "id": "gazette-2518-48",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Labour Departmnet",
+      "headline": {
+        "en": "Labour Departmnet",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-11",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48744%20(S)(PM)%20%20%5BI%20-%20I%5D%20%20-%20Industrial%20Disputes%20-%20Extraordinary%20copy_1798446717.pdf"
+      },
+      "data": {
+        "number": "2518/48",
+        "group": "labour",
+        "languages": [
+          "si"
+        ]
+      },
+      "alert": true
+    },
+    {
       "id": "exam-2499",
       "source": "exams",
       "topic": "exams",
@@ -1085,6 +1110,43 @@
       "alert": true
     },
     {
+      "id": "gazette-2517-03",
+      "source": "gazettes",
+      "topic": "prices",
+      "issuer": "Ministry of Energy",
+      "headline": {
+        "en": "CEYLON PETROLEUM CORPORATION ACT, No. 28 OF 1961 Order under Section 66(1)(a)",
+        "ta": "1961 ஆம் ஆண்டின் 28 ஆம் இலக்க இலங்கை பெற்றோலியக் கூட்டுத்தாபன சட்டத்தின் 66 1 (a) பிரிவின் கீழான கட்டளைகள்"
+      },
+      "keyNumbers": [
+        {
+          "label": "Lanka Petrol 92 Octane",
+          "value": 394.0,
+          "unit": "LKR",
+          "previous": 424.0
+        }
+      ],
+      "published": "2026-11-30",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048829%20(E)_1797593962.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048829%20(S)_1797593954.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048829%20(T)_1797667399.pdf"
+      },
+      "data": {
+        "number": "2517/03",
+        "group": "energy",
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "CEYLON PETROLEUM CORPORATION ACT, No. 28 OF 1961 Order under Section 66(1)(a)"
+      },
+      "alert": true
+    },
+    {
       "id": "weekly-2517-b80a93fc",
       "source": "weekly",
       "topic": "exams",
@@ -1217,6 +1279,34 @@
       "alert": false
     },
     {
+      "id": "gazette-2516-41",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Ministry of Labour",
+      "headline": {
+        "en": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Order under Section 4(1)",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-27",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48592%20(E)%20I-I%20Press_1797421595.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048592%20(S)%20I-I%20Press_1797421550.pdf"
+      },
+      "data": {
+        "number": "2516/41",
+        "group": "labour",
+        "languages": [
+          "en",
+          "si"
+        ],
+        "title": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Order under Section 4(1)"
+      },
+      "alert": true
+    },
+    {
       "id": "gazette-2516-40",
       "source": "gazettes",
       "topic": "gazettes",
@@ -1331,6 +1421,32 @@
           "ta"
         ],
         "title": "DEPARTMENT OF LOCAL GOVERNMENT - NORTHERN PROVINCE Notice under the Local Authorities Elections (Amendment) Act, No. 22 of 2012 Under Section 66(G)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2359-61",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Ministry of Labour and Foreign Employment",
+      "headline": {
+        "en": "Ministry of Labour and Foreign Employment - The Industrial Dispute between W.K.P. Jayasena Horana and Other Part Sri Lanka Transport Board Colombo 05 - The Industrial Dispute between Corporation and General Workers Union Colombo 10 and Other Part State Engineering Corporation of Sri Lanka Colombo 08 - The Industrial Dispute between L.P. Jayasundara Piliyandala and Other Part Central Engineering Consultancy Bureau Colombo 07",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-25",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/2359-61_E_1798434307.pdf"
+      },
+      "data": {
+        "number": "2359/61",
+        "group": "labour",
+        "languages": [
+          "en"
+        ],
+        "title": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON ( 1956 REVISED EDITION) Revocation Order under Section 4(1)"
       },
       "alert": true
     },
@@ -1561,7 +1677,7 @@
       "issuer": "Election Commission",
       "headline": {
         "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE WALIKAMAM EAST PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
-        "ta": null
+        "ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் வலிகாமம் கிழக்கு பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
       },
       "keyNumbers": [],
       "published": "2026-11-20",
@@ -1569,14 +1685,16 @@
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208174%20(E)_1796461730.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208174%20(S)_1796461722.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208174%20(S)_1796461722.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208174%20%20(T)_1797667478.pdf"
       },
       "data": {
         "number": "2515/33",
         "group": "elections",
         "languages": [
           "en",
-          "si"
+          "si",
+          "ta"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE WALIKAMAM EAST PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
       },
@@ -1718,12 +1836,12 @@
       "alert": true
     },
     {
-      "id": "gazette-2515-26",
+      "id": "gazette-2515-27",
       "source": "gazettes",
       "topic": "gazettes",
-      "issuer": "Election Commission",
+      "issuer": "Ministry of Labour",
       "headline": {
-        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE PORATHIVU PATTU PRADESHIYA SABHA UNDER SECTION 66A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
+        "en": "Ministry of Labour",
         "ta": null
       },
       "keyNumbers": [],
@@ -1731,15 +1849,42 @@
       "effective": null,
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48555(S)(C)%20%20%5BI%20-%20I%5D_1797583803.pdf"
+      },
+      "data": {
+        "number": "2515/27",
+        "group": "labour",
+        "languages": [
+          "si"
+        ]
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2515-26",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE PORATHIVU PATTU PRADESHIYA SABHA UNDER SECTION 66A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
+        "ta": "(262 ஆம் அத்தியாயமான) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(அ) என்னும் பிரிவின் கீழ் போரதீவுப்பற்று பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
+      },
+      "keyNumbers": [],
+      "published": "2026-11-19",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208170%20(E)_1796371074.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208170%20(S)_1796371066.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208170%20(S)_1796371066.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208170%20(T)_1797667462.pdf"
       },
       "data": {
         "number": "2515/26",
         "group": "elections",
         "languages": [
           "en",
-          "si"
+          "si",
+          "ta"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE PORATHIVU PATTU PRADESHIYA SABHA UNDER SECTION 66A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
       },
@@ -1752,20 +1897,24 @@
       "issuer": "Ministry of Energy",
       "headline": {
         "en": "Ministry of Energy - Regulation under the Sri Lanka Election Act 36 of 2024",
-        "ta": null
+        "ta": "2024 ஆம் ஆண்டின் 36 ஆம் இலக்க, இலங்கை மின்சாரச் சட்டம்"
       },
       "keyNumbers": [],
       "published": "2026-11-19",
       "effective": null,
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048548%20(E)_1795581742.pdf"
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048548%20(E)_1795581742.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048548%20(S)_1797421286.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048548%20(T)%20I-I_1797327935.pdf"
       },
       "data": {
         "number": "2515/21",
         "group": "energy",
         "languages": [
-          "en"
+          "en",
+          "si",
+          "ta"
         ],
         "title": "SRI LANKA ELECTRICITY ACT, No. 36 OF 2024"
       },
@@ -1796,6 +1945,34 @@
           "si"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE KORALAI PATTU PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2515-16",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "DEPARTMENT OF LOCAL GOVERNMENT - NORTHERN PROVINCE Notice under the Local Authorities Elections (Amendment) Act, No. 22 of 2012 Under Section 66(G)",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-18",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208168%20(E)_1797059620.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208168%20(%20S)_1797059531.pdf"
+      },
+      "data": {
+        "number": "2515/16",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si"
+        ],
+        "title": "DEPARTMENT OF LOCAL GOVERNMENT - NORTHERN PROVINCE Notice under the Local Authorities Elections (Amendment) Act, No. 22 of 2012 Under Section 66(G)"
       },
       "alert": true
     },
@@ -2210,6 +2387,36 @@
       "alert": true
     },
     {
+      "id": "gazette-2515-04",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "THE LAND ACQUISITION ACT (CHAPTER 460) SCHEDULE Notice under Section 33 Village : Girakaduwa",
+        "ta": "காணி எடுத்தற் சட்டம் (அத்தியாயம் 460) அட்டவணை 33 ஆம் பிரிவின் கீழ் அறிவித்தல் 01. கிராமம் : கிராகடுவ"
+      },
+      "keyNumbers": [],
+      "published": "2026-11-16",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48532%20(E)%20Sec%2033_1796298807.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48532(S)%20Sec.%2033(S)_1796298824.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48532(T)%20SEC%2033_1796298862.pdf"
+      },
+      "data": {
+        "number": "2515/04",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "THE LAND ACQUISITION ACT (CHAPTER 460) SCHEDULE Notice under Section 33 Village : Girakaduwa"
+      },
+      "alert": true
+    },
+    {
       "id": "gazette-2515-03",
       "source": "gazettes",
       "topic": "gazettes",
@@ -2236,6 +2443,36 @@
           "ta"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE WALIKAMAM NORTH PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2515-02",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "PARLIAMENTARY ELECTIONS ACT, No. 1 OF 1981 Notices under Subsection 7(5) and Subsection 9(3)(ii)",
+        "ta": "1981 ஆம் ஆண்டின் 1 ஆம் இலக்க பாராளுமன்றத் தேர்தல்கள் சட்டம்"
+      },
+      "keyNumbers": [],
+      "published": "2026-11-16",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208160%20(E)_1797064367.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208160%20(S)_1796980909.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208160%20(T)_1797667446.pdf"
+      },
+      "data": {
+        "number": "2515/02",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "PARLIAMENTARY ELECTIONS ACT, No. 1 OF 1981 Notices under Subsection 7(5) and Subsection 9(3)(ii)"
       },
       "alert": true
     },
@@ -3646,6 +3883,32 @@
       "alert": true
     },
     {
+      "id": "gazette-2513-13",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Ministry of Labour",
+      "headline": {
+        "en": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-03",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48488%20%20(E)%20%20%5BI%20-%20I%5D_1796019419.pdf"
+      },
+      "data": {
+        "number": "2513/13",
+        "group": "labour",
+        "languages": [
+          "en"
+        ],
+        "title": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131"
+      },
+      "alert": true
+    },
+    {
       "id": "jobs-psc-1793614382",
       "source": "jobs",
       "topic": "jobs",
@@ -4241,6 +4504,57 @@
           "ta"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE PORATHIVUPATTU PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2512-35",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "M/ of Labour",
+      "headline": {
+        "en": "M/ of Labour - Collective Agreement between State bank of India and Ceylon Bank Employees Union 2024-207",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-10-28",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48413(E)%20(131)%20%20Industrial%20Disputes_1795691398.pdf"
+      },
+      "data": {
+        "number": "2512/35",
+        "group": "labour",
+        "languages": [
+          "en"
+        ],
+        "title": "THE INDUSTRIAL DISPUTES ACT - CHAPTER 131"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2512-34",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "M/ of Labour",
+      "headline": {
+        "en": "M/ of Labour - Industrial Dispute betwenn A.G. Bhagya and Ranaviru Seva Adhikariya",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-10-28",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48412(S)%20%20%5BI%20-%20I%5D%20%20-%20%5BThe%20Award%5D_1795413446.pdf"
+      },
+      "data": {
+        "number": "2512/34",
+        "group": "labour",
+        "languages": [
+          "si"
+        ]
       },
       "alert": true
     },
@@ -4890,7 +5204,7 @@
       "issuer": "Elections Commission",
       "headline": {
         "en": "Elections Commission - Filling of a vacancy in the office of member of the Dehiaththakandiya P.S",
-        "ta": null
+        "ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(அ) ஆம் பிரிவின் கீழ் தெஹிஅத்தகண்டிய பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
       },
       "keyNumbers": [],
       "published": "2026-10-21",
@@ -4898,14 +5212,16 @@
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208098%20(E)_1793169369.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208098%20(S)_1793169361.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208098%20(S)_1793169361.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208098%20(T)_1794817510.pdf"
       },
       "data": {
         "number": "2511/48",
         "group": "elections",
         "languages": [
           "en",
-          "si"
+          "si",
+          "ta"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE DEHIATHTHAKANDIYA PRADESHIYA SABHA UNDER SECTION 66A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
       },
@@ -4918,18 +5234,51 @@
       "issuer": "Election Commission",
       "headline": {
         "en": "Election Commission - Revision of Electoral Registers",
-        "ta": null
+        "ta": "தேருநர் இடாப்பு மீளாய்வு பார்வையிட முடியும்."
       },
       "keyNumbers": [],
       "published": "2026-10-21",
       "effective": null,
       "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes"
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208040%20-%20I%20(I)%20(E)%20Revision%20of%20Electoral_1795171563.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208040%20(S)_1795171556.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208040%20(T)_1796106532.pdf"
       },
       "data": {
         "number": "2508/26",
         "group": "elections",
-        "languages": []
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "check the registration REVISION ORFe vEisLioEnC oTf OElRecAtoLra Rl REeGgiIsSteTrsE RS"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2511-32",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Ministry of Labour",
+      "headline": {
+        "en": "Ministry of Labour",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-10-20",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48359%20(S)(PM)%20%20%5BI%20-%20I%5D%20%20-%20Industrial%20Disputes%20-%20Extraordinary_1794810492.pdf"
+      },
+      "data": {
+        "number": "2511/32",
+        "group": "labour",
+        "languages": [
+          "si"
+        ]
       },
       "alert": true
     },
@@ -5080,18 +5429,26 @@
       "issuer": "Elections Commission",
       "headline": {
         "en": "Elections Commission - Order under Article 98 (8) of the Constitution Revision or Electoral Registers for the year 2026",
-        "ta": null
+        "ta": "இலங்கைச் சனநாயக சோசலிசக் குடியரசு அரசியலமைப்பின் 98 ஆவது உறுப்புரையின் (8) ஆவது உப உறுப்புரையின் கீழான கட்டளை"
       },
       "keyNumbers": [],
       "published": "2026-10-19",
       "effective": null,
       "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes"
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208086%20(E)_1797059456.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208086%20(S)_1797059441.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208086%20(T)_1797059448.pdf"
       },
       "data": {
         "number": "2511/02",
         "group": "elections",
-        "languages": []
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "CONSTITUTION OF THE DEMOCRATIC SOCIALIST REPUBLIC OF SRI LANKA Order under Article 98 (8) Of the Constitution"
       },
       "alert": true
     },
@@ -5426,7 +5783,7 @@
       "issuer": "Election Commission",
       "headline": {
         "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE KARACHCHI PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
-        "ta": null
+        "ta": "(262 ஆம் அத்தியாயமான) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் கரைச்சி பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
       },
       "keyNumbers": [],
       "published": "2026-10-16",
@@ -5434,14 +5791,16 @@
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208083%20(E)_1792655823.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208083%20(S)_1792655836.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208083%20(S)_1792655836.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208083%20(T)_1794563622.pdf"
       },
       "data": {
         "number": "2510/76",
         "group": "elections",
         "languages": [
           "en",
-          "si"
+          "si",
+          "ta"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE KARACHCHI PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
       },
@@ -5553,7 +5912,7 @@
         "page": "https://documents.gov.lk/web/extra_gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208079%20(E)_1792669974.pdf",
         "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208079%20(S)_1792669966.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208079%20(T)%20IV(B)%20%2066%C3%A0%C2%AE%C2%85(1)%20%C3%A0%C2%AE%C2%86%20262%20Filling%20a%20vacancy%20copy_1792751081.pdf"
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208079%20(T)%20New_1794898785.pdf"
       },
       "data": {
         "number": "2510/72",
@@ -5724,7 +6083,7 @@
       "issuer": "Department of Labour",
       "headline": {
         "en": "SPECIAL ALLOWANCE PAYBLE TO WORKERS IN THE COCOA, CARDAMOM AND PEPPER GROWING AND MANUFACTURING TRADE",
-        "ta": null
+        "ta": "கொக்கோ, ஏலம், மிளகு பயிரிடுதலுக்கும் உற்பத்திக்குமான தொழிலின் வேலையாட்களுக்கு செலுத்தத்தக்க விசேட படி"
       },
       "keyNumbers": [],
       "published": "2026-10-13",
@@ -5732,14 +6091,16 @@
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48280(E)%20%5BI%20-%20I%5D_1792652962.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48280%20%5BS%5D%20%5B1-1%5D_1792652945.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48280%20%5BS%5D%20%5B1-1%5D_1792652945.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48280%20(T)%20I-I_1795691364.pdf"
       },
       "data": {
         "number": "2510/45",
         "group": "labour",
         "languages": [
           "en",
-          "si"
+          "si",
+          "ta"
         ],
         "title": "SPECIAL ALLOWANCE PAYBLE TO WORKERS IN THE COCOA, CARDAMOM AND PEPPER GROWING AND MANUFACTURING TRADE"
       },
@@ -5902,375 +6263,28 @@
       "issuer": "M/of Energy",
       "headline": {
         "en": "M/of Energy - Sri Lanka Sustainable Energy Authority Act No 35 of 2007",
-        "ta": null
+        "ta": "2007 ஆம் ஆண்டின் 35 ஆம் இலக்க, இலங்கை நிலைபெறுதகு சக்தி அதிகார சபைச் சட்டத்தின் 12 (1) ஆம் பிரிவின் கீழ் விடுக்கப்படும் கட்டளை"
       },
       "keyNumbers": [],
       "published": "2026-10-12",
       "effective": null,
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048088%20(S)_1793707749.pdf"
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048088%20(E)_1793867763.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048088%20(S)_1793707749.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048088%20(T)%20%20I-I_1795692021.pdf"
       },
       "data": {
         "number": "2510/21",
         "group": "energy",
         "languages": [
-          "si"
-        ]
-      },
-      "alert": true
-    },
-    {
-      "id": "gazette-2510-20",
-      "source": "gazettes",
-      "topic": "gazettes",
-      "issuer": "Election Commission",
-      "headline": {
-        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE UDAPALATHA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
-        "ta": "(262 ஆம் அத்தியாயமான) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் உடபலாத பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
-      },
-      "keyNumbers": [],
-      "published": "2026-10-12",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208065%20(E)_1792132899.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208065%20%20(S)_1792132119.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208065%20%20(T)_1793357350.pdf"
-      },
-      "data": {
-        "number": "2510/20",
-        "group": "elections",
-        "languages": [
           "en",
           "si",
           "ta"
         ],
-        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE UDAPALATHA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+        "title": "SRI LANKA SUSTAINABLE ENERGY AUTHORITY ACT, No. 35 of 2007 Order under Section 12(1)"
       },
       "alert": true
-    },
-    {
-      "id": "gazette-2510-19",
-      "source": "gazettes",
-      "topic": "gazettes",
-      "issuer": "Election Commission",
-      "headline": {
-        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MALIMBADA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
-        "ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் மாலிம்பட பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
-      },
-      "keyNumbers": [],
-      "published": "2026-10-12",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208064%20(E)_1792574996.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208064%20(S)_1792575052.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208064%20%20(T)_1792132049.pdf"
-      },
-      "data": {
-        "number": "2510/19",
-        "group": "elections",
-        "languages": [
-          "en",
-          "si",
-          "ta"
-        ],
-        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MALIMBADA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
-      },
-      "alert": true
-    },
-    {
-      "id": "gazette-2510-18",
-      "source": "gazettes",
-      "topic": "gazettes",
-      "issuer": "Elections Commission",
-      "headline": {
-        "en": "Elections Commission - Filling of a vacancy -Narwood P.S",
-        "ta": "(262 ஆம் அத்தியாயமான) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் நோர்வூட் பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
-      },
-      "keyNumbers": [],
-      "published": "2026-10-12",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208063%20(E)_1793080529.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208063%20(S)_1793080522.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208063%20%20(T)_1793357335.pdf"
-      },
-      "data": {
-        "number": "2510/18",
-        "group": "elections",
-        "languages": [
-          "en",
-          "si",
-          "ta"
-        ],
-        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE NORWOOD PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
-      },
-      "alert": true
-    },
-    {
-      "id": "gazette-2510-17",
-      "source": "gazettes",
-      "topic": "gazettes",
-      "issuer": "Election Commission",
-      "headline": {
-        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE WENNAPPUWA PRADESHIYA SABHA UNDER SECTION 66A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
-        "ta": "(262 ஆம் அத்தியாயமான) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(அ) என்னும் பிரிவின் கீழ் வென்னப்புவ பிரதேச சபை உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
-      },
-      "keyNumbers": [],
-      "published": "2026-10-12",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208062%20(E)_1792395943.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208062%20(S)_1792395954.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208062%20%20(T)%20IV(B)%20%2066%C3%A0%C2%AE%C2%85(1)%20%C3%A0%C2%AE%C2%85%20262%20Filling%20a%20vacancy_1792234831.pdf"
-      },
-      "data": {
-        "number": "2510/17",
-        "group": "elections",
-        "languages": [
-          "en",
-          "si",
-          "ta"
-        ],
-        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE WENNAPPUWA PRADESHIYA SABHA UNDER SECTION 66A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
-      },
-      "alert": true
-    },
-    {
-      "id": "gazette-2510-16",
-      "source": "gazettes",
-      "topic": "gazettes",
-      "issuer": "Election Commission",
-      "headline": {
-        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE DAMBULLA MUNICIPAL COUNCIL UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
-        "ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் தம்புள்ள மாநகர சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
-      },
-      "keyNumbers": [],
-      "published": "2026-10-12",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208061%20(E)_1792390816.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208061%20(S)_1792390808.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208061%20(T)_1793357319.pdf"
-      },
-      "data": {
-        "number": "2510/16",
-        "group": "elections",
-        "languages": [
-          "en",
-          "si",
-          "ta"
-        ],
-        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE DAMBULLA MUNICIPAL COUNCIL UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
-      },
-      "alert": true
-    },
-    {
-      "id": "gazette-2510-15",
-      "source": "gazettes",
-      "topic": "gazettes",
-      "issuer": "Election Commission",
-      "headline": {
-        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE WENNAPPUWA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
-        "ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் வென்னப்புவ பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
-      },
-      "keyNumbers": [],
-      "published": "2026-10-12",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208060%20(E)_1792236361.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208060%20(S)_1792234774.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208060%20%20(T)_1792483098.pdf"
-      },
-      "data": {
-        "number": "2510/15",
-        "group": "elections",
-        "languages": [
-          "en",
-          "si",
-          "ta"
-        ],
-        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE WENNAPPUWA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
-      },
-      "alert": true
-    },
-    {
-      "id": "gazette-2510-13",
-      "source": "gazettes",
-      "topic": "gazettes",
-      "issuer": "Elections Commission",
-      "headline": {
-        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE POTUVIL PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
-        "ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் பொத்துவில் பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
-      },
-      "keyNumbers": [],
-      "published": "2026-10-12",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208059%20(E)_1793338553.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208059%20(S)_1793338537.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208059%20(T)_1793338545.pdf"
-      },
-      "data": {
-        "number": "2510/13",
-        "group": "elections",
-        "languages": [
-          "en",
-          "si",
-          "ta"
-        ],
-        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE POTUVIL PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
-      },
-      "alert": true
-    },
-    {
-      "id": "exam-2479",
-      "source": "exams",
-      "topic": "exams",
-      "issuer": "Department of Examinations",
-      "headline": {
-        "en": "General Certificate of Education (Ordinary Level) Examination – 2026 Time Table",
-        "ta": "கல்விப் பொதுத் தராதரப் பத்திர (சாதாரண நிலை)ப் பரீட்சை – 2026 கால அட்டவணை"
-      },
-      "keyNumbers": [],
-      "published": "2026-10-12",
-      "effective": null,
-      "links": {
-        "page": "https://www.doenets.lk/examcalendar",
-        "pdf_en": "https://www.doenets.lk/images/resources/EXCA/OL%20timetable%20English%20-%202026_1791794467174.pdf",
-        "pdf_si": "https://www.doenets.lk/images/resources/EXCA/OL%20Time%20Table%20Sinhala%202026_1791794478728.pdf",
-        "pdf_ta": "https://www.doenets.lk/images/resources/EXCA/OL%20TAMIL%20TIME%20TABLE%202026_1791794445485.pdf"
-      },
-      "data": {
-        "kind": "timetable",
-        "days": [
-          "2026-12-08",
-          "2026-12-09",
-          "2026-12-10",
-          "2026-12-11",
-          "2026-12-12",
-          "2026-12-14",
-          "2026-12-15",
-          "2026-12-16",
-          "2026-12-17"
-        ]
-      },
-      "alert": true
-    },
-    {
-      "id": "weekly-2510-ff30c180",
-      "source": "weekly",
-      "topic": "jobs",
-      "issuer": "Registrar General's Department",
-      "headline": {
-        "en": "Post of Registrar of Muslim Marriages (Tamil)",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-09",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(09.10.2026)%20-%20Press%20(E)_1792148816.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.09%20Part%20I-II%20A%20(S)%20press-_1792405264.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2009.10.2026%20Press_1792997331.pdf"
-      },
-      "data": {
-        "week": "2026-10-09",
-        "section": "vacancies",
-        "page": 5,
-        "number": "2510",
-        "closes": "2026-11-09"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2510-fe44800d",
-      "source": "weekly",
-      "topic": "exams",
-      "issuer": "Sri Lanka Excise Department",
-      "headline": {
-        "en": "Open Competitive Examination for Recruitment to the Post of Excise Guard Driver - 2026",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-09",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(09.10.2026)%20-%20Press%20(E)_1792148816.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.09%20Part%20I-II%20A%20(S)%20press-_1792405264.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2009.10.2026%20Press_1792997331.pdf"
-      },
-      "data": {
-        "week": "2026-10-09",
-        "section": "exams",
-        "page": 35,
-        "number": "2510",
-        "closes": "2026-10-30"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2510-f325b50a",
-      "source": "weekly",
-      "topic": "jobs",
-      "issuer": "Department of Government Factory",
-      "headline": {
-        "en": "Open Recruitment To Posts In The Primary Semi-Skilled Service Category (PL 2) - 2026",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-09",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(09.10.2026)%20-%20Press%20(E)_1792148816.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.09%20Part%20I-II%20A%20(S)%20press-_1792405264.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2009.10.2026%20Press_1792997331.pdf"
-      },
-      "data": {
-        "week": "2026-10-09",
-        "section": "vacancies",
-        "page": 23,
-        "number": "2510",
-        "closes": "2026-11-06"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2510-e449cc24",
-      "source": "weekly",
-      "topic": "jobs",
-      "issuer": "Registrar General's Department",
-      "headline": {
-        "en": "Post of Registrar of Births, Deaths and Marriages/ Additional Marriages (Kandyan/General) Tamil Medium",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-09",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(09.10.2026)%20-%20Press%20(E)_1792148816.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.09%20Part%20I-II%20A%20(S)%20press-_1792405264.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2009.10.2026%20Press_1792997331.pdf"
-      },
-      "data": {
-        "week": "2026-10-09",
-        "section": "vacancies",
-        "page": 9,
-        "number": "2510",
-        "closes": "2026-11-09"
-      },
-      "alert": false
     }
   ]
 }

@@ -5,20 +5,24 @@
   "issuer": "Ministry of Energy",
   "headline": {
     "en": "Ministry of Energy - Regulation under the Sri Lanka Election Act 36 of 2024",
-    "ta": null
+    "ta": "2024 ஆம் ஆண்டின் 36 ஆம் இலக்க, இலங்கை மின்சாரச் சட்டம்"
   },
   "keyNumbers": [],
   "published": "2026-11-19",
   "effective": null,
   "links": {
     "page": "https://documents.gov.lk/web/extra_gazettes",
-    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048548%20(E)_1795581742.pdf"
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048548%20(E)_1795581742.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048548%20(S)_1797421286.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048548%20(T)%20I-I_1797327935.pdf"
   },
   "data": {
     "number": "2515/21",
     "group": "energy",
     "languages": [
-      "en"
+      "en",
+      "si",
+      "ta"
     ],
     "title": "SRI LANKA ELECTRICITY ACT, No. 36 OF 2024"
   },

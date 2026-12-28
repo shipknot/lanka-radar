@@ -1,0 +1,26 @@
+{
+  "id": "gazette-2359-61",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Ministry of Labour and Foreign Employment",
+  "headline": {
+    "en": "Ministry of Labour and Foreign Employment - The Industrial Dispute between W.K.P. Jayasena Horana and Other Part Sri Lanka Transport Board Colombo 05 - The Industrial Dispute between Corporation and General Workers Union Colombo 10 and Other Part State Engineering Corporation of Sri Lanka Colombo 08 - The Industrial Dispute between L.P. Jayasundara Piliyandala and Other Part Central Engineering Consultancy Bureau Colombo 07",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-11-25",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/2359-61_E_1798434307.pdf"
+  },
+  "data": {
+    "number": "2359/61",
+    "group": "labour",
+    "languages": [
+      "en"
+    ],
+    "title": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON ( 1956 REVISED EDITION) Revocation Order under Section 4(1)"
+  },
+  "alert": true
+}

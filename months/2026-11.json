@@ -63,6 +63,43 @@
       "alert": true
     },
     {
+      "id": "gazette-2517-03",
+      "source": "gazettes",
+      "topic": "prices",
+      "issuer": "Ministry of Energy",
+      "headline": {
+        "en": "CEYLON PETROLEUM CORPORATION ACT, No. 28 OF 1961 Order under Section 66(1)(a)",
+        "ta": "1961 ஆம் ஆண்டின் 28 ஆம் இலக்க இலங்கை பெற்றோலியக் கூட்டுத்தாபன சட்டத்தின் 66 1 (a) பிரிவின் கீழான கட்டளைகள்"
+      },
+      "keyNumbers": [
+        {
+          "label": "Lanka Petrol 92 Octane",
+          "value": 394.0,
+          "unit": "LKR",
+          "previous": 424.0
+        }
+      ],
+      "published": "2026-11-30",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048829%20(E)_1797593962.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048829%20(S)_1797593954.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048829%20(T)_1797667399.pdf"
+      },
+      "data": {
+        "number": "2517/03",
+        "group": "energy",
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "CEYLON PETROLEUM CORPORATION ACT, No. 28 OF 1961 Order under Section 66(1)(a)"
+      },
+      "alert": true
+    },
+    {
       "id": "weekly-2517-b80a93fc",
       "source": "weekly",
       "topic": "exams",
@@ -195,6 +232,34 @@
       "alert": false
     },
     {
+      "id": "gazette-2516-41",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Ministry of Labour",
+      "headline": {
+        "en": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Order under Section 4(1)",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-27",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48592%20(E)%20I-I%20Press_1797421595.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048592%20(S)%20I-I%20Press_1797421550.pdf"
+      },
+      "data": {
+        "number": "2516/41",
+        "group": "labour",
+        "languages": [
+          "en",
+          "si"
+        ],
+        "title": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Order under Section 4(1)"
+      },
+      "alert": true
+    },
+    {
       "id": "gazette-2516-40",
       "source": "gazettes",
       "topic": "gazettes",
@@ -309,6 +374,32 @@
           "ta"
         ],
         "title": "DEPARTMENT OF LOCAL GOVERNMENT - NORTHERN PROVINCE Notice under the Local Authorities Elections (Amendment) Act, No. 22 of 2012 Under Section 66(G)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2359-61",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Ministry of Labour and Foreign Employment",
+      "headline": {
+        "en": "Ministry of Labour and Foreign Employment - The Industrial Dispute between W.K.P. Jayasena Horana and Other Part Sri Lanka Transport Board Colombo 05 - The Industrial Dispute between Corporation and General Workers Union Colombo 10 and Other Part State Engineering Corporation of Sri Lanka Colombo 08 - The Industrial Dispute between L.P. Jayasundara Piliyandala and Other Part Central Engineering Consultancy Bureau Colombo 07",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-25",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/2359-61_E_1798434307.pdf"
+      },
+      "data": {
+        "number": "2359/61",
+        "group": "labour",
+        "languages": [
+          "en"
+        ],
+        "title": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON ( 1956 REVISED EDITION) Revocation Order under Section 4(1)"
       },
       "alert": true
     },
@@ -539,7 +630,7 @@
       "issuer": "Election Commission",
       "headline": {
         "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE WALIKAMAM EAST PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
-        "ta": null
+        "ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் வலிகாமம் கிழக்கு பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
       },
       "keyNumbers": [],
       "published": "2026-11-20",
@@ -547,14 +638,16 @@
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208174%20(E)_1796461730.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208174%20(S)_1796461722.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208174%20(S)_1796461722.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208174%20%20(T)_1797667478.pdf"
       },
       "data": {
         "number": "2515/33",
         "group": "elections",
         "languages": [
           "en",
-          "si"
+          "si",
+          "ta"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE WALIKAMAM EAST PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
       },
@@ -696,12 +789,12 @@
       "alert": true
     },
     {
-      "id": "gazette-2515-26",
+      "id": "gazette-2515-27",
       "source": "gazettes",
       "topic": "gazettes",
-      "issuer": "Election Commission",
+      "issuer": "Ministry of Labour",
       "headline": {
-        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE PORATHIVU PATTU PRADESHIYA SABHA UNDER SECTION 66A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
+        "en": "Ministry of Labour",
         "ta": null
       },
       "keyNumbers": [],
@@ -709,15 +802,42 @@
       "effective": null,
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48555(S)(C)%20%20%5BI%20-%20I%5D_1797583803.pdf"
+      },
+      "data": {
+        "number": "2515/27",
+        "group": "labour",
+        "languages": [
+          "si"
+        ]
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2515-26",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE PORATHIVU PATTU PRADESHIYA SABHA UNDER SECTION 66A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
+        "ta": "(262 ஆம் அத்தியாயமான) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(அ) என்னும் பிரிவின் கீழ் போரதீவுப்பற்று பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
+      },
+      "keyNumbers": [],
+      "published": "2026-11-19",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
         "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208170%20(E)_1796371074.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208170%20(S)_1796371066.pdf"
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208170%20(S)_1796371066.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208170%20(T)_1797667462.pdf"
       },
       "data": {
         "number": "2515/26",
         "group": "elections",
         "languages": [
           "en",
-          "si"
+          "si",
+          "ta"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE PORATHIVU PATTU PRADESHIYA SABHA UNDER SECTION 66A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
       },
@@ -730,20 +850,24 @@
       "issuer": "Ministry of Energy",
       "headline": {
         "en": "Ministry of Energy - Regulation under the Sri Lanka Election Act 36 of 2024",
-        "ta": null
+        "ta": "2024 ஆம் ஆண்டின் 36 ஆம் இலக்க, இலங்கை மின்சாரச் சட்டம்"
       },
       "keyNumbers": [],
       "published": "2026-11-19",
       "effective": null,
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048548%20(E)_1795581742.pdf"
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048548%20(E)_1795581742.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048548%20(S)_1797421286.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048548%20(T)%20I-I_1797327935.pdf"
       },
       "data": {
         "number": "2515/21",
         "group": "energy",
         "languages": [
-          "en"
+          "en",
+          "si",
+          "ta"
         ],
         "title": "SRI LANKA ELECTRICITY ACT, No. 36 OF 2024"
       },
@@ -774,6 +898,34 @@
           "si"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE KORALAI PATTU PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2515-16",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "DEPARTMENT OF LOCAL GOVERNMENT - NORTHERN PROVINCE Notice under the Local Authorities Elections (Amendment) Act, No. 22 of 2012 Under Section 66(G)",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-18",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208168%20(E)_1797059620.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208168%20(%20S)_1797059531.pdf"
+      },
+      "data": {
+        "number": "2515/16",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si"
+        ],
+        "title": "DEPARTMENT OF LOCAL GOVERNMENT - NORTHERN PROVINCE Notice under the Local Authorities Elections (Amendment) Act, No. 22 of 2012 Under Section 66(G)"
       },
       "alert": true
     },
@@ -1188,6 +1340,36 @@
       "alert": true
     },
     {
+      "id": "gazette-2515-04",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "THE LAND ACQUISITION ACT (CHAPTER 460) SCHEDULE Notice under Section 33 Village : Girakaduwa",
+        "ta": "காணி எடுத்தற் சட்டம் (அத்தியாயம் 460) அட்டவணை 33 ஆம் பிரிவின் கீழ் அறிவித்தல் 01. கிராமம் : கிராகடுவ"
+      },
+      "keyNumbers": [],
+      "published": "2026-11-16",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48532%20(E)%20Sec%2033_1796298807.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48532(S)%20Sec.%2033(S)_1796298824.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48532(T)%20SEC%2033_1796298862.pdf"
+      },
+      "data": {
+        "number": "2515/04",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "THE LAND ACQUISITION ACT (CHAPTER 460) SCHEDULE Notice under Section 33 Village : Girakaduwa"
+      },
+      "alert": true
+    },
+    {
       "id": "gazette-2515-03",
       "source": "gazettes",
       "topic": "gazettes",
@@ -1214,6 +1396,36 @@
           "ta"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE WALIKAMAM NORTH PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2515-02",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "PARLIAMENTARY ELECTIONS ACT, No. 1 OF 1981 Notices under Subsection 7(5) and Subsection 9(3)(ii)",
+        "ta": "1981 ஆம் ஆண்டின் 1 ஆம் இலக்க பாராளுமன்றத் தேர்தல்கள் சட்டம்"
+      },
+      "keyNumbers": [],
+      "published": "2026-11-16",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208160%20(E)_1797064367.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208160%20(S)_1796980909.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208160%20(T)_1797667446.pdf"
+      },
+      "data": {
+        "number": "2515/02",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "PARLIAMENTARY ELECTIONS ACT, No. 1 OF 1981 Notices under Subsection 7(5) and Subsection 9(3)(ii)"
       },
       "alert": true
     },
@@ -2620,6 +2832,32 @@
           "en"
         ],
         "title": "THE INDUSTRIAL DISPUTES ACT – CHAPTER 131"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2513-13",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Ministry of Labour",
+      "headline": {
+        "en": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-03",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48488%20%20(E)%20%20%5BI%20-%20I%5D_1796019419.pdf"
+      },
+      "data": {
+        "number": "2513/13",
+        "group": "labour",
+        "languages": [
+          "en"
+        ],
+        "title": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131"
       },
       "alert": true
     },

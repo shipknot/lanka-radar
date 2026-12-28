@@ -1,0 +1,37 @@
+{
+  "id": "gazette-2517-03",
+  "source": "gazettes",
+  "topic": "prices",
+  "issuer": "Ministry of Energy",
+  "headline": {
+    "en": "CEYLON PETROLEUM CORPORATION ACT, No. 28 OF 1961 Order under Section 66(1)(a)",
+    "ta": "1961 ஆம் ஆண்டின் 28 ஆம் இலக்க இலங்கை பெற்றோலியக் கூட்டுத்தாபன சட்டத்தின் 66 1 (a) பிரிவின் கீழான கட்டளைகள்"
+  },
+  "keyNumbers": [
+    {
+      "label": "Lanka Petrol 92 Octane",
+      "value": 394.0,
+      "unit": "LKR",
+      "previous": 424.0
+    }
+  ],
+  "published": "2026-11-30",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048829%20(E)_1797593962.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048829%20(S)_1797593954.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048829%20(T)_1797667399.pdf"
+  },
+  "data": {
+    "number": "2517/03",
+    "group": "energy",
+    "languages": [
+      "en",
+      "si",
+      "ta"
+    ],
+    "title": "CEYLON PETROLEUM CORPORATION ACT, No. 28 OF 1961 Order under Section 66(1)(a)"
+  },
+  "alert": true
+}

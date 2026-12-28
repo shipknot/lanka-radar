@@ -1,0 +1,26 @@
+{
+  "id": "gazette-2513-13",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Ministry of Labour",
+  "headline": {
+    "en": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-11-03",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48488%20%20(E)%20%20%5BI%20-%20I%5D_1796019419.pdf"
+  },
+  "data": {
+    "number": "2513/13",
+    "group": "labour",
+    "languages": [
+      "en"
+    ],
+    "title": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131"
+  },
+  "alert": true
+}

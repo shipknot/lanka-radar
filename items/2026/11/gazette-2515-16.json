@@ -1,0 +1,28 @@
+{
+  "id": "gazette-2515-16",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Election Commission",
+  "headline": {
+    "en": "DEPARTMENT OF LOCAL GOVERNMENT - NORTHERN PROVINCE Notice under the Local Authorities Elections (Amendment) Act, No. 22 of 2012 Under Section 66(G)",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-11-18",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208168%20(E)_1797059620.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208168%20(%20S)_1797059531.pdf"
+  },
+  "data": {
+    "number": "2515/16",
+    "group": "elections",
+    "languages": [
+      "en",
+      "si"
+    ],
+    "title": "DEPARTMENT OF LOCAL GOVERNMENT - NORTHERN PROVINCE Notice under the Local Authorities Elections (Amendment) Act, No. 22 of 2012 Under Section 66(G)"
+  },
+  "alert": true
+}

@@ -1,0 +1,28 @@
+{
+  "id": "gazette-2516-41",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Ministry of Labour",
+  "headline": {
+    "en": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Order under Section 4(1)",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-11-27",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48592%20(E)%20I-I%20Press_1797421595.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048592%20(S)%20I-I%20Press_1797421550.pdf"
+  },
+  "data": {
+    "number": "2516/41",
+    "group": "labour",
+    "languages": [
+      "en",
+      "si"
+    ],
+    "title": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Order under Section 4(1)"
+  },
+  "alert": true
+}

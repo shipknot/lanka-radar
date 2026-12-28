@@ -13,14 +13,16 @@
   "links": {
     "page": "https://documents.gov.lk/web/extra_gazettes",
     "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/2479-52_E_1784568031.pdf",
-    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/2479-52_S_1784568030.pdf"
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/2479-52_S_1784568030.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2046456%20(T)_1797667354.pdf"
   },
   "data": {
     "number": "2479/52",
     "group": "energy",
     "languages": [
       "en",
-      "si"
+      "si",
+      "ta"
     ],
     "title": "RENEWABLE ENERGY RESOURCE DEVELOPMENT PLAN 2025-2030"
   },

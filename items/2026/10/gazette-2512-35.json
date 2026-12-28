@@ -1,0 +1,26 @@
+{
+  "id": "gazette-2512-35",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "M/ of Labour",
+  "headline": {
+    "en": "M/ of Labour - Collective Agreement between State bank of India and Ceylon Bank Employees Union 2024-207",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-10-28",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48413(E)%20(131)%20%20Industrial%20Disputes_1795691398.pdf"
+  },
+  "data": {
+    "number": "2512/35",
+    "group": "labour",
+    "languages": [
+      "en"
+    ],
+    "title": "THE INDUSTRIAL DISPUTES ACT - CHAPTER 131"
+  },
+  "alert": true
+}

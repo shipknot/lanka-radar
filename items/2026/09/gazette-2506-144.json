@@ -4,19 +4,27 @@
   "topic": "gazettes",
   "issuer": "Ministry of Energy",
   "headline": {
-    "en": "Ministry of Energy",
-    "ta": null
+    "en": "CERTIFICATION OF AUTHORIZATION",
+    "ta": "அங்கீகார சான்றிதழ்"
   },
   "keyNumbers": [],
   "published": "2026-09-19",
   "effective": null,
   "links": {
-    "page": "https://documents.gov.lk/web/extra_gazettes"
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2047962%20(E)_1794887666.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2047962%20-%20(S)_1794887657.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2047962%20(T)_1794563476.pdf"
   },
   "data": {
     "number": "2506/144",
     "group": "energy",
-    "languages": []
+    "languages": [
+      "en",
+      "si",
+      "ta"
+    ],
+    "title": "CERTIFICATION OF AUTHORIZATION"
   },
   "alert": true
 }

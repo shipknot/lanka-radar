@@ -1,0 +1,30 @@
+{
+  "id": "gazette-2508-12",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Elections Commission",
+  "headline": {
+    "en": "Elections Commission - Constitution of the Democratic Socialist Republic of Sri Lanka",
+    "ta": "இலங்கைச் சனநாயக சோசலிசக் குடியரசு அரசியலமைப்பு 98 ஆவது உறுப்புரையின் (8) ஆவது உப உறுப்புரையின் கீழான கட்டளை"
+  },
+  "keyNumbers": [],
+  "published": "2026-09-30",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208035%20(E)%20-%20I-I%20Election_1795171531.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208035%20(S)_1795171521.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208035%20(T)_1796106517.pdf"
+  },
+  "data": {
+    "number": "2508/12",
+    "group": "elections",
+    "languages": [
+      "en",
+      "si",
+      "ta"
+    ],
+    "title": "CONSTITUTION OF THE DEMOCRATIC SOCIALIST REPUBLIC OF SRI LANKA Order under Article 98 (8) Of the Constitution"
+  },
+  "alert": true
+}
