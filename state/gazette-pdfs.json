@@ -2189,7 +2189,7 @@
       "ta": "extra-gazette-content/2492-29_T_1784568243.pdf",
       "en": "extra-gazette-content/2492-29_E_1784568243.pdf"
     },
-    "reader": 6,
+    "reader": 7,
     "title_en": "CONSUMER AFFAIRS AUTHORITY ACT, No. 9 OF 2003 (AMENDED) Order under Section 20(5)",
     "title_ta": "2003 ஆம் ஆண்டின் 9 ஆம் இலக்க, பாவனையாளர் அலுவல்கள் அதிகாரசபைச் சட்டம் (திருத்தியமைக்கப்பட்டது) 20(5) ஆம் பிரிவின் கீழான கட்டளை",
     "numbers": [
@@ -2218,7 +2218,8 @@
         "value": 400.0,
         "unit": "LKR"
       }
-    ]
+    ],
+    "goods": "Bottled water"
   },
   "2492/14": {
     "files": {
@@ -2328,7 +2329,7 @@
       "ta": "extra-gazette-content/2491-12_T_1784568224.pdf",
       "en": "extra-gazette-content/2491-12_E_1784568225.pdf"
     },
-    "reader": 6,
+    "reader": 7,
     "title_en": "CEYLON PETROLEUM CORPORATION ACT, No. 28 OF 1961 Order under Section 66(1)(a)",
     "title_ta": "1961 ஆம் ஆண்டின் 28 ஆம் இலக்க இலங்கை பெற்றோலியக் கூட்டுத்தாபனச் சட்டத்தின் 66 1 (a) ஆம் பிரிவின் கீழான கட்டளைகள்",
     "numbers": [
@@ -2642,13 +2643,13 @@
   },
   "2487/11": {
     "files": {
-      "ta": "extra-gazette-content/PG 7690 (T)_1792146325.pdf"
+      "ta": "extra-gazette-content/PG 7690 (T)_1792146325.pdf",
+      "si": "extra-gazette-content/PG 7690 (S)_1793169335.pdf",
+      "en": "extra-gazette-content/PG 7690 (E)_1793169344.pdf"
     },
-    "reader": 3,
-    "title_ta": "தேருநர் இடாப்பு மீளாய்வு - 2026 பார்வையிட முடியும்.",
-    "unknown_glyphs": [
-      8091
-    ]
+    "reader": 7,
+    "title_en": "REVISION OF ELECTORAL REGISTERS - 2026 check the registration",
+    "title_ta": "தேருநர் இடாப்பு மீளாய்வு - 2026 பார்வையிட முடியும்."
   },
   "2487/13": {
     "files": {
@@ -2690,7 +2691,7 @@
       "ta": "extra-gazette-content/2487-06_T_1784568168.pdf",
       "en": "extra-gazette-content/2487-06_E_1784568168.pdf"
     },
-    "reader": 6,
+    "reader": 7,
     "title_en": "CEYLON PETROLEUM CORPORATION ACT, No. 28 OF 1961 Order under Section 66(1)(a)",
     "title_ta": "1961 ஆம் ஆண்டின் 28 ஆம் இலக்க இலங்கை பெற்றோலியக் கூட்டுத்தாபனச் சட்டம் 66 1 (a) பிரிவின் கீழான கட்டளைகள்",
     "numbers": [
@@ -2888,12 +2889,10 @@
   "2482/10": {
     "files": {
       "si": "extra-gazette-content/2482-10_S_1784568075.pdf",
-      "ta": "extra-gazette-content/2482-10_T_1784568075.pdf",
       "en": "extra-gazette-content/2482-10_E_1784568075.pdf"
     },
-    "reader": 6,
-    "title_en": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Revocation of Order under Section 4(1)",
-    "title_ta": null
+    "reader": 7,
+    "title_en": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131 OF THE LEGISLATIVE ENACTMENTS OF CEYLON (1956 REVISED EDITION) Revocation of Order under Section 4(1)"
   },
   "2482/11": {
     "files": {
@@ -3014,7 +3013,7 @@
       "ta": "extra-gazette-content/2480-49_T_1784568050.pdf",
       "en": "extra-gazette-content/2480-49_E_1784568050.pdf"
     },
-    "reader": 6,
+    "reader": 7,
     "title_en": "CEYLON PETROLEUM CORPORATION ACT, No. 28 OF 1961 Order under Section 66(1)(a)",
     "title_ta": "1961 ஆம் ஆண்டின் 28 ஆம் இலக்க இலங்கை பெற்றோலியக் கூட்டுத்தாபனச் சட்டம் 66 1 (a) ஆவது பிரிவின் கீழான கட்டளை",
     "numbers": [
@@ -3141,10 +3140,12 @@
   "2479/52": {
     "files": {
       "si": "extra-gazette-content/2479-52_S_1784568030.pdf",
-      "en": "extra-gazette-content/2479-52_E_1784568031.pdf"
+      "en": "extra-gazette-content/2479-52_E_1784568031.pdf",
+      "ta": "extra-gazette-content/G 46456 (T)_1797667354.pdf"
     },
-    "reader": 6,
-    "title_en": "RENEWABLE ENERGY RESOURCE DEVELOPMENT PLAN 2025-2030"
+    "reader": 7,
+    "title_en": "RENEWABLE ENERGY RESOURCE DEVELOPMENT PLAN 2025-2030",
+    "title_ta": "மீள புதுப்பிக்கத்தக்க சக்தி வளங்கள் அபிவிருத்தி திட்டம் 2025-2030"
   },
   "2479/53": {
     "files": {
@@ -3182,7 +3183,7 @@
       "ta": "extra-gazette-content/2479-27_T_1784568019.pdf",
       "en": "extra-gazette-content/2479-27_E_1784568019.pdf"
     },
-    "reader": 6,
+    "reader": 7,
     "title_en": "CEYLON PETROLEUM CORPORATION ACT, No. 28 OF 1961 Order under Section 66",
     "title_ta": "1961 ஆம் ஆண்டின் 28 ஆம் இலக்க இலங்கை பெற்றோலியக் கூட்டுத்தாபனச் சட்டம் 66 ஆவது பிரிவின் கீழான கட்டளை",
     "numbers": [
@@ -3333,7 +3334,7 @@
       "ta": "extra-gazette-content/2477-45_T_1784567982.pdf",
       "en": "extra-gazette-content/2477-45_E_1784567982.pdf"
     },
-    "reader": 6,
+    "reader": 7,
     "title_en": "CEYLON PETROLEUM CORPORATION ACT, No. 28 OF 1961 Order under Section 66",
     "title_ta": "1961 ஆம் ஆண்டின் 28 ஆம் இலக்க இலங்கை பெற்றோலியக் கூட்டுத்தாபன சட்டம் 66 ஆவது பிரிவின் கீழான கட்டளைகள்",
     "numbers": [
