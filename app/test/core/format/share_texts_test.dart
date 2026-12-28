@@ -84,20 +84,39 @@ void main() {
     ]);
   });
 
-  test("a market price: where, the change and that day's report", () {
-    const quote = MarketQuote(
-      good: MarketGood(name: 'Beans', unit: 'kg', section: 'Vegetables'),
-      market: 'Narahenpita',
-      price: 480,
-      before: 460,
+  test("a market price: where, the week's change and that day's report", () {
+    MarketQuote onions(List<PricePoint> points) => MarketQuote(
+      good: const MarketGood(
+        name: 'Big Onion (Imp)',
+        unit: 'kg',
+        section: 'Other',
+      ),
+      market: 'Pettah',
+      points: points,
     );
+    final day = DateTime(2026, 10, 20);
 
     expect(
-      marketShare(quote, day: DateTime(2026, 10, 20)),
-      'Beans: Rs 480 per kg at Narahenpita, up Rs 20\n'
+      marketShare(
+        onions([
+          PricePoint(DateTime(2026, 10, 13), 460),
+          PricePoint(DateTime(2026, 10, 19), 500),
+          PricePoint(day, 480),
+        ]),
+        day: day,
+      ),
+      'Big onion, imported: Rs 480 a kilo at Pettah, up Rs 20 in a week\n'
       'Central Bank of Sri Lanka, 20 Oct 2026\n'
       'https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/'
       'statistics/pricerpt/price_report_20261020_e.pdf',
+    );
+    // Less than a week known: no change to speak of.
+    expect(
+      marketShare(
+        onions([PricePoint(DateTime(2026, 10, 19), 500), PricePoint(day, 480)]),
+        day: day,
+      ).split('\n').first,
+      'Big onion, imported: Rs 480 a kilo at Pettah',
     );
   });
 
@@ -116,7 +135,7 @@ void main() {
         PricePoint(DateTime(2026, 5, 1), 500),
         PricePoint(DateTime(2026, 9, 2), 480),
       ], order),
-      'Tuna 155g: maximum retail price Rs 480, down Rs 20\n'
+      'Tuna, 155 g: maximum retail price Rs 480, down Rs 20\n'
       'Consumer Affairs Authority, 2 Sep 2026\n'
       'https://documents.gov.lk/2504-86_E.pdf',
     );

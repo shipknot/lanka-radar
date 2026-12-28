@@ -6,13 +6,14 @@ documents.py); after a rebuild of the site the new action ID is kept in state/.
 Only gazettes from the groups that touch daily life become feed items: prices, taxes
 and imports; energy and utilities; wages and labour; elections. Each item's English and
 Tamil PDFs are read once (see pdfs.py) for the title on page 1, in price gazettes the
-price table, and the English one's first pages as text for search (kept in text/); a
-run reads at most PDF_BUDGET gazettes, newest first. When the reader improves (READER),
-an older reading gets the PDFs it could gain from read again once.
+price table and what it is about, and the English one's first pages as text for search
+(kept in text/); a run reads at most PDF_BUDGET gazettes, newest first. When the reader
+improves (READER), an older reading gets the PDFs it could gain from read again once.
 """
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from typing import Any
@@ -36,11 +37,29 @@ PDF_STATE = "gazette-pdfs"
 # The PDF reader's version, kept with each reading: 2 reads the Tamil of Arial Unicode
 # PDFs; 3 knows two more of its glyphs and gives shorter price labels; 4 knows nine more
 # glyphs (ksha, nnu, tuu, nuu, yii, luu, vuu, sii and h with pulli); 5 drops a space drawn
-# inside the letter before it; 6 keeps the English PDF's text for search.
-READER = 6
+# inside the letter before it; 6 keeps the English PDF's text for search; 7 names the goods
+# of a price order and mends words broken in price labels.
+READER = 7
+# The version that last improved each part, so a bump reads only the PDFs that gain.
+TAMIL_READER = 5
 TEXT_READER = 6
+PRICE_READER = 7
 HISTORY_START = date(2026, 1, 1)
 RECHECK = timedelta(days=21)
+
+# A maximum price order names its goods in one sentence: "... shall Sell, Expose or Offer
+# for Sale, Display for Sale the types of canned fish listed below, above the Maximum
+# Retail Price ...".
+_ORDER = re.compile(
+    r"for sale,?\s+((?:(?!for sale).){3,100}?),?\s+above the maximum retail price", re.IGNORECASE
+)
+_BEFORE_GOODS = re.compile(
+    r"^(?:(?:the|any|all)\s+)?(?:(?:types?|varieties|brands?)\s+of\s+)?(?:locally\s+packaged\s*/\s*)?",
+    re.IGNORECASE,
+)
+_AFTER_GOODS = re.compile(r",?\s+(?:listed|given|mentioned|specified)\b.*$", re.IGNORECASE)
+_EVERYDAY_NAMES = {"canned fish": "Tinned fish", "bottled drinking water": "Bottled water"}
+_LONGEST_GOODS = 40
 
 
 @dataclass(frozen=True)
@@ -152,6 +171,17 @@ def headline(gazette: Gazette, title: str | None) -> str:
     return gazette.description
 
 
+def goods(text: str) -> str | None:
+    """What a maximum price order is about, "Tinned fish", from its text; None when it
+    doesn't say so in a few words."""
+    order = _ORDER.search(text)
+    if order is None:
+        return None
+    named = _BEFORE_GOODS.sub("", _AFTER_GOODS.sub("", order[1]))
+    name = _EVERYDAY_NAMES.get(named.lower(), named[:1].upper() + named[1:])
+    return name if 0 < len(name) <= _LONGEST_GOODS else None
+
+
 def item_for(gazette: Gazette, group: str, reading: dict[str, Any] | None = None) -> Item:
     """The feed item; `reading` holds what the PDFs gave (titles and price numbers)."""
     reading = reading or {}
@@ -171,6 +201,8 @@ def item_for(gazette: Gazette, group: str, reading: dict[str, Any] | None = None
     data["languages"] = sorted(gazette.files)
     if reading.get("title_en"):
         data["title"] = reading["title_en"]
+    if reading.get("goods"):
+        data["goods"] = reading["goods"]
     return Item(
         id=item_id(gazette),
         source=NAME,
@@ -208,6 +240,7 @@ def read_pdfs(
         reading.pop(f"error_{language}", None)
         if language == "en":
             reading.pop("numbers", None)
+            reading.pop("goods", None)
         else:
             reading.pop("unknown_glyphs", None)
         try:
@@ -220,6 +253,8 @@ def read_pdfs(
         reading[f"title_{language}"] = found.title
         if found.numbers:
             reading["numbers"] = [number.to_json() for number in found.numbers]
+            if named := goods(found.text):
+                reading["goods"] = named
         if found.unknown:
             # Glyphs to add to pdfs.ARIAL_TAMIL: until then this Tamil title stays out.
             reading["unknown_glyphs"] = list(found.unknown)
@@ -230,15 +265,14 @@ def read_pdfs(
 
 def stale(reading: dict[str, Any], files: dict[str, str]) -> tuple[str, ...]:
     """The PDFs to read again for a reading an older reader made: the Tamil one when it
-    gave no Tamil title, the English one when it gave prices (their labels improved) or
-    before the reader kept its text."""
+    gave no Tamil title, the English one when it gave prices or from before the reader
+    kept its text; each only if the reader has improved at it since."""
     reader = reading.get("reader", 1)
-    if reader >= READER:
-        return ()
+    english = PRICE_READER if reading.get("numbers") else TEXT_READER
     languages = []
-    if "en" in files and (reading.get("numbers") or reader < TEXT_READER):
+    if "en" in files and reader < english:
         languages.append("en")
-    if "ta" in files and not reading.get("title_ta"):
+    if "ta" in files and reader < TAMIL_READER and not reading.get("title_ta"):
         languages.append("ta")
     return tuple(languages)
 

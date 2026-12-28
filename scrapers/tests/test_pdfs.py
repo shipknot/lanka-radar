@@ -296,6 +296,21 @@ def test_price_labels_drop_latin_names_and_keep_the_net_weight() -> None:
     ]
 
 
+def test_a_broken_word_is_mended_only_when_the_table_has_it_whole() -> None:
+    table = [
+        ["Type", "Maximum Retail Price"],
+        ["Mackerel", "Rs. 240/-"],
+        ["Jack Macke-rel", "Rs. 260/-"],
+        ["Pre-packed rice", "Rs. 230/-"],
+    ]
+
+    assert [number.label for number in pdfs.price_numbers([table])] == [
+        "Mackerel",
+        "Jack Mackerel",
+        "Pre-packed rice",
+    ]
+
+
 def test_prices_with_thousands_separators() -> None:
     table = [["Item", "Maximum Retail Price"], ["Cement 50kg", "Rs. 2,150.00"]]
 

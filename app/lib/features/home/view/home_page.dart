@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lanka_radar/app/home_tabs.dart';
+import 'package:lanka_radar/app/icons.dart';
+import 'package:lanka_radar/app/kit.dart';
+import 'package:lanka_radar/app/motion.dart';
 import 'package:lanka_radar/app/shown.dart';
 import 'package:lanka_radar/app/viz/radar.dart';
 import 'package:lanka_radar/core/location.dart';
@@ -11,11 +14,13 @@ import 'package:lanka_radar/features/alerts/view/alerts_page.dart';
 import 'package:lanka_radar/features/home/cubit/home_cubit.dart';
 import 'package:lanka_radar/features/home/view/dates_tab.dart';
 import 'package:lanka_radar/features/home/view/notices_tab.dart';
-import 'package:lanka_radar/features/home/view/prices_tab.dart';
 import 'package:lanka_radar/features/home/view/today_tab.dart';
 import 'package:lanka_radar/features/pdf/view/offline_pdfs_page.dart';
 import 'package:lanka_radar/features/power/cubit/power_cubit.dart';
 import 'package:lanka_radar/features/power/view/power_tab.dart';
+import 'package:lanka_radar/features/prices/cubit/prices_cubit.dart';
+import 'package:lanka_radar/features/prices/price_book.dart';
+import 'package:lanka_radar/features/prices/view/prices_view.dart';
 import 'package:lanka_radar/features/search/view/search_page.dart';
 import 'package:lanka_radar/features/sources/view/sources_page.dart';
 
@@ -39,6 +44,7 @@ class HomePage extends StatelessWidget {
             context.read(),
           )..watch(),
         ),
+        BlocProvider(create: (context) => PricesCubit()),
         BlocProvider(create: (context) => PowerCubit(context.read())),
       ],
       child: _HomeView(tabs: tabs, locate: locate),
@@ -59,13 +65,21 @@ class _HomeView extends StatefulWidget {
 class _HomeViewState extends State<_HomeView> {
   late final AppLifecycleListener _lifecycle;
 
+  final _scrolls = {for (final tab in HomeTab.values) tab: ScrollController()};
+
   /// Made once, so changing tabs doesn't build them again.
   late final _pages = [
-    TodayTab(open: (tab) => widget.tabs.value = tab),
-    const PricesTab(),
-    const NoticesTab(),
-    const DatesTab(),
-    PowerTab(locate: widget.locate),
+    for (final tab in HomeTab.values)
+      PrimaryScrollController(
+        controller: _scrolls[tab]!,
+        child: switch (tab) {
+          HomeTab.today => TodayTab(tabs: widget.tabs),
+          HomeTab.prices => const PricesView(),
+          HomeTab.notices => const NoticesTab(),
+          HomeTab.dates => const DatesTab(),
+          HomeTab.power => PowerTab(locate: widget.locate),
+        },
+      ),
   ];
 
   @override
@@ -84,14 +98,38 @@ class _HomeViewState extends State<_HomeView> {
   void dispose() {
     widget.tabs.removeListener(_tabShown);
     _lifecycle.dispose();
+    for (final scroll in _scrolls.values) {
+      scroll.dispose();
+    }
     super.dispose();
   }
 
-  /// Power looks for cuts each time it is shown.
+  /// Prices turns to the page asked for with it, and Power looks for cuts each
+  /// time it is shown.
   void _tabShown() {
+    if (widget.tabs.takePrices() case (:final page, :final line)) {
+      final prices = context.read<PricesCubit>();
+      page == null ? prices.back() : prices.open(page, line: line);
+      final scroll = _scrolls[HomeTab.prices]!;
+      if (scroll.hasClients) {
+        scroll.jumpTo(0);
+      }
+    }
     if (widget.tabs.value == HomeTab.power) {
       unawaited(context.read<PowerCubit>().show());
     }
+  }
+
+  /// Opens a tab; tapped again it goes to its top, and Prices to its front.
+  void _open(HomeTab tab) {
+    if (tab != widget.tabs.value) {
+      widget.tabs.value = tab;
+      return;
+    }
+    if (tab == HomeTab.prices) {
+      context.read<PricesCubit>().back();
+    }
+    _scrolls[tab]!.toTop(context);
   }
 
   @override
@@ -100,8 +138,8 @@ class _HomeViewState extends State<_HomeView> {
     return ValueListenableBuilder<HomeTab>(
       valueListenable: tabs,
       builder: (context, tab, _) => Scaffold(
-        appBar: AppBar(
-          title: Text(tab.label),
+        appBar: _TopBar(
+          tab: tab,
           actions: [
             BlocSelector<HomeCubit, HomeState, (bool, bool)>(
               selector: (state) => (
@@ -115,13 +153,17 @@ class _HomeViewState extends State<_HomeView> {
               ),
             ),
             IconButton(
+              style: roundButton(context),
               tooltip: 'Search',
-              icon: const Icon(Icons.search),
-              onPressed: () =>
-                  Navigator.of(context).push(SearchPage.route(tabs)),
+              icon: const Icon(AppIcons.search),
+              onPressed: () => Navigator.of(
+                context,
+              ).push(SearchPage.route(tabs, context.read<HomeCubit>())),
             ),
             PopupMenuButton<Route<void> Function()>(
+              style: roundButton(context),
               tooltip: 'More',
+              icon: const Icon(AppIcons.more),
               onSelected: (route) => Navigator.of(context).push(route()),
               itemBuilder: (context) => const [
                 PopupMenuItem(value: AlertsPage.route, child: Text('Alerts')),
@@ -154,11 +196,17 @@ class _HomeViewState extends State<_HomeView> {
                   unawaited(context.read<HomeCubit>().reloadNow()),
             ),
           ],
-          child: TabPages(index: tab.index, pages: _pages),
+          child: Stack(
+            children: [
+              TabPages(index: tab.index, pages: _pages),
+              _TopFade(_scrolls[tab]!),
+              const _Fade(bar: Alignment.bottomCenter),
+            ],
+          ),
         ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: tab.index,
-          onDestinationSelected: (index) => tabs.value = HomeTab.values[index],
+          onDestinationSelected: (index) => _open(HomeTab.values[index]),
           destinations: [
             for (final tab in HomeTab.values)
               NavigationDestination(
@@ -171,4 +219,87 @@ class _HomeViewState extends State<_HomeView> {
       ),
     );
   }
+}
+
+/// The tab's name over its page. On a page of Prices it is that page's, and an
+/// arrow (or Android's back) leads to the front.
+class _TopBar extends StatelessWidget implements PreferredSizeWidget {
+  const _TopBar({required this.tab, required this.actions});
+
+  final HomeTab tab;
+  final List<Widget> actions;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocSelector<PricesCubit, PricesState, PricePage?>(
+        selector: (state) => tab == HomeTab.prices ? state.page : null,
+        builder: (context, page) => PopScope(
+          canPop: page == null,
+          onPopInvokedWithResult: (popped, _) {
+            if (!popped) {
+              context.read<PricesCubit>().back();
+            }
+          },
+          child: AppBar(
+            leading: page == null
+                ? null
+                : BackButton(onPressed: context.read<PricesCubit>().back),
+            titleSpacing: page == null ? pageMargin : 0,
+            title: Text(page?.title ?? tab.label),
+            actions: [...actions, const SizedBox(width: 8)],
+          ),
+        ),
+      );
+}
+
+/// Lets the page fade out towards a bar instead of being cut off there.
+class _Fade extends StatelessWidget {
+  const _Fade({required this.bar});
+
+  static const height = 14.0;
+
+  /// Where the bar is.
+  final Alignment bar;
+
+  @override
+  Widget build(BuildContext context) {
+    final page = Theme.of(context).colorScheme.surface;
+    return Align(
+      alignment: bar,
+      child: IgnorePointer(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: -bar,
+              end: bar,
+              colors: [page.withValues(alpha: 0), page],
+            ),
+          ),
+          child: const SizedBox(width: double.infinity, height: height),
+        ),
+      ),
+    );
+  }
+}
+
+/// The fade under the top bar, there once the page has scrolled.
+class _TopFade extends StatelessWidget {
+  const _TopFade(this.scroll);
+
+  final ScrollController scroll;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: scroll,
+    builder: (context, fade) => Opacity(
+      opacity: scroll.hasClients
+          ? (scroll.offset / _Fade.height).clamp(0.0, 1.0)
+          : 0,
+      child: fade,
+    ),
+    child: const _Fade(bar: Alignment.topCenter),
+  );
 }

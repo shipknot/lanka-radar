@@ -5,6 +5,7 @@ import 'package:lanka_radar/core/data/data_branch.dart';
 import 'package:lanka_radar/core/data/database.dart';
 import 'package:lanka_radar/core/data/feed_item.dart';
 import 'package:lanka_radar/core/data/gas_prices.dart';
+import 'package:lanka_radar/core/data/market_prices.dart';
 import 'package:lanka_radar/core/data/psc_jobs.dart';
 import 'package:lanka_radar/core/data/rate_moves.dart';
 import 'package:lanka_radar/core/data/search_text.dart';
@@ -54,6 +55,7 @@ class FeedRepository {
   static const _lastVisit = 'lastVisit';
   static const _gasDistrict = 'gas.district';
   static const _wholesaleCentre = 'wholesale.centre';
+  static const _foodMarket = 'food.market';
   static const _recent = 'search.recent';
 
   /// How many recent searches are kept.
@@ -209,6 +211,13 @@ class FeedRepository {
 
   Future<void> setWholesaleCentre(String centre) =>
       _db.saveSetting(_wholesaleCentre, centre);
+
+  /// The market whose food prices are shown.
+  Future<String> foodMarket() async =>
+      await _db.setting(_foodMarket) ?? defaultFoodMarket;
+
+  Future<void> setFoodMarket(String market) =>
+      _db.saveSetting(_foodMarket, market);
 
   /// When the feed was last left, if ever: items that arrived after it are new.
   Future<DateTime?> lastVisit() async {

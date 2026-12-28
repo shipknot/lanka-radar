@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:lanka_radar/app/kit.dart';
 import 'package:lanka_radar/app/motion.dart';
 
 /// Something on the radar: where (a fraction of a turn from twelve o'clock,
@@ -244,7 +245,7 @@ class _RadarState extends State<Radar> with SingleTickerProviderStateMixin {
   }
 }
 
-/// The title bar's radar: it turns while the app refreshes and shows an ochre
+/// The title bar's radar: it turns while the app refreshes and shows an orange
 /// blip when a source has gone quiet. A tap opens the sources.
 class RadarStatus extends StatelessWidget {
   const RadarStatus({
@@ -264,6 +265,7 @@ class RadarStatus extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return IconButton(
+      style: roundButton(context),
       tooltip: quiet ? 'A source has gone quiet' : 'Sources',
       onPressed: onTap,
       icon: Radar(

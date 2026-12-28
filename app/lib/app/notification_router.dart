@@ -7,11 +7,12 @@ import 'package:lanka_radar/core/alerts/weekly_alerts.dart';
 import 'package:lanka_radar/core/data/feed_repository.dart';
 import 'package:lanka_radar/features/item/view/item_page.dart';
 import 'package:lanka_radar/features/notices/view/week_page.dart';
+import 'package:lanka_radar/features/prices/price_book.dart';
 
 /// Opens what a tapped notification is about: the item, or a weekly gazette's
-/// notices, over the home screen, or the Prices, Dates or Power tab for fuel
-/// prices, holidays and power cuts. A tap on the home-screen widget opens its
-/// tab the same way.
+/// notices, over the home screen, or Prices at its fuel page, Dates or Power
+/// for fuel prices, holidays and power cuts. A tap on the home-screen widget
+/// opens its tab the same way.
 class NotificationRouter {
   NotificationRouter(this._feed, this.tabs);
 
@@ -22,7 +23,8 @@ class NotificationRouter {
   Future<void> open(String? payload) async {
     switch (payload) {
       case fuelPayload:
-        showTab(HomeTab.prices);
+        _goHome();
+        tabs.openPrices(page: PricePage.fuel);
       case holidaysPayload:
         showTab(HomeTab.dates);
       case powerPayload:
@@ -52,7 +54,14 @@ class NotificationRouter {
   }
 
   void showTab(HomeTab tab) {
-    navigatorKey.currentState?.popUntil((route) => route.isFirst);
-    tabs.value = tab;
+    _goHome();
+    if (tab == HomeTab.prices) {
+      tabs.openPrices();
+    } else {
+      tabs.value = tab;
+    }
   }
+
+  void _goHome() =>
+      navigatorKey.currentState?.popUntil((route) => route.isFirst);
 }

@@ -5,17 +5,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lanka_radar/app/home_tabs.dart';
 import 'package:lanka_radar/core/data/feed_item.dart';
 import 'package:lanka_radar/core/data/now_data.dart';
+import 'package:lanka_radar/core/data/price_history.dart';
 import 'package:lanka_radar/core/format/dates.dart';
 import 'package:lanka_radar/core/format/headlines.dart';
 import 'package:lanka_radar/core/format/labels.dart';
 import 'package:lanka_radar/core/format/numbers.dart';
+import 'package:lanka_radar/features/home/cubit/home_cubit.dart';
 import 'package:lanka_radar/features/home/widgets/pieces.dart';
 import 'package:lanka_radar/features/item/view/item_page.dart';
 import 'package:lanka_radar/features/item/widgets/highlight.dart';
 import 'package:lanka_radar/features/item/widgets/item_card.dart';
 import 'package:lanka_radar/features/item/widgets/topic_badge.dart';
-import 'package:lanka_radar/features/prices/cubit/price_chart_cubit.dart';
-import 'package:lanka_radar/features/prices/view/price_chart_page.dart';
+import 'package:lanka_radar/features/prices/price_book.dart';
+import 'package:lanka_radar/features/prices/view/prices_page.dart';
 import 'package:lanka_radar/features/search/cubit/search_cubit.dart';
 import 'package:lanka_radar/features/search/search_results.dart';
 
@@ -24,8 +26,13 @@ import 'package:lanka_radar/features/search/search_results.dart';
 class SearchPage extends StatelessWidget {
   const SearchPage({required this.tabs, super.key});
 
-  static Route<void> route(TabSelection tabs) =>
-      MaterialPageRoute(builder: (context) => SearchPage(tabs: tabs));
+  static Route<void> route(TabSelection tabs, HomeCubit home) =>
+      MaterialPageRoute(
+        builder: (context) => BlocProvider.value(
+          value: home,
+          child: SearchPage(tabs: tabs),
+        ),
+      );
 
   /// Common searches, offered before typing.
   static const suggestions = [
@@ -78,11 +85,39 @@ class _SearchViewState extends State<_SearchView> {
     unawaited(context.read<SearchCubit>().search(query));
   }
 
-  /// Leaves search for a tab, keeping the query as a recent search.
-  void _openTab(HomeTab tab) {
+  /// Leaves search for Dates, keeping the query as a recent search.
+  void _openDates() {
     unawaited(context.read<SearchCubit>().remember());
     Navigator.of(context).pop();
-    widget.tabs.value = tab;
+    widget.tabs.value = HomeTab.dates;
+  }
+
+  /// Opens the page of Prices that has [hit], with it on the graph; a price
+  /// order's price opens the order.
+  void _openPrice(PriceHit hit) {
+    void open(PricePage page, {String? line}) {
+      unawaited(context.read<SearchCubit>().remember());
+      unawaited(
+        Navigator.of(
+          context,
+        ).push(PricesPage.route(context.read<HomeCubit>(), page, line: line)),
+      );
+    }
+
+    switch (hit) {
+      case OrderPriceHit(:final order):
+        _openItem(order);
+      case FuelHit(:final fuel):
+        open(PricePage.fuel, line: PriceBook.fuelId(fuel.name));
+      case RateHit():
+        open(PricePage.dollar);
+      case GasHit():
+        open(PricePage.gas);
+      case MarketHit(:final quote):
+        open(PricePage.food, line: PriceBook.foodId(quote.good.name));
+      case WholesaleHit(:final quote):
+        open(PricePage.wholesale, line: PriceBook.wholesaleId(quote.good));
+    }
   }
 
   void _openItem(FeedItem item) {
@@ -165,27 +200,7 @@ class _SearchViewState extends State<_SearchView> {
                               _PriceRow(
                                 hit: hit,
                                 words: words,
-                                onTap: () => switch (hit) {
-                                  OrderPriceHit(:final order) => _openItem(
-                                    order,
-                                  ),
-                                  MarketHit(:final quote) =>
-                                    Navigator.of(context).push(
-                                      PriceChartPage.route(
-                                        MarketChart(quote.good.name),
-                                      ),
-                                    ),
-                                  WholesaleHit(:final quote) =>
-                                    Navigator.of(context).push(
-                                      PriceChartPage.route(
-                                        WholesaleChart(
-                                          quote.good.name,
-                                          quote.market,
-                                        ),
-                                      ),
-                                    ),
-                                  _ => _openTab(HomeTab.prices),
-                                },
+                                onTap: () => _openPrice(hit),
                               ),
                           ],
                           SearchGroup.notices => [
@@ -208,7 +223,7 @@ class _SearchViewState extends State<_SearchView> {
                               _DateRow(
                                 holiday: holiday,
                                 words: words,
-                                onTap: () => _openTab(HomeTab.dates),
+                                onTap: _openDates,
                               ),
                           ],
                         },
@@ -340,14 +355,10 @@ class _PriceRow extends StatelessWidget {
       ),
       MarketHit(:final quote, :final day) => (
         TopicLook.market,
-        quote.good.name,
-        [
-          quote.market,
-          quote.good.perUnit,
-          cardDate(day, today: today),
-        ].join(dot),
+        foodName(quote.good.name),
+        [quote.market, quote.good.aUnit, cardDate(day, today: today)].join(dot),
         quote.price,
-        quote.before,
+        weekBefore(quote.points)?.point.value,
         null,
       ),
       WholesaleHit(:final quote) => (
@@ -355,11 +366,11 @@ class _PriceRow extends StatelessWidget {
         quote.good.name,
         [
           '${quote.market} wholesale',
-          quote.good.perUnit,
+          quote.good.aUnit,
           cardDate(quote.now.day, today: today),
         ].join(dot),
         quote.now.middle,
-        quote.before?.middle,
+        weekBefore(quote.middles)?.point.value,
         rangeText(quote.now.low, quote.now.high),
       ),
     };

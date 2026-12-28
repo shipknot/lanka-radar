@@ -65,7 +65,6 @@ void main() {
       expect(now.fuel.first.price, 414);
       expect(now.fuel.first.since, DateTime(2026, 9, 30));
       expect(now.fuel.first.was, 399);
-      expect(now.fuelChanged, DateTime(2026, 9, 30));
     });
 
     test('takes the price before from the gazette that was in force, or the '

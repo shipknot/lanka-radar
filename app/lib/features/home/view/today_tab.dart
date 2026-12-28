@@ -22,16 +22,17 @@ import 'package:lanka_radar/features/home/widgets/pieces.dart';
 import 'package:lanka_radar/features/home/widgets/week_strip.dart';
 import 'package:lanka_radar/features/item/view/item_page.dart';
 import 'package:lanka_radar/features/item/widgets/item_card.dart';
+import 'package:lanka_radar/features/prices/price_book.dart';
 
 /// Today: the power cut at a place watched, if one is due or on; the pulse
 /// (fuel, the rupee and the next holiday, each with its history); the week
 /// ahead; then what is new since the last visit (or the latest few), never
 /// election notices.
 class TodayTab extends StatelessWidget {
-  const TodayTab({required this.open, super.key});
+  const TodayTab({required this.tabs, super.key});
 
-  /// Switches to another tab.
-  final ValueChanged<HomeTab> open;
+  /// For what opens another tab.
+  final TabSelection tabs;
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +60,7 @@ class TodayTab extends StatelessWidget {
                 _CutNow(
                   cuts: cuts,
                   checked: now?.power?.checked,
-                  onTap: () => open(HomeTab.power),
+                  onTap: () => tabs.value = HomeTab.power,
                 ),
               if (cutsAhead(
                     now?.power,
@@ -74,10 +75,10 @@ class TodayTab extends StatelessWidget {
                     rest: 'to ${_at(next.end)}',
                     start: next.start,
                     end: next.end,
-                    onTap: () => open(HomeTab.power),
+                    onTap: () => tabs.value = HomeTab.power,
                   ),
                 ),
-              if (now != null) _Pulse(now: now, today: today, open: open),
+              if (now != null) _Pulse(now: now, today: today, tabs: tabs),
               if (now != null)
                 Section(
                   title: 'This week',
@@ -91,7 +92,7 @@ class TodayTab extends StatelessWidget {
                         closing: applicationsClosing(items, today),
                         cuts: cutsAhead(now.power),
                       ),
-                      onDay: (_) => open(HomeTab.dates),
+                      onDay: (_) => tabs.value = HomeTab.dates,
                     ),
                   ],
                 ),
@@ -116,7 +117,7 @@ class TodayTab extends StatelessWidget {
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: TextButton(
-                  onPressed: () => open(HomeTab.notices),
+                  onPressed: () => tabs.value = HomeTab.notices,
                   child: const Text('All notices'),
                 ),
               ),
@@ -134,11 +135,11 @@ class TodayTab extends StatelessWidget {
 /// each number over its history, the holiday in a ring that fills as it
 /// nears.
 class _Pulse extends StatelessWidget {
-  const _Pulse({required this.now, required this.today, required this.open});
+  const _Pulse({required this.now, required this.today, required this.tabs});
 
   final NowData now;
   final DateTime today;
-  final ValueChanged<HomeTab> open;
+  final TabSelection tabs;
 
   @override
   Widget build(BuildContext context) {
@@ -162,7 +163,8 @@ class _Pulse extends StatelessWidget {
           steps: true,
           until: today,
         ),
-        onTap: () => open(HomeTab.prices),
+        onTap: () =>
+            tabs.openPrices(page: PricePage.fuel, line: PriceBook.fuelId(name)),
         onLongPress: price == null
             ? null
             : () => shareText(
@@ -212,7 +214,7 @@ class _Pulse extends StatelessWidget {
                       ],
                       area: true,
                     ),
-                    onTap: () => open(HomeTab.prices),
+                    onTap: () => tabs.openPrices(page: PricePage.dollar),
                     onLongPress: rate == null
                         ? null
                         : () => shareText(
@@ -226,7 +228,7 @@ class _Pulse extends StatelessWidget {
                   child: _HolidayCell(
                     holiday: now.holidays.firstOrNull,
                     today: today,
-                    onTap: () => open(HomeTab.dates),
+                    onTap: () => tabs.value = HomeTab.dates,
                   ),
                 ),
               ],
@@ -415,7 +417,7 @@ class _HolidayCell extends StatelessWidget {
   }
 }
 
-/// A cut on now at a place, as an ochre tile: load shedding with its hours
+/// A cut on now at a place, as an orange tile: load shedding with its hours
 /// and how long is left, a breakdown since when.
 class _CutNow extends StatelessWidget {
   const _CutNow({

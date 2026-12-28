@@ -4,6 +4,7 @@ import 'dart:isolate';
 import 'package:flutter/widgets.dart';
 import 'package:lanka_radar/app/app.dart';
 import 'package:lanka_radar/app/home_tabs.dart';
+import 'package:lanka_radar/app/licenses.dart';
 import 'package:lanka_radar/app/notification_router.dart';
 import 'package:lanka_radar/background.dart';
 import 'package:lanka_radar/core/alerts/alerts_repository.dart';
@@ -23,6 +24,7 @@ const _widgetWait = Duration(milliseconds: 300);
 /// and the background sync are set up once it is there.
 void main() {
   final binding = WidgetsFlutterBinding.ensureInitialized();
+  registerFontLicenses();
   final database = AppDatabase();
   final feed = FeedRepository(
     database: database,

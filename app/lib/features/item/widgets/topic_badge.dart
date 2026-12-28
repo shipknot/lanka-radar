@@ -4,13 +4,13 @@ import 'package:lanka_radar/core/data/gas_prices.dart';
 import 'package:lanka_radar/core/data/now_data.dart';
 import 'package:lanka_radar/core/format/labels.dart';
 
-/// How an item's kind looks: its icon, and whether it takes the ochre tint of
+/// How an item's kind looks: its icon, and whether it takes the orange tint of
 /// prices, the teal of rates, or the plain one of notices.
 enum TopicLook {
-  fuel(Icons.local_gas_station_outlined, _Tint.ochre),
-  prices(Icons.sell_outlined, _Tint.ochre),
-  gas(Icons.propane_tank_outlined, _Tint.ochre),
-  market(Icons.shopping_basket_outlined, _Tint.ochre),
+  fuel(Icons.local_gas_station_outlined, _Tint.orange),
+  prices(Icons.sell_outlined, _Tint.orange),
+  gas(Icons.propane_tank_outlined, _Tint.orange),
+  market(Icons.shopping_basket_outlined, _Tint.orange),
   rates(Icons.currency_exchange, _Tint.teal),
   exams(Icons.school_outlined, _Tint.teal),
   jobs(Icons.badge_outlined, _Tint.teal),
@@ -52,13 +52,13 @@ enum TopicLook {
 
   /// The badge's background and icon colours.
   (Color, Color) colors(ColorScheme scheme) => switch (_tint) {
-    _Tint.ochre => (scheme.tertiaryContainer, scheme.onTertiaryContainer),
+    _Tint.orange => (scheme.tertiaryContainer, scheme.onTertiaryContainer),
     _Tint.teal => (scheme.primaryContainer, scheme.onPrimaryContainer),
     _Tint.plain => (scheme.surfaceContainerHighest, scheme.onSurfaceVariant),
   };
 }
 
-enum _Tint { ochre, teal, plain }
+enum _Tint { orange, teal, plain }
 
 /// A topic's icon on a small tinted square, at the start of a row.
 class TopicBadge extends StatelessWidget {

@@ -7,6 +7,7 @@ import 'package:lanka_radar/core/data/power_cuts.dart';
 import 'package:lanka_radar/core/data/price_history.dart';
 import 'package:lanka_radar/core/format/card_lines.dart';
 import 'package:lanka_radar/core/format/dates.dart';
+import 'package:lanka_radar/core/format/labels.dart';
 import 'package:lanka_radar/core/format/numbers.dart';
 import 'package:lanka_radar/core/format/outages.dart';
 
@@ -56,21 +57,27 @@ String rateShare(List<RateNow> rates, {required bool backup}) {
   ]);
 }
 
-/// "Beans: Rs 480 per kg at Narahenpita, up Rs 20", with that day's report.
-String marketShare(MarketQuote quote, {required DateTime day}) => _lines([
-  '${quote.good.name}: Rs ${amount(quote.price)} ${quote.good.perUnit} at '
-      '${quote.market}${_moved(quote.price, quote.before)}',
-  'Central Bank of Sri Lanka, ${shortDate(day)}',
-  MarketReport.of(day).toString(),
-]);
+/// "Beans: Rs 480 a kilo at Pettah, up Rs 20 in a week", with that day's
+/// report.
+String marketShare(MarketQuote quote, {required DateTime day}) {
+  final before = weekBefore(quote.points);
+  return _lines([
+    '${foodName(quote.good.name)}: Rs ${amount(quote.price)} '
+        '${quote.good.aUnit} at ${quote.market}'
+        '${before != null && before.week ? _movedInAWeek(quote.price, before.point.value) : ''}',
+    'Central Bank of Sri Lanka, ${shortDate(day)}',
+    MarketReport.of(day).toString(),
+  ]);
+}
 
-/// "Tuna 155g: maximum retail price Rs 480, down Rs 20", with the price order
+/// "Tuna, 155 g: maximum retail price Rs 480, down Rs 20", with the price order
 /// that set it.
-String goodShare(String name, List<PricePoint> history, FeedItem order) {
+String goodShare(String label, List<PricePoint> history, FeedItem order) {
   final latest = history.last;
+  final (:name, :upTo) = orderedGood(label);
   final before = history.length > 1 ? history[history.length - 2] : null;
   return _lines([
-    '$name: maximum retail price Rs ${amount(latest.value)}'
+    '${[name, ?upTo].join(' ')}: maximum retail price Rs ${amount(latest.value)}'
         '${_moved(latest.value, before?.value)}',
     [?order.issuer, shortDate(latest.day)].join(', '),
     order.links['pdf_en'] ?? order.links['page'],
@@ -102,6 +109,9 @@ String cutShare(PlaceCuts cuts, {DateTime? checked}) {
 /// "20 Oct 2026, 12:28".
 String _stamp(DateTime time) =>
     '${shortDate(time)}, ${clock(time.hour * 60 + time.minute)}';
+
+String _movedInAWeek(double now, double before) =>
+    now == before ? '' : '${_moved(now, before)} in a week';
 
 /// ", down Rs 13", ", up Rs 20", or nothing without a change.
 String _moved(double now, double? before) {

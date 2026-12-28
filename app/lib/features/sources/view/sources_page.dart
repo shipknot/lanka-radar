@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lanka_radar/app/motion.dart';
 import 'package:lanka_radar/app/viz/radar.dart';
 import 'package:lanka_radar/core/data/health.dart';
-import 'package:lanka_radar/core/data/now_data.dart';
 import 'package:lanka_radar/core/format/dates.dart';
 import 'package:lanka_radar/features/sources/cubit/sources_cubit.dart';
 
@@ -221,7 +220,7 @@ class _Group extends StatelessWidget {
   }
 }
 
-/// A source: its name, when it last answered (ochre once quiet), and the
+/// A source: its name, when it last answered (orange once quiet), and the
 /// last error under it.
 class _SourceRow extends StatelessWidget {
   const _SourceRow({

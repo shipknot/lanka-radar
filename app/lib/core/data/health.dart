@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
-import 'package:lanka_radar/core/data/now_data.dart';
 
 /// Names for the workflow's sources (status.json) in the order they are shown.
 const githubSources = {
@@ -14,10 +13,14 @@ const githubSources = {
   'rates': 'USD/LKR backup',
 };
 
+/// A source that hasn't answered for this long has gone quiet.
+const staleAfter = Duration(days: 1);
+
 /// How one source last went.
 final class SourceHealth extends Equatable {
   const SourceHealth({
     required this.name,
+    this.source,
     this.lastRun,
     this.lastSuccess,
     this.lastError,
@@ -26,6 +29,9 @@ final class SourceHealth extends Equatable {
   });
 
   final String name;
+
+  /// What its status is kept under, for one the phone reads.
+  final String? source;
   final DateTime? lastRun;
   final DateTime? lastSuccess;
 
@@ -55,6 +61,7 @@ final class SourceHealth extends Equatable {
   @override
   List<Object?> get props => [
     name,
+    source,
     lastRun,
     lastSuccess,
     lastError,

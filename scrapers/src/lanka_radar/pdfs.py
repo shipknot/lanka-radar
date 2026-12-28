@@ -94,6 +94,9 @@ _BRACKETS_WITHOUT_NUMBERS = re.compile(r"\s*\([^()\d]*\)")
 _QUANTITY = re.compile(r"\d+(?:\.\d+)?\s*(?:kg|g|ml|l)\b", re.IGNORECASE)
 _L_FOR_ONE = re.compile(r"\bl(?=\d+(?:\.\d+)?\s*(?:kg|g|ml)\b)")
 _LONG_DETAIL = 20
+# A hyphen left inside a word by an old line break: "Macke-rel".
+_BROKEN_WORD = re.compile(r"\b([^\W\d_]+)-([^\W\d_]+)\b")
+_WORD = re.compile(r"[^\W\d_]+")
 # An opening bracket set against the word before it and apart from the one after, as a
 # misplaced copy of the text leaves it: "word( 262" reads "word (262".
 _OPEN_BRACKET_SPACE = re.compile(r"(?<=\S)\( ")
@@ -233,6 +236,8 @@ def title(lines: Sequence[Line], tamil: bool) -> str | None:
 def price_numbers(tables: Sequence[Sequence[Sequence[str | None]]]) -> list[KeyNumber]:
     """Prices from tables whose header names a price column. A table with a current and
     a revised price (fuel revisions) gives the revised one, with the current as before."""
+    cells = (cell or "" for table in tables for row in table for cell in row)
+    words = {word.lower() for cell in cells for word in _WORD.findall(cell)}
     numbers: list[KeyNumber] = []
     for table in tables:
         if len(table) < 2:
@@ -249,7 +254,7 @@ def price_numbers(tables: Sequence[Sequence[Sequence[str | None]]]) -> list[KeyN
             cells = [_clean(cell) for cell in row]
             first = _name(cells[labels[0]]) or first
             parts = [first, *(_detail(cells[i]) for i in labels[1:])]
-            label = " ".join(part for part in parts if part)
+            label = _mended(" ".join(part for part in parts if part), words)
             value = _number(cells[new])
             if label and value is not None:
                 before = _number(cells[old]) if old is not None else None
@@ -445,6 +450,16 @@ def _detail(cell: str) -> str:
     cell = _L_FOR_ONE.sub("1", cell)
     quantity = _QUANTITY.search(cell)
     return quantity.group() if quantity and len(cell) > _LONG_DETAIL else cell
+
+
+def _mended(label: str, words: set[str]) -> str:
+    """Joins a word broken by a hyphen where the tables have it whole elsewhere."""
+
+    def joined(broken: re.Match[str]) -> str:
+        word = broken[1] + broken[2]
+        return word if word.lower() in words else broken[0]
+
+    return _BROKEN_WORD.sub(joined, label)
 
 
 def _clean(cell: str | None) -> str:

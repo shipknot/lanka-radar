@@ -2,8 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lanka_radar/core/data/database.dart';
+import 'package:lanka_radar/core/data/now_data.dart';
 import 'package:lanka_radar/core/data/now_repository.dart';
 import 'package:lanka_radar/core/data/power_cuts.dart';
+import 'package:lanka_radar/core/data/price_history.dart';
 import 'package:lanka_radar/core/data/psc_jobs.dart';
 import 'package:lanka_radar/core/data/wholesale_prices.dart';
 
@@ -92,8 +94,11 @@ void main() {
 
   test('refreshIfStale waits until the last try is old enough', () async {
     const maxAge = Duration(minutes: 15);
-    // Read once, the PSC's homepage waits its own six hours.
-    sources.psc = fixture('psc_home.html');
+    // Read once, the PSC's homepage waits its own six hours, and CEYPETCO's
+    // past prices a day.
+    sources
+      ..psc = fixture('psc_home.html')
+      ..ceypetcoPast = fixture('ceypetco_past_prices.json');
 
     await phone.refreshIfStale(maxAge);
     sources.requests.clear();
@@ -104,6 +109,68 @@ void main() {
     now = now.add(const Duration(minutes: 10));
     await phone.refreshIfStale(maxAge);
     expect(sources.requests, ['api.ceypetco.gov.lk', 'www.cbsl.gov.lk']);
+  });
+
+  group("CEYPETCO's past prices", () {
+    List<double> petrol(NowData card) => [
+      for (final point in card.fuelHistories['Petrol 92']!) point.value,
+    ];
+
+    setUp(() => sources.ceypetcoPast = fixture('ceypetco_past_prices.json'));
+
+    test('fill in the changes since last January', () async {
+      sources.ceypetcoPast = null;
+      await phone.refresh();
+      expect(petrol(await phone.load(const [])), [414]);
+
+      sources.ceypetcoPast = fixture('ceypetco_past_prices.json');
+      now = now.add(const Duration(hours: 6));
+      await phone.refresh();
+
+      final card = await phone.load(const []);
+      final history = card.fuelHistories['Petrol 92']!;
+      expect(history.first.day.isBefore(DateTime(2025, 2)), isTrue);
+      expect(history.length, greaterThan(8));
+      expect(history.last, PricePoint(DateTime(2026, 9, 30), 414));
+      expect(card.fuel.first.was, 399);
+    });
+
+    test('are read once a day, and when they fail the prices of today still '
+        'count', () async {
+      await phone.refresh();
+      final past = sources.requests.where((host) => host.contains('ceypetco'));
+      expect(past, hasLength(2));
+
+      sources.requests.clear();
+      now = now.add(const Duration(hours: 6));
+      await phone.refresh();
+      expect(past, hasLength(1));
+
+      sources
+        ..requests.clear()
+        ..ceypetcoPast = '<html>Down</html>';
+      now = now.add(const Duration(days: 1));
+      await phone.refresh();
+      expect(past, hasLength(2));
+      final status = await phone.status(NowRepository.ceypetcoSource);
+      expect(status.lastSuccess, now);
+      expect(
+        petrol(await phone.load(const [])).length,
+        greaterThan(8),
+        reason: 'the copy read before stays',
+      );
+
+      // Not asked for on every refresh while they fail.
+      sources.requests.clear();
+      now = now.add(const Duration(hours: 1));
+      await phone.refresh();
+      expect(past, hasLength(1));
+
+      sources.requests.clear();
+      now = now.add(const Duration(hours: 5));
+      await phone.refresh();
+      expect(past, hasLength(2));
+    });
   });
 
   group('market prices', () {
@@ -128,12 +195,13 @@ void main() {
       ]);
       final prices = await phone.marketPrices();
       expect(prices.days, [monday]);
-      expect(prices.good('Beans')!.quoteOn(monday)!.price, 700);
+      final beans = prices.goods.firstWhere((good) => good.name == 'Beans');
+      expect(beans.quoteOn(monday, market: 'Narahenpita')!.price, 700);
       // The other listed days have no report here: not asked for again.
       expect(prices.skipped, hasLength(11));
       final status = await phone.status(NowRepository.marketSource);
       expect(status.lastSuccess, now);
-      expect((await phone.load(const [])).market.quotes, hasLength(39));
+      expect((await phone.load(const [])).market.quotes(), hasLength(39));
     });
 
     test("once the day's report is in, the listing isn't looked at", () async {
@@ -334,7 +402,6 @@ void main() {
       expect(sources.requests, contains('www.cbsl.gov.lk'));
       final card = await phone.load(const []);
       expect(card.fuel, hasLength(6));
-      expect(card.paused, {NowRepository.ceypetcoSource});
       final fuel = (await phone.health()).phone.first;
       expect(fuel.name, 'Fuel prices');
       expect(fuel.paused, isTrue);

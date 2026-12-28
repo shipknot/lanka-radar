@@ -280,6 +280,51 @@ def test_titles_and_prices_come_from_the_pdfs(
     assert pdf_calls(calls) == []
 
 
+def test_a_price_order_names_its_goods(fixture_bytes: Callable[[str], bytes], store: Store) -> None:
+    gazette = row("2504/86", "2026-09-04", "Consumer Affairs Authority", ("ENGLISH",))
+    web, _ = site({1: answer([gazette], 1)}, pdfs={"(E)": fixture_bytes("gazette-2504-86-en.pdf")})
+
+    gazettes.run(web, store, date(2026, 9, 5))
+
+    item = json.loads((store.root / "items/2026/09/gazette-2504-86.json").read_text("utf-8"))
+    assert item["data"]["goods"] == "Tinned fish"
+    assert [(number["label"], number["value"]) for number in item["keyNumbers"]] == [
+        ("Tuna 155g", 220.0),
+        ("Tuna 425g", 510.0),
+        ("Mackerel 155g", 240.0),
+        ("Mackerel 425g", 540.0),
+        ("Jack Mackerel 155g", 260.0),
+        ("Jack Mackerel 425g", 600.0),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("sentence", "named"),
+    [
+        (
+            "shall Sell, Expose or Offer for Sale, Display for Sale the types of canned fish "
+            "listed below, above the Maximum Retail Price given here under .",
+            "Tinned fish",
+        ),
+        (
+            "shall Sell, Expose or Offer for Sale, Display for sale locally packaged/ bottled "
+            "Drinking Water above the Maximum Retail Prices given below.",
+            "Bottled water",
+        ),
+        (
+            "or display for sale any imported Big Onion above the Maximum Retail Price",
+            "Imported Big Onion",
+        ),
+        ("Order under Section 66(1)(a) the maximum retail price of petrol", None),
+        (f"display for sale {'a long list of goods, ' * 4} above the maximum retail price", None),
+    ],
+)
+def test_goods_come_from_the_sentence_that_orders_the_price(
+    sentence: str, named: str | None
+) -> None:
+    assert gazettes.goods(sentence) == named
+
+
 def test_older_gazettes_get_their_pdfs_read_on_later_runs(
     fixture_bytes: Callable[[str], bytes], store: Store, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -381,6 +426,9 @@ BOTH = {"en": "G 01 (E).pdf", "ta": "G 01 (T).pdf"}
         ({"title_ta": "x", "numbers": [{"label": "a"}]}, ("en",)),
         ({"title_ta": "x"}, ("en",)),
         ({"reader": 2, "title_ta": None}, ("en", "ta")),
+        # Reader 7 got better at prices alone.
+        ({"reader": 6, "title_ta": None, "numbers": [{"label": "a"}]}, ("en",)),
+        ({"reader": 6, "title_ta": None}, ()),
         ({"reader": gazettes.READER, "title_ta": None, "numbers": [{"label": "a"}]}, ()),
     ],
 )

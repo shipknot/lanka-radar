@@ -30,6 +30,16 @@ const _monthNames = [
 
 const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
+const _weekdayNames = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+];
+
 /// 2026-10-12, as the data branch writes days.
 String isoDay(DateTime day) =>
     '${day.year.toString().padLeft(4, '0')}-'
@@ -39,6 +49,19 @@ String isoDay(DateTime day) =>
 /// Sat 8 Nov, for lists of days.
 String weekdayDate(DateTime day) =>
     '${_weekdays[day.weekday - 1]} ${day.day} ${_months[day.month - 1]}';
+
+/// Thursday 24 Dec, for a list of the last few days.
+String dayName(DateTime day) =>
+    '${_weekdayNames[day.weekday - 1]} ${day.day} ${_months[day.month - 1]}';
+
+/// 24 December in the current year, 24 December 2025 in any other.
+String longDate(DateTime day, {required DateTime today}) =>
+    '${day.day} ${_monthNames[day.month - 1]}'
+    '${day.year == today.year ? '' : ' ${day.year}'}';
+
+/// October, or October 2025 when it isn't in the current year.
+String monthName(DateTime day, {required DateTime today}) =>
+    day.year == today.year ? _monthNames[day.month - 1] : monthHeading(day);
 
 /// 12 Oct 2026, the same on every phone whatever its language.
 String shortDate(DateTime day) =>
@@ -78,13 +101,16 @@ String closingNote(DateTime closes, {required DateTime today}) {
       : 'Closes ${cardDate(closes, today: today)}';
 }
 
+/// How many days [to] is after [from], whatever a clock change between them did.
+int daysBetween(DateTime from, DateTime to) => DateTime.utc(
+  to.year,
+  to.month,
+  to.day,
+).difference(DateTime.utc(from.year, from.month, from.day)).inDays;
+
 /// "today", "tomorrow" or "in 6 days", from [today] (a day) to [day].
 String inDays(DateTime day, {required DateTime today}) {
-  final days = DateTime.utc(
-    day.year,
-    day.month,
-    day.day,
-  ).difference(DateTime.utc(today.year, today.month, today.day)).inDays;
+  final days = daysBetween(today, day);
   return switch (days) {
     0 => 'today',
     1 => 'tomorrow',

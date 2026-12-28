@@ -11,6 +11,7 @@ final class HomeState extends Equatable {
     this.health,
     this.gasDistrict = defaultGasDistrict,
     this.wholesaleCentre = defaultWholesaleCentre,
+    this.foodMarket = defaultFoodMarket,
   });
 
   /// How far back a new item may have been published: history filling in is
@@ -42,6 +43,9 @@ final class HomeState extends Equatable {
 
   /// The economic centre whose wholesale vegetable prices Prices shows.
   final String wholesaleCentre;
+
+  /// The market whose food prices Prices shows.
+  final String foodMarket;
 
   List<FeedItem>? get visibleItems => topic == null
       ? items
@@ -96,6 +100,7 @@ final class HomeState extends Equatable {
     Health? health,
     String? gasDistrict,
     String? wholesaleCentre,
+    String? foodMarket,
   }) => HomeState(
     items: items ?? this.items,
     refreshing: refreshing ?? this.refreshing,
@@ -106,6 +111,7 @@ final class HomeState extends Equatable {
     health: health ?? this.health,
     gasDistrict: gasDistrict ?? this.gasDistrict,
     wholesaleCentre: wholesaleCentre ?? this.wholesaleCentre,
+    foodMarket: foodMarket ?? this.foodMarket,
   );
 
   @override
@@ -119,5 +125,6 @@ final class HomeState extends Equatable {
     health,
     gasDistrict,
     wholesaleCentre,
+    foodMarket,
   ];
 }

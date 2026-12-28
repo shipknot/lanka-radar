@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
+import 'package:lanka_radar/core/data/fuel_archive.dart';
 import 'package:lanka_radar/core/data/harti_bulletin.dart';
 import 'package:lanka_radar/core/data/market_report.dart';
 import 'package:lanka_radar/core/data/power_cuts.dart';
@@ -20,25 +21,39 @@ const _timeout = Duration(seconds: 20);
 /// A fuel price as CEYPETCO lists it, and the day it started.
 typedef FuelPrice = ({String product, double price, DateTime effective});
 
-/// Ceylon Petroleum Corporation's active fuel prices.
+/// Ceylon Petroleum Corporation's fuel prices: the active ones, and its record
+/// of past ones.
 class Ceypetco {
   Ceypetco({http.Client? client}) : _client = client ?? http.Client();
 
   static final api = Uri.parse(
     'https://api.ceypetco.gov.lk/api/admin/fuel-prices/active?limit=100',
   );
+
+  /// Every price since 1990: what CEYPETCO's page of past prices reads, about
+  /// 11 KB.
+  static final pastApi = Uri.parse(
+    'https://api.ceypetco.gov.lk/api/admin/historical-prices/active',
+  );
   static const page = 'https://ceypetco.gov.lk/marketing-sales/';
 
   final http.Client _client;
 
-  Future<List<FuelPrice>> activePrices() async {
+  Future<List<FuelPrice>> activePrices() async =>
+      parseFuelPrices(await _get(api));
+
+  /// The past prices from [from] on.
+  Future<FuelArchive> pastPrices({required DateTime from}) async =>
+      FuelArchive.parse(await _get(pastApi), from: from);
+
+  Future<String> _get(Uri url) async {
     final response = await _client
-        .get(api, headers: {'User-Agent': userAgent})
+        .get(url, headers: {'User-Agent': userAgent})
         .timeout(_timeout);
     if (response.statusCode != 200) {
       throw SourceException('CEYPETCO', response.statusCode);
     }
-    return parseFuelPrices(utf8.decode(response.bodyBytes));
+    return utf8.decode(response.bodyBytes);
   }
 }
 

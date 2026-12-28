@@ -57,6 +57,10 @@ Future<List<List<ReportChar>>> readBulletin(Uint8List pdf) async {
 /// around [gampahaHome] (no areas for any other group).
 class FakeSources {
   String ceypetco = fixture('ceypetco_fuel_prices.json');
+
+  /// CEYPETCO's past prices (ceypetco_past_prices.json is its answer of 28 Dec
+  /// 2026); not there unless given.
+  String? ceypetcoPast;
   String cbsl = fixture('cbsl_usd_rates.html');
   String marketListing = '<html></html>';
 
@@ -160,6 +164,8 @@ class FakeSources {
       'edlcare.edl.lk' when path.endsWith('/demand-mgmt-clusters') => _outlines(
         request.url.queryParameters['groupId']!,
       ),
+      'api.ceypetco.gov.lk' when path.contains('/historical-prices/') =>
+        ceypetcoPast,
       'api.ceypetco.gov.lk' => ceypetco,
       'psc.gov.lk' => psc,
       'www.cbsl.gov.lk' when path.endsWith('/price-report') => marketListing,

@@ -7,7 +7,7 @@ import 'package:lanka_radar/app/motion.dart';
 /// A power cut on Today, as a tile like the numbers: a bulb in a ring, then
 /// what and where, its time large, and how long until it starts (or ends).
 /// Before a cut the bulb is lit and its ring counts down to it; once the cut
-/// is on, the bulb flickers off, the tile turns ochre and the ring shows what
+/// is on, the bulb flickers off, the tile turns orange and the ring shows what
 /// is left of the cut.
 class CutTile extends StatefulWidget {
   const CutTile({
@@ -123,7 +123,7 @@ class _CutTileState extends State<CutTile> {
         : colors.onSurfaceVariant;
     final countdown = _countdown;
     final start = widget.start;
-    // Within the hour, the countdown turns ochre.
+    // Within the hour, the countdown turns orange.
     final soon =
         !on &&
         start != null &&
@@ -208,7 +208,7 @@ class _CutTileState extends State<CutTile> {
 }
 
 /// The bulb in its ring. Lit, it glows teal with rays that breathe; when the
-/// cut comes on it flickers off and keeps a slow ochre glow. Still when the
+/// cut comes on it flickers off and keeps a slow orange glow. Still when the
 /// phone's animations are off.
 class _Bulb extends StatefulWidget {
   const _Bulb({required this.on, required this.ring, required this.soon});
@@ -357,7 +357,7 @@ class _BulbPainter extends CustomPainter {
   final Color track;
   final Color ringColor;
 
-  /// The cut is on: an ochre glow instead of light.
+  /// The cut is on: an orange glow instead of light.
   final bool cut;
 
   @override
@@ -393,7 +393,7 @@ class _BulbPainter extends CustomPainter {
     final globe = c.translate(0, -5);
     const r = 12.0;
 
-    // The glow: teal light while lit, a low ochre warmth once the cut is on.
+    // The glow: teal light while lit, a low orange warmth once the cut is on.
     final glow = cut ? 0.18 + 0.14 * breath : lit * (0.22 + 0.16 * breath);
     canvas.drawCircle(
       globe,

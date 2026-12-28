@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -9,7 +8,7 @@ import 'package:http/testing.dart';
 import 'package:lanka_radar/app/app.dart';
 import 'package:lanka_radar/app/home_tabs.dart';
 import 'package:lanka_radar/app/notification_router.dart';
-import 'package:lanka_radar/app/viz/marks.dart';
+import 'package:lanka_radar/app/viz/rolling_number.dart';
 import 'package:lanka_radar/core/alerts/notifier.dart';
 import 'package:lanka_radar/core/alerts/weekly_alerts.dart';
 import 'package:lanka_radar/core/data/database.dart';
@@ -98,6 +97,17 @@ void main() {
 
   Future<void> showTab(WidgetTester tester, HomeTab tab) async {
     tabs.value = tab;
+    await tester.pumpAndSettle();
+  }
+
+  /// The number over the graph, which is painted.
+  String shownPrice(WidgetTester tester) =>
+      tester.widget<RollingNumber>(find.byType(RollingNumber)).text;
+
+  /// Opens a page of Prices by its icon.
+  Future<void> openPrices(WidgetTester tester, String page) async {
+    await showTab(tester, HomeTab.prices);
+    await tester.tap(find.text(page));
     await tester.pumpAndSettle();
   }
 
@@ -357,13 +367,8 @@ void main() {
 
     await tester.tap(find.widgetWithText(NavigationDestination, 'Prices'));
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(Tab, 'Fuel'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Price orders'),
-      200,
-      scrollable: page(),
-    );
-    expect(find.text('Litro'), findsOneWidget);
+    expect(find.text('Every day'), findsOneWidget);
+    expect(shownPrice(tester), '414');
 
     await tester.tap(find.widgetWithText(NavigationDestination, 'Dates'));
     await tester.pumpAndSettle();
@@ -375,38 +380,190 @@ void main() {
     expect(find.text('Holidays'), findsOneWidget);
   });
 
-  testWidgets('Prices lists market prices a section at a time', (tester) async {
-    await tester.runAsync(() => storeMarketPrices(database));
+  testWidgets(
+    'each icon of Prices opens its page, and back leads to the front',
+    (tester) async {
+      remote.putMonth('2026-10', [tuna()]);
+      tall(tester);
+      await open(tester);
+      await showTab(tester, HomeTab.prices);
+
+      for (final (name, heading) in [
+        ('Fuel', 'All fuel'),
+        ('Dollar', 'Day by day'),
+        ('Gas', 'Laugfs'),
+        ('Food', 'No prices yet.'),
+        ('Wholesale', 'HARTI bulletins'),
+        ('Legal max', 'Price orders'),
+      ]) {
+        await tester.tap(find.text(name));
+        await tester.pumpAndSettle();
+        expect(find.widgetWithText(AppBar, name), findsOneWidget);
+        expect(find.text(heading), findsOneWidget, reason: name);
+        expect(find.text('Every day'), findsNothing);
+
+        // Android's back.
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(find.widgetWithText(AppBar, 'Prices'), findsOneWidget);
+        expect(find.text('Every day'), findsOneWidget);
+      }
+    },
+  );
+
+  testWidgets('with large text the icons of Prices take two rows', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(412, 915)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    tabs.value = HomeTab.prices;
     await open(tester);
-    await showTab(tester, HomeTab.prices);
 
-    await tester.scrollUntilVisible(
-      find.text('Beans'),
-      200,
-      scrollable: page(),
-    );
-    expect(find.widgetWithText(Tab, 'Market'), findsOneWidget);
-    expect(find.text('Samba'), findsNothing);
+    double top(String page) => tester.getTopLeft(find.text(page)).dy;
+    expect(top('Gas'), top('Fuel'));
+    expect(top('Food'), greaterThan(top('Fuel')));
+    expect(top('Legal max'), top('Food'));
+  });
 
-    await tester.tap(find.widgetWithText(Tab, 'Rice'));
+  testWidgets('a row goes on the graph, and Prices tapped again starts over', (
+    tester,
+  ) async {
+    tall(tester);
+    await open(tester);
+    await openPrices(tester, 'Fuel');
+    expect(shownPrice(tester), '414');
+
+    await tester.tap(find.text('Super diesel'));
     await tester.pumpAndSettle();
-    expect(find.text('Samba'), findsOneWidget);
-    expect(find.text('Beans'), findsNothing);
+    expect(shownPrice(tester), '528');
+    expect(find.text('Super diesel'), findsNWidgets(2));
+
+    // Another tab and back leaves the page as it was.
+    await showTab(tester, HomeTab.dates);
+    await showTab(tester, HomeTab.prices);
+    expect(shownPrice(tester), '528');
+
+    await tester.tap(find.widgetWithText(NavigationDestination, 'Prices'));
+    await tester.pumpAndSettle();
+    expect(find.text('Every day'), findsOneWidget);
+    expect(shownPrice(tester), '414');
+  });
+
+  testWidgets('a tab tapped again goes back to its top', (tester) async {
+    remote.putMonth('2026-10', [
+      for (var index = 0; index < 30; index++)
+        item('exams-$index', '2026-10-12', topic: 'exams'),
+    ]);
+    await open(tester);
+    await showTab(tester, HomeTab.notices);
+    final list = tester.state<ScrollableState>(
+      find
+          .byWidgetPredicate(
+            (widget) =>
+                widget is Scrollable &&
+                widget.axisDirection == AxisDirection.down,
+          )
+          .hitTestable(),
+    );
+    list.position.jumpTo(600);
+
+    await tester.tap(find.widgetWithText(NavigationDestination, 'Notices'));
+    await tester.pumpAndSettle();
+
+    expect(list.position.pixels, 0);
+  });
+
+  testWidgets("Today's numbers open their page of Prices", (tester) async {
+    remote.putMonth('2026-10', [item('gazette-2510-20', '2026-10-12')]);
+    tall(tester);
+    await open(tester);
+
+    await tester.tap(find.text('Diesel'));
+    await tester.pumpAndSettle();
+    expect(find.text('All fuel'), findsOneWidget);
+    expect(shownPrice(tester), '392');
+
+    await showTab(tester, HomeTab.today);
+    await tester.tap(find.text('USD/LKR'));
+    await tester.pumpAndSettle();
+    expect(find.text('Day by day'), findsOneWidget);
+  });
+
+  testWidgets('Food has every kind on one page, for the market picked', (
+    tester,
+  ) async {
+    await tester.runAsync(() => storeMarketPrices(database));
+    tall(tester);
+    await open(tester);
+    await openPrices(tester, 'Food');
+
+    for (final name in ['Beans', 'Egg', 'Samba', 'Thalapath']) {
+      expect(find.text(name), findsWidgets, reason: name);
+    }
+    expect(find.text('at Negombo'), findsOneWidget);
+    expect(shownPrice(tester), '600');
+
+    await tester.tap(find.text('Pettah'));
+    await tester.pumpAndSettle();
+    // The good on the graph, at each market.
+    expect(find.text('430'), findsOneWidget);
+    await tester.tap(find.text('Narahenpita'));
+    await settle(tester);
+
+    expect(shownPrice(tester), '700');
+    expect(find.text('Pettah'), findsOneWidget);
+    expect(
+      await FeedRepository(
+        database: database,
+        remote: remote.branch,
+      ).foodMarket(),
+      'Narahenpita',
+    );
   });
 
   testWidgets('a paused source shows what it had, saying it is paused', (
     tester,
   ) async {
     await tester.runAsync(() => storeMarketPrices(database));
+    tall(tester);
     await open(tester, switches: '{"paused": ["cbsl-market"]}');
-    await showTab(tester, HomeTab.prices);
+    await openPrices(tester, 'Food');
 
-    await tester.scrollUntilVisible(
-      find.text('Beans'),
-      200,
-      scrollable: page(),
-    );
-    expect(find.textContaining(', paused'), findsOneWidget);
+    expect(find.text('Samba'), findsOneWidget);
+    expect(find.textContaining('is paused for now'), findsOneWidget);
+  });
+
+  testWidgets('Legal max lists the prices in force, each opening its order', (
+    tester,
+  ) async {
+    remote.putMonth('2026-10', [
+      tuna(),
+      item(
+        'gazette-2509-31',
+        '2026-10-07',
+        topic: 'prices',
+        headline: 'An order without a table',
+      ),
+    ]);
+    tall(tester);
+    await open(tester);
+    await openPrices(tester, 'Legal max');
+
+    expect(find.textContaining('Call 1977'), findsOneWidget);
+    expect(find.text('2 gazettes since October'), findsOneWidget);
+    await tester.tap(find.text('Tuna, 155 g'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ItemPage), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Price orders'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ItemTile), findsNWidgets(2));
   });
 
   testWidgets('a card opens its item', (tester) async {
@@ -459,7 +616,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ItemPage), findsNothing);
     expect(tabs.value, HomeTab.prices);
-    expect(find.widgetWithText(Tab, 'Fuel'), findsOneWidget);
+    expect(find.text('All fuel'), findsOneWidget);
 
     await tester.runAsync(() => notifications.open(holidaysPayload));
     await tester.pumpAndSettle();
@@ -568,7 +725,7 @@ void main() {
     expect(find.text('Jan'), findsOneWidget);
   });
 
-  testWidgets("LP gas shows Litro's and Laugfs's prices in the district "
+  testWidgets("Gas sets Litro's prices beside Laugfs's, in the district "
       'picked', (tester) async {
     remote.putMonth('2026-10', [
       gasList('2026-10-06', {
@@ -576,27 +733,16 @@ void main() {
         'Jaffna': [4748.84, 1977.13, 999.25],
       }),
     ]);
+    tall(tester);
     await open(tester);
-    await showTab(tester, HomeTab.prices);
-    await tester.scrollUntilVisible(
-      find.text('Laugfs'),
-      200,
-      scrollable: page(),
-    );
-    await tester.scrollUntilVisible(find.text('2 kg'), 200, scrollable: page());
+    await openPrices(tester, 'Gas');
 
-    expect(find.text('Colombo'), findsOneWidget);
-    expect(find.text('4,365'), findsOneWidget);
-    expect(find.text('4,965'), findsOneWidget);
+    // In the bars, and in each company's list.
+    expect(find.text('4,365'), findsNWidgets(2));
+    expect(find.text('4,965'), findsNWidgets(2));
+    expect(find.text('Laugfs costs 600 more'), findsOneWidget);
+    expect(find.byType(RollingNumber), findsNothing);
 
-    // Clear of the section names pinned over the list.
-    unawaited(
-      Scrollable.ensureVisible(
-        tester.element(find.text('Colombo')),
-        alignment: 0.5,
-      ),
-    );
-    await tester.pumpAndSettle();
     await tester.tap(find.text('Colombo'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
@@ -607,8 +753,8 @@ void main() {
     await tester.tap(find.text('Jaffna'));
     await settle(tester);
 
-    expect(find.text('4,748.84'), findsOneWidget);
-    expect(find.text('5,336'), findsOneWidget);
+    expect(find.text('4,748.84'), findsNWidgets(2));
+    expect(find.text('5,336'), findsNWidgets(2));
     expect(
       await FeedRepository(
         database: database,
@@ -642,7 +788,7 @@ void main() {
         path: NowRepository.wholesalePath,
         body: jsonEncode(
           const WholesalePrices()
-              .withBulletin(DateTime(2026, 10, 19), [beans(360, 400), samba])
+              .withBulletin(DateTime(2026, 10, 13), [beans(360, 400), samba])
               .withBulletin(DateTime(2026, 10, 20), [
                 beans(350, 450, kandy: 400),
                 samba,
@@ -652,61 +798,34 @@ void main() {
         fetchedAt: DateTime(2026, 10, 20),
       ),
     );
+    tall(tester);
     await open(tester);
-    await showTab(tester, HomeTab.prices);
-    await tester.scrollUntilVisible(
-      find.text('Beans'),
-      200,
-      scrollable: page(),
-    );
+    await openPrices(tester, 'Wholesale');
 
-    expect(find.text('350-450'), findsOneWidget);
-    // Up by its middle (380 the day before, 400 now), on a track from the
-    // cheapest centre to the dearest.
+    // The graph goes by the middle, up from 380 a week before.
+    expect(shownPrice(tester), '400');
+    expect(find.text('350 to 450 a kilo'), findsOneWidget);
+    expect(find.text('20 in a week'), findsOneWidget);
     final beansRow = find
-        .ancestor(of: find.text('Beans'), matching: find.byType(InkWell))
+        .ancestor(of: find.text('350-450'), matching: find.byType(InkWell))
         .first;
     expect(
-      find.descendant(of: beansRow, matching: find.text('20')),
+      find.descendant(of: beansRow, matching: find.text('+20')),
       findsOneWidget,
     );
-    expect(
-      find.descendant(of: beansRow, matching: find.byType(RangeTrack)),
-      findsOneWidget,
-    );
-
-    // The section bar and Market have names of their own: Wholesale's come
-    // last.
-    Finder chip(String label) => find.widgetWithText(Tab, label).last;
-    // Into the middle of the screen, clear of the bottom bar.
-    Future<void> centre(Finder finder) async {
-      unawaited(
-        Scrollable.ensureVisible(tester.element(finder), alignment: 0.5),
-      );
-      await tester.pumpAndSettle();
-    }
-
-    await centre(chip('Rice'));
-    await tester.tap(chip('Rice'));
-    await tester.pumpAndSettle();
-    expect(find.text('Samba 1'), findsOneWidget);
+    expect(find.text('at Pettah'), findsOneWidget);
     expect(find.text('225-230'), findsOneWidget);
 
-    await centre(chip('Vegetables'));
-    await tester.tap(chip('Vegetables'));
+    await tester.tap(find.text('Dambulla'));
     await tester.pumpAndSettle();
-    await centre(find.textContaining('Dambulla, '));
-    await tester.tap(find.textContaining('Dambulla, '));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Kandy').last);
+    expect(find.text('400-450'), findsOneWidget, reason: 'beans at Kandy');
+    await tester.tap(find.text('Kandy'));
     await settle(tester);
-    expect(find.text('400-450'), findsOneWidget);
 
-    await centre(find.text('Beans'));
-    await tester.tap(find.text('Beans'));
-    await settle(tester);
-    expect(find.text('Centres'), findsOneWidget);
-    expect(find.text('350-450'), findsOneWidget);
+    expect(find.text('400-450'), findsOneWidget);
+    expect(find.text('350-450'), findsNothing);
+    // One day at Kandy is no line, so rice is on the graph.
+    expect(shownPrice(tester), '227.50');
   });
 
   testWidgets('says so when there is nothing yet', (tester) async {

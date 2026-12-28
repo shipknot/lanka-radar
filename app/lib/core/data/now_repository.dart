@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:lanka_radar/core/data/data_branch.dart';
 import 'package:lanka_radar/core/data/database.dart';
 import 'package:lanka_radar/core/data/feed_item.dart';
+import 'package:lanka_radar/core/data/fuel_archive.dart';
 import 'package:lanka_radar/core/data/gas_prices.dart';
 import 'package:lanka_radar/core/data/health.dart';
 import 'package:lanka_radar/core/data/market_prices.dart';
@@ -96,6 +97,15 @@ class NowRepository {
   /// Where the market prices the phone has read are kept.
   static const marketPath = 'phone/market-prices.json';
 
+  /// CEYPETCO's past prices, as last read.
+  static const fuelArchivePath = 'phone/fuel-archive.json';
+
+  /// The archive gains a row or two a month, so it is read once a day; when it
+  /// doesn't answer it is left alone for a while too.
+  static const archiveRecheck = Duration(days: 1);
+  static const archiveRetry = Duration(hours: 6);
+  static const _archiveNext = 'fuel-archive.next';
+
   /// How many price reports one refresh reads at most: a fresh install reads
   /// the listing's few weeks.
   static const reportsPerRead = 15;
@@ -173,7 +183,34 @@ class NowRepository {
           price: price.price,
         ),
     ]);
+    await _readFuelArchive();
   });
+
+  /// Reads CEYPETCO's past prices, back to last year's start: more than the
+  /// longest graph shows. Without them the graphs draw what the gazettes say,
+  /// so a failure isn't the source's.
+  Future<void> _readFuelArchive() async {
+    final now = _now();
+    final next = DateTime.tryParse(await _db.setting(_archiveNext) ?? '');
+    if (next != null && now.isBefore(next)) {
+      return;
+    }
+    var wait = archiveRecheck;
+    try {
+      final archive = await _ceypetco.pastPrices(from: DateTime(now.year - 1));
+      await _db.saveFile(
+        FileRow(
+          path: fuelArchivePath,
+          body: jsonEncode(archive.toJson()),
+          fetchedAt: now,
+        ),
+      );
+    } on Exception {
+      // The last copy stands.
+      wait = archiveRetry;
+    }
+    await _db.saveSetting(_archiveNext, now.add(wait).toIso8601String());
+  }
 
   Future<void> _readRates() => _read(cbslSource, () async {
     final today = _today();
@@ -552,9 +589,10 @@ class NowRepository {
       today: today,
       fuelRows: await _db.allFuelPrices(),
       fuelChecked: ceypetco.lastSuccess,
-      rates: await _db.ratesSince(
-        isoDay(today.subtract(const Duration(days: 30))),
+      fuelArchive: FuelArchive.fromJson(
+        (await _db.file(fuelArchivePath))?.body,
       ),
+      rates: await _db.allRates(),
       backupRates: (await _db.file('datasets/usd-lkr.json'))?.body,
       holidays: (await _db.file('datasets/holidays.json'))?.body,
       tamilNames: _names ??= await _tamilNames(),
@@ -563,7 +601,6 @@ class NowRepository {
       wholesale: await wholesalePrices(),
       power: await powerNow(),
       laugfs: (await _db.file(laugfsPath))?.body,
-      paused: await paused(),
     );
   }
 
@@ -586,13 +623,6 @@ class NowRepository {
   /// Every price CEYPETCO has given the phone, with the day each started.
   Future<List<FuelPriceRow>> fuelRows() => _db.allFuelPrices();
 
-  /// Every USD/LKR rate the phone has read from CBSL.
-  Future<List<RateRow>> allRates() => _db.allRates();
-
-  /// The workflow's copy of the rates since January (`datasets/usd-lkr.json`).
-  Future<String?> datasetRates() async =>
-      (await _db.file('datasets/usd-lkr.json'))?.body;
-
   /// Every holiday from today on, for the reminders.
   Future<List<HolidayNow>> upcomingHolidays() async => holidaysFrom(
     (await _db.file('datasets/holidays.json'))?.body,
@@ -609,6 +639,7 @@ class NowRepository {
       final last = await status(source);
       return SourceHealth(
         name: name,
+        source: source,
         lastRun: last.lastRun,
         lastSuccess: last.lastSuccess,
         lastError: last.lastError,

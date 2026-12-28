@@ -61,7 +61,7 @@ Scraper tests live in `scrapers/tests/` and run on saved fixtures in `scrapers/t
 
 - Python 3.12+, type hints on public functions, ruff for format and lint (`ruff.toml` at the root), pytest.
 - Flutter: app shell in `lib/app/`, shared code in `lib/core/`, feature-first folders (`lib/features/<feature>/`), one Cubit per screen (Bloc only when events need it), package imports, `Equatable` state.
-- UI: Material 3, minimal and calm, short labels, no explanatory paragraphs on screens.
+- UI: Material 3, minimal and calm, short labels, no explanatory paragraphs on screens. Icons come from `AppIcons` (Phosphor), text styles from `AppText`, shared pieces from `lib/app/kit.dart` and durations from `Motion`; orange is only for a price rise, a closing date and a power cut.
 - Plain ASCII punctuation in code, comments, docs and commits: no em or en dashes, arrows, smart quotes or emoji.
 - Line endings are LF (enforced by `.gitattributes`).
 - Commits: small, imperative subject, ending with Claude's `Co-Authored-By: Claude <model> <noreply@anthropic.com>` line. Never commit or push without asking.

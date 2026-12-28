@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:lanka_radar/app/motion.dart';
 import 'package:lanka_radar/app/share.dart';
-import 'package:lanka_radar/app/viz/sparkline.dart';
 import 'package:lanka_radar/core/data/feed_item.dart';
 import 'package:lanka_radar/core/format/card_lines.dart';
 import 'package:lanka_radar/core/format/dates.dart';
@@ -158,14 +158,14 @@ class ItemTile extends StatelessWidget {
 }
 
 /// How long applications stay open, as a bar running out, with the day they
-/// close: ochre in the last week.
+/// close: orange in the last week.
 class ClosingBar extends StatelessWidget {
   const ClosingBar({required this.opened, required this.closes, super.key});
 
   final DateTime opened;
   final DateTime closes;
 
-  /// The bar turns ochre this close to the end.
+  /// The bar turns orange this close to the end.
   static const lastWeek = Duration(days: 7);
 
   @override
