@@ -7,6 +7,7 @@ import 'package:lanka_radar/core/data/feed_item.dart';
 import 'package:lanka_radar/core/data/feed_repository.dart';
 import 'package:lanka_radar/core/data/gas_prices.dart';
 import 'package:lanka_radar/core/data/health.dart';
+import 'package:lanka_radar/core/data/market_prices.dart';
 import 'package:lanka_radar/core/data/now_data.dart';
 import 'package:lanka_radar/core/data/now_repository.dart';
 import 'package:lanka_radar/core/data/power_cuts.dart';
@@ -58,6 +59,7 @@ class HomeCubit extends Cubit<HomeState> {
     final since = await _feed.lastVisit();
     final district = await _feed.gasDistrict();
     final centre = await _feed.wholesaleCentre();
+    final market = await _feed.foodMarket();
     if (isClosed) {
       return;
     }
@@ -66,6 +68,7 @@ class HomeCubit extends Cubit<HomeState> {
         newSince: () => since,
         gasDistrict: district,
         wholesaleCentre: centre,
+        foodMarket: market,
       ),
     );
     _items = _feed.watchItems().listen((items) {
@@ -86,6 +89,14 @@ class HomeCubit extends Cubit<HomeState> {
     await _feed.setWholesaleCentre(centre);
     if (!isClosed) {
       emit(state.copyWith(wholesaleCentre: centre));
+    }
+  }
+
+  /// Shows food prices at [market].
+  Future<void> setFoodMarket(String market) async {
+    await _feed.setFoodMarket(market);
+    if (!isClosed) {
+      emit(state.copyWith(foodMarket: market));
     }
   }
 

@@ -1,39 +1,45 @@
 import 'package:flutter/material.dart';
+import 'package:lanka_radar/app/icons.dart';
 
-/// Lanka Radar's look, Zen Mode's style with a teal accent: cool stone and paper
-/// neutrals, teal for what you can act on, and ochre kept for the few things that
-/// need your attention (a source that has gone quiet).
+/// Lanka Radar's look: a calm page of white (or near black) with one teal, and
+/// orange only for what costs you: a price going up, a date closing, a power
+/// cut. Text comes in three strengths: [ColorScheme.onSurface],
+/// [ColorScheme.onSurfaceVariant] and, for marks and decimals only,
+/// [ColorScheme.outline].
 ///
-/// Cards and rows sit on [ColorScheme.surfaceContainerLowest]: paper white on
-/// the stone page in light mode, one step above the page in dark mode. Tamil
-/// text falls back to the phone's own Tamil font.
+/// Cards sit on [ColorScheme.surfaceContainerLowest], a step off the page;
+/// what is chosen, and the circles behind icons, on
+/// [ColorScheme.surfaceContainerHigh]. Tamil text falls back to the phone's own
+/// Tamil font.
 abstract final class AppTheme {
   static const fontFamily = 'Albert Sans';
 
   static final ThemeData light = _build(_lightColors);
   static final ThemeData dark = _build(_darkColors);
 
-  static const _teal = Color(0xFF0F766E);
+  static const _teal = Color(0xFF0B7767);
 
   static final _lightColors = ColorScheme.fromSeed(seedColor: _teal).copyWith(
     primary: _teal,
     onPrimary: Colors.white,
-    primaryContainer: const Color(0xFFCDEBE6),
-    onPrimaryContainer: const Color(0xFF00201C),
-    tertiary: const Color(0xFF9A5B13),
+    primaryContainer: const Color(0xFFD5EFEA),
+    onPrimaryContainer: const Color(0xFF00322B),
+    secondaryContainer: const Color(0xFFE8EFED),
+    onSecondaryContainer: const Color(0xFF0C1614),
+    tertiary: const Color(0xFFA5560B),
     onTertiary: Colors.white,
-    tertiaryContainer: const Color(0xFFF6E4CC),
-    onTertiaryContainer: const Color(0xFF3B2306),
-    surface: const Color(0xFFEEF1F1),
-    onSurface: const Color(0xFF191C1C),
-    onSurfaceVariant: const Color(0xFF5D6564),
-    surfaceContainerLowest: Colors.white,
-    surfaceContainerLow: const Color(0xFFF6F8F8),
-    surfaceContainer: const Color(0xFFE7EBEA),
-    surfaceContainerHigh: const Color(0xFFE1E5E4),
-    surfaceContainerHighest: const Color(0xFFDBE0DF),
-    outline: const Color(0xFF889190),
-    outlineVariant: const Color(0xFFD0D6D5),
+    tertiaryContainer: const Color(0xFFFBE9D6),
+    onTertiaryContainer: const Color(0xFF4A2500),
+    surface: Colors.white,
+    onSurface: const Color(0xFF0C1614),
+    onSurfaceVariant: const Color(0xFF5C6E69),
+    surfaceContainerLowest: const Color(0xFFF3F7F6),
+    surfaceContainerLow: const Color(0xFFF3F7F6),
+    surfaceContainer: const Color(0xFFF0F5F4),
+    surfaceContainerHigh: const Color(0xFFE8EFED),
+    surfaceContainerHighest: const Color(0xFFE8EFED),
+    outline: const Color(0xFF7C8D88),
+    outlineVariant: const Color(0xFFE9EFED),
   );
 
   static final _darkColors =
@@ -41,30 +47,35 @@ abstract final class AppTheme {
         seedColor: _teal,
         brightness: Brightness.dark,
       ).copyWith(
-        primary: const Color(0xFF7FD3C8),
+        primary: const Color(0xFF6FE0CB),
         onPrimary: const Color(0xFF00382F),
-        primaryContainer: const Color(0xFF1D4D47),
+        primaryContainer: const Color(0xFF12403A),
         onPrimaryContainer: const Color(0xFFC6EEE8),
-        tertiary: const Color(0xFFE9B36B),
+        secondaryContainer: const Color(0xFF1B2725),
+        onSecondaryContainer: const Color(0xFFEEF4F2),
+        tertiary: const Color(0xFFF5A65F),
         onTertiary: const Color(0xFF452B00),
-        tertiaryContainer: const Color(0xFF4A3313),
-        onTertiaryContainer: const Color(0xFFFCE3C0),
-        surface: const Color(0xFF101414),
-        onSurface: const Color(0xFFE1E6E5),
-        onSurfaceVariant: const Color(0xFFA7B1AF),
-        surfaceContainerLowest: const Color(0xFF191E1E),
-        surfaceContainerLow: const Color(0xFF1C2121),
-        surfaceContainer: const Color(0xFF212727),
-        surfaceContainerHigh: const Color(0xFF272D2D),
-        surfaceContainerHighest: const Color(0xFF2E3434),
-        outline: const Color(0xFF7A8483),
-        outlineVariant: const Color(0xFF38403F),
+        tertiaryContainer: const Color(0xFF43290F),
+        onTertiaryContainer: const Color(0xFFFFDFBF),
+        surface: const Color(0xFF0A1110),
+        onSurface: const Color(0xFFEEF4F2),
+        onSurfaceVariant: const Color(0xFF93A5A0),
+        surfaceContainerLowest: const Color(0xFF121B1A),
+        surfaceContainerLow: const Color(0xFF121B1A),
+        surfaceContainer: const Color(0xFF151F1D),
+        surfaceContainerHigh: const Color(0xFF1B2725),
+        surfaceContainerHighest: const Color(0xFF1B2725),
+        outline: const Color(0xFF5F716C),
+        outlineVariant: const Color(0xFF1A2523),
       );
 
   static ThemeData _build(ColorScheme colors) {
     final base = ThemeData(colorScheme: colors, fontFamily: fontFamily);
     final text = _tuneText(base.textTheme);
     final card = colors.surfaceContainerLowest;
+    final menu = colors.brightness == Brightness.dark
+        ? colors.surfaceContainerHigh
+        : colors.surface;
     const pill = StadiumBorder();
 
     return base.copyWith(
@@ -78,6 +89,35 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
         titleTextStyle: text.titleLarge,
+      ),
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (context) => const Icon(AppIcons.back),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        height: 66,
+        backgroundColor: colors.surface,
+        indicatorColor: Colors.transparent,
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            size: 25,
+            color: states.contains(WidgetState.selected)
+                ? colors.primary
+                : colors.onSurfaceVariant,
+          ),
+        ),
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => text.labelMedium?.copyWith(
+            fontSize: 11.5,
+            fontWeight: FontWeight.w500,
+            color: states.contains(WidgetState.selected)
+                ? colors.onSurface
+                : colors.onSurfaceVariant,
+          ),
+        ),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: menu,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       ),
       cardTheme: CardThemeData(
         color: card,
@@ -126,7 +166,7 @@ abstract final class AppTheme {
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: card,
+        backgroundColor: menu,
         surfaceTintColor: Colors.transparent,
         showDragHandle: true,
       ),
@@ -163,7 +203,7 @@ abstract final class AppTheme {
     return base.copyWith(
       displaySmall: tune(base.displaySmall, 34, 40, FontWeight.w600, -0.6),
       headlineSmall: tune(base.headlineSmall, 26, 32, FontWeight.w600, -0.3),
-      titleLarge: tune(base.titleLarge, 22, 28, FontWeight.w600, -0.2),
+      titleLarge: tune(base.titleLarge, 23, 28, FontWeight.w600, -0.35),
       titleMedium: tune(base.titleMedium, 16, 22, FontWeight.w600, 0),
       titleSmall: tune(base.titleSmall, 14, 20, FontWeight.w600, 0.1),
       bodyLarge: tune(base.bodyLarge, 16, 24, FontWeight.w400, 0.1),
@@ -178,6 +218,46 @@ abstract final class AppTheme {
 /// Numbers that line up in columns and roll in place.
 const tabular = [FontFeature.tabularFigures()];
 
+/// The text of the redesigned screens, in the four sizes they are made of.
+abstract final class AppText {
+  /// The name of a group of rows.
+  static TextStyle heading(BuildContext context) =>
+      _text(context, 15.5, FontWeight.w600);
+
+  /// What a row is about.
+  static TextStyle row(BuildContext context) =>
+      _text(context, 16, FontWeight.w500);
+
+  /// What a row adds in a few words, quieter.
+  static TextStyle detail(BuildContext context) => _text(
+    context,
+    13,
+    FontWeight.w400,
+  ).copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
+
+  /// A row's number.
+  static TextStyle value(BuildContext context) =>
+      _text(context, 16.5, FontWeight.w600).copyWith(fontFeatures: tabular);
+
+  /// The number a screen is about.
+  static TextStyle hero(BuildContext context) => _text(
+    context,
+    56,
+    FontWeight.w600,
+  ).copyWith(height: 62 / 56, letterSpacing: -1.96, fontFeatures: tabular);
+
+  static TextStyle _text(
+    BuildContext context,
+    double size,
+    FontWeight weight,
+  ) => Theme.of(context).textTheme.bodyMedium!.copyWith(
+    fontSize: size,
+    height: 1.25,
+    fontWeight: weight,
+    letterSpacing: 0,
+  );
+}
+
 /// A number large: the hero of a screen (44) or of a tile (30).
 TextStyle bigNumber(BuildContext context, {double size = 30}) =>
     Theme.of(context).textTheme.displaySmall!.copyWith(
@@ -189,7 +269,7 @@ TextStyle bigNumber(BuildContext context, {double size = 30}) =>
     );
 
 /// The colours that mark days and points: a holiday, an exam and a closing
-/// date. Stepped apart from the brand's teal and ochre so that each pair stays
+/// date. Stepped apart from the brand's teal and orange so that each pair stays
 /// apart for colour-blind eyes, in both modes.
 @immutable
 class Marks extends ThemeExtension<Marks> {

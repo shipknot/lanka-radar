@@ -2,29 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lanka_radar/core/data/feed_item.dart';
 import 'package:lanka_radar/core/data/now_data.dart';
 import 'package:lanka_radar/core/format/dates.dart';
-import 'package:lanka_radar/features/home/widgets/pieces.dart';
 import 'package:lanka_radar/features/item/widgets/topic_badge.dart';
 
 void main() {
-  test('the fuel note says when prices changed, or how old they are', () {
-    final today = DateTime(2026, 10, 16, 9);
-    final changed = NowData(
-      fuel: [
-        FuelNow(
-          name: 'Petrol 92',
-          price: 399,
-          since: DateTime(2026, 9, 30),
-          was: 414,
-        ),
-      ],
-      fuelAsOf: DateTime(2026, 10, 16, 8),
-    );
-    expect(fuelNote(changed, today: today), 'changed 30 Sep');
-
-    final old = NowData(fuel: changed.fuel, fuelAsOf: DateTime(2026, 10, 12));
-    expect(fuelNote(old, today: today), 'as of 12 Oct');
-  });
-
   test('the week move compares with the last rate a week or more before', () {
     final rates = [
       RateNow(day: DateTime(2026, 10, 16), rate: 333),

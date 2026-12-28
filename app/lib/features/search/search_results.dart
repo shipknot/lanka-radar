@@ -128,6 +128,7 @@ SearchResults searchEverything({
   required List<HolidayNow> holidays,
   List<TextHit> inside = const [],
   String wholesaleCentre = defaultWholesaleCentre,
+  String foodMarket = defaultFoodMarket,
 }) {
   bool matches(String text) {
     final lower = text.toLowerCase();
@@ -145,7 +146,7 @@ SearchResults searchEverything({
         RateHit(rate),
       if (gas != null && matches('lp gas lpg litro gas cylinder')) GasHit(gas),
       if (market?.latest case final day?)
-        for (final quote in market!.quotes)
+        for (final quote in market!.quotes(market: foodMarket))
           if (matches(quote.good.searchText)) MarketHit(quote, day),
       if (now?.wholesale case final wholesale?)
         for (final group in wholesaleGroups)

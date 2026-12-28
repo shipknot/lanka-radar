@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lanka_radar/core/data/feed_repository.dart';
+import 'package:lanka_radar/core/data/market_prices.dart';
 import 'package:lanka_radar/core/data/now_data.dart';
 import 'package:lanka_radar/core/data/now_repository.dart';
 import 'package:lanka_radar/core/data/wholesale_prices.dart';
@@ -21,12 +22,14 @@ class SearchCubit extends Cubit<SearchState> {
   NowData? _now;
   List<HolidayNow> _holidays = const [];
   String _centre = defaultWholesaleCentre;
+  String _market = defaultFoodMarket;
 
   Future<void> load() async {
     final recent = await _feed.recentSearches();
     _now = await _phone.load(await _feed.watchItems().first);
     _holidays = await _phone.upcomingHolidays();
     _centre = await _feed.wholesaleCentre();
+    _market = await _feed.foodMarket();
     if (!isClosed) {
       emit(state.copyWith(recent: recent));
     }
@@ -51,6 +54,7 @@ class SearchCubit extends Cubit<SearchState> {
       now: _now,
       holidays: _holidays,
       wholesaleCentre: _centre,
+      foodMarket: _market,
     );
     if (!isClosed && state.query == query) {
       emit(state.copyWith(results: () => results));

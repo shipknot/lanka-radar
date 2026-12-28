@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:equatable/equatable.dart';
 import 'package:lanka_radar/core/data/database.dart';
 import 'package:lanka_radar/core/data/feed_item.dart';
+import 'package:lanka_radar/core/data/fuel_archive.dart';
 import 'package:lanka_radar/core/data/gas_prices.dart';
 import 'package:lanka_radar/core/data/market_prices.dart';
 import 'package:lanka_radar/core/data/power_cuts.dart';
@@ -15,13 +16,10 @@ const fuelOrder = [
   'Petrol 92',
   'Petrol 95',
   'Diesel',
-  'Super Diesel',
+  'Super diesel',
   'Kerosene',
   'Industrial kerosene',
 ];
-
-/// A value older than this shows its own date ("as of 14 Oct").
-const staleAfter = Duration(days: 1);
 
 final class FuelNow extends Equatable {
   const FuelNow({
@@ -81,6 +79,7 @@ final class NowData extends Equatable {
     this.fuelAsOf,
     this.fuelFromGazette = false,
     this.rates = const [],
+    this.rateHistory = const [],
     this.ratesFromBackup = false,
     this.holidays = const [],
     this.gas,
@@ -89,12 +88,11 @@ final class NowData extends Equatable {
     this.market = const MarketPrices(),
     this.wholesale = const WholesalePrices(),
     this.power,
-    this.paused = const {},
   });
 
   final List<FuelNow> fuel;
 
-  /// Each fuel's prices this year, oldest first, for its sparkline.
+  /// Each fuel's prices as far back as they are known, oldest first.
   final Map<String, List<PricePoint>> fuelHistories;
 
   /// When CEYPETCO last answered or, before it ever has, the date of the fuel
@@ -104,6 +102,9 @@ final class NowData extends Equatable {
 
   /// The last 30 days, newest first.
   final List<RateNow> rates;
+
+  /// Every day known since January, oldest first.
+  final List<PricePoint> rateHistory;
 
   /// The rates are the workflow's copy, because CBSL hasn't answered.
   final bool ratesFromBackup;
@@ -129,15 +130,6 @@ final class NowData extends Equatable {
   /// Power cuts at the places watched; null until a place is set.
   final PowerNow? power;
 
-  /// The phone's sources the data site's `switches.json` pauses, by status
-  /// name: their sections show what was read before they were paused.
-  final Set<String> paused;
-
-  /// The day the newest fuel price started.
-  DateTime? get fuelChanged => fuel.isEmpty
-      ? null
-      : fuel.map((price) => price.since).reduce((a, b) => a.isAfter(b) ? a : b);
-
   @override
   List<Object?> get props => [
     fuel,
@@ -145,6 +137,7 @@ final class NowData extends Equatable {
     fuelAsOf,
     fuelFromGazette,
     rates,
+    rateHistory,
     ratesFromBackup,
     holidays,
     gas,
@@ -153,13 +146,12 @@ final class NowData extends Equatable {
     market,
     wholesale,
     power,
-    paused,
   ];
 }
 
 /// Puts the Now card together from what the phone has stored. [today] is a day
-/// (midnight); [fuelChecked] and [ratesChecked] are when CEYPETCO and CBSL last
-/// answered.
+/// (midnight); [fuelChecked] is when CEYPETCO last answered; [rates] are every
+/// one read from CBSL.
 NowData buildNow({
   required DateTime today,
   required List<FuelPriceRow> fuelRows,
@@ -173,23 +165,31 @@ NowData buildNow({
   WholesalePrices wholesale = const WholesalePrices(),
   PowerNow? power,
   String? laugfs,
-  Set<String> paused = const {},
+  FuelArchive fuelArchive = const FuelArchive(),
 }) {
   final gazettes = _fuelGazettes(items);
   final fromGazette = fuelRows.isEmpty && gazettes.isNotEmpty;
   final fuel = fromGazette
       ? _fuelFromGazette(gazettes.first)
-      : _fuelFromRows(fuelRows, gazettes);
+      : _fuelFromRows(fuelRows, gazettes, fuelArchive);
+  final monthAgo = today.subtract(const Duration(days: 30));
+  final lately = _rates(rates, monthAgo);
   return NowData(
     fuel: fuel,
     fuelHistories: {
       for (final price in fuel)
-        price.name: fuelHistory(price.name, fuelRows, items),
+        price.name: fuelHistory(
+          price.name,
+          fuelRows,
+          items,
+          archive: fuelArchive.prices[price.name] ?? const [],
+        ),
     },
     fuelAsOf: fromGazette ? gazettes.first.published : fuelChecked,
     fuelFromGazette: fromGazette,
-    rates: rates.isNotEmpty ? _rates(rates) : _backup(backupRates, today),
-    ratesFromBackup: rates.isEmpty,
+    rates: lately.isNotEmpty ? lately : _backup(backupRates, monthAgo),
+    rateHistory: rateHistory(backupRates, rates),
+    ratesFromBackup: lately.isEmpty,
     holidays: _holidays(holidays, today, tamilNames),
     gas: _latest(items, (item) => item.source == 'gas'),
     laugfs: GasTable.parse(laugfs),
@@ -200,7 +200,6 @@ NowData buildNow({
     market: market,
     wholesale: wholesale,
     power: power,
-    paused: paused,
   );
 }
 
@@ -233,7 +232,11 @@ List<FuelNow> _fuelFromGazette(FeedItem gazette) => _ordered([
       ),
 ]);
 
-List<FuelNow> _fuelFromRows(List<FuelPriceRow> rows, List<FeedItem> gazettes) {
+List<FuelNow> _fuelFromRows(
+  List<FuelPriceRow> rows,
+  List<FeedItem> gazettes,
+  FuelArchive archive,
+) {
   final byProduct = <String, List<FuelPriceRow>>{};
   for (final row in rows) {
     byProduct.putIfAbsent(shortLabel(row.product), () => []).add(row);
@@ -244,6 +247,7 @@ List<FuelNow> _fuelFromRows(List<FuelPriceRow> rows, List<FeedItem> gazettes) {
         name,
         history..sort((a, b) => b.effective.compareTo(a.effective)),
         gazettes,
+        archive.prices[name] ?? const [],
       ),
   ]);
 }
@@ -252,6 +256,7 @@ FuelNow _fuelNow(
   String name,
   List<FuelPriceRow> history,
   List<FeedItem> gazettes,
+  List<PricePoint> archive,
 ) {
   final current = history.first;
   final since = DateTime.parse(current.effective);
@@ -261,9 +266,21 @@ FuelNow _fuelNow(
     since: since,
     was: history.length > 1
         ? history[1].price
-        : _wasFromGazettes(name, current.price, since, gazettes),
+        : _wasFromGazettes(name, current.price, since, gazettes) ??
+              _wasFromArchive(current.price, since, archive),
   );
 }
+
+/// The price before [price] in CEYPETCO's archive: the last other one that
+/// started before it did.
+double? _wasFromArchive(
+  double price,
+  DateTime since,
+  List<PricePoint> archive,
+) => archive.reversed
+    .where((point) => point.day.isBefore(since) && point.value != price)
+    .firstOrNull
+    ?.value;
 
 /// The price before [price], from the latest fuel gazette up to a few days
 /// after it started: that gazette set this price (its "before" is the answer)
@@ -295,16 +312,17 @@ List<FuelNow> _ordered(List<FuelNow> prices) => prices
     return (first < 0 ? 99 : first).compareTo(second < 0 ? 99 : second);
   });
 
-List<RateNow> _rates(List<RateRow> rows) => [
-  for (final row in rows) RateNow(day: DateTime.parse(row.day), rate: row.rate),
-];
+List<RateNow> _rates(List<RateRow> rows, DateTime from) => [
+  for (final row in rows)
+    if (DateTime.parse(row.day) case final day when !day.isBefore(from))
+      RateNow(day: day, rate: row.rate),
+]..sort((a, b) => b.day.compareTo(a.day));
 
-List<RateNow> _backup(String? body, DateTime today) {
+List<RateNow> _backup(String? body, DateTime from) {
   if (body == null) {
     return const [];
   }
   final json = jsonDecode(body) as Map<String, Object?>;
-  final from = today.subtract(const Duration(days: 30));
   return [
     for (final entry in (json['rates'] as List<Object?>? ?? const []).reversed)
       if (entry case {'date': final String date, 'rate': final num rate})

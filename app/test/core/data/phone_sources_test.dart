@@ -32,6 +32,25 @@ void main() {
     );
   });
 
+  test('CEYPETCO: the past prices come from their own address', () async {
+    final asked = <http.Request>[];
+    final ceypetco = Ceypetco(
+      client: MockClient((request) async {
+        asked.add(request);
+        return http.Response.bytes(
+          fixtureBytes('ceypetco_past_prices.json'),
+          200,
+        );
+      }),
+    );
+
+    final archive = await ceypetco.pastPrices(from: DateTime(2026));
+
+    expect(archive.prices['Diesel']!.last.value, 397);
+    expect(asked.single.url, Ceypetco.pastApi);
+    expect(asked.single.headers['User-Agent'], contains('LankaRadar'));
+  });
+
   test("CBSL: each day's rate from the results table", () {
     final rates = parseUsdRates(fixture('cbsl_usd_rates.html'));
 

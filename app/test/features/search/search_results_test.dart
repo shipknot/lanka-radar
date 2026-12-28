@@ -14,7 +14,7 @@ final now = NowData(
   fuel: [
     FuelNow(name: 'Petrol 92', price: 414, since: day, was: 399),
     FuelNow(name: 'Diesel', price: 392, since: day),
-    FuelNow(name: 'Super Diesel', price: 528, since: day),
+    FuelNow(name: 'Super diesel', price: 528, since: day),
   ],
   rates: [RateNow(day: day, rate: 331.28)],
   gas: FeedItem(
@@ -87,11 +87,25 @@ void main() {
     ];
 
     final beans = search('beans').prices.single as MarketHit;
-    expect(beans.quote.market, 'Narahenpita');
+    expect(beans.quote.market, defaultFoodMarket);
     expect(beans.day, day);
     expect(goods('onion'), ['Red Onion (Imp)']);
     expect(goods('fish'), ['Thalapath']);
     expect(goods('market'), hasLength(5));
+  });
+
+  test('market goods are priced at the market picked', () {
+    final beans =
+        searchEverything(
+              words: searchWords('beans'),
+              notices: const [],
+              now: now,
+              holidays: const [],
+              foodMarket: 'Narahenpita',
+            ).prices.single
+            as MarketHit;
+
+    expect((beans.quote.market, beans.quote.price), ('Narahenpita', 700));
   });
 
   test('a word matches from its start: rice is not in price', () {

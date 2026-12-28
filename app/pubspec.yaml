@@ -43,6 +43,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/fonts/albert_sans/OFL.txt
+    - assets/fonts/phosphor/LICENSE.txt
     - assets/holidays_ta.json
   fonts:
     - family: Albert Sans
@@ -54,3 +55,12 @@ flutter:
           weight: 600
         - asset: assets/fonts/albert_sans/AlbertSans-Bold.ttf
           weight: 700
+    - family: Phosphor
+      fonts:
+        - asset: assets/fonts/phosphor/Phosphor.ttf
+    - family: Phosphor Fill
+      fonts:
+        - asset: assets/fonts/phosphor/Phosphor-Fill.ttf
+    - family: Phosphor Duotone
+      fonts:
+        - asset: assets/fonts/phosphor/Phosphor-Duotone.ttf

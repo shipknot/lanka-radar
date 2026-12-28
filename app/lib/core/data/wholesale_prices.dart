@@ -16,7 +16,7 @@ final class RangePoint extends Equatable {
   final double low;
   final double high;
 
-  /// What the chart and the arrows go by.
+  /// What the graph and the change go by.
   double get middle => (low + high) / 2;
 
   @override
@@ -43,58 +43,48 @@ final class WholesaleGood extends Equatable {
   /// Each market's ranges, oldest first; days it had none left out.
   final Map<String, List<RangePoint>> prices;
 
-  String get perUnit => unit == 'egg' ? 'per egg' : 'per kg';
-
-  /// The markets with prices: the centres in the bulletin's order, or Pettah.
-  List<String> get markets => [
-    for (final market in [...wholesaleCentres, foodsMarket])
-      if (prices[market]?.isNotEmpty ?? false) market,
-  ];
+  /// What a price is for.
+  String get aUnit => unit == 'egg' ? 'each' : 'a kilo';
 
   /// What search matches it by.
   String get searchText => '$name $group wholesale harti';
 
-  /// Each market's middle prices, for charting.
-  Map<String, List<PricePoint>> get middles => {
-    for (final MapEntry(key: market, value: points) in prices.entries)
-      market: [for (final point in points) PricePoint(point.day, point.middle)],
-  };
-
-  /// Its range at [market] on [day], with the one before; null when the
-  /// market had none that day.
+  /// Its ranges at [market] up to [day]; null when the market had none that
+  /// day.
   WholesaleQuote? quoteAt(String market, DateTime day) {
-    final points = prices[market] ?? const <RangePoint>[];
-    if (points.isEmpty || points.last.day != day) {
-      return null;
-    }
-    return WholesaleQuote(
-      good: this,
-      market: market,
-      now: points.last,
-      before: points.length > 1 ? points[points.length - 2] : null,
-    );
+    final ranges = prices[market] ?? const <RangePoint>[];
+    return ranges.isEmpty || ranges.last.day != day
+        ? null
+        : WholesaleQuote(good: this, market: market, ranges: ranges);
   }
 
   @override
   List<Object?> get props => [name, group, unit, prices];
 }
 
-/// A good's latest range at one market, and its range the day before.
+/// A good's ranges at one market, up to the latest bulletin.
 final class WholesaleQuote extends Equatable {
   const WholesaleQuote({
     required this.good,
     required this.market,
-    required this.now,
-    this.before,
+    required this.ranges,
   });
 
   final WholesaleGood good;
   final String market;
-  final RangePoint now;
-  final RangePoint? before;
+
+  /// Oldest first, never empty.
+  final List<RangePoint> ranges;
+
+  RangePoint get now => ranges.last;
+
+  /// The middle of each range, for a line.
+  List<PricePoint> get middles => [
+    for (final range in ranges) PricePoint(range.day, range.middle),
+  ];
 
   @override
-  List<Object?> get props => [good, market, now, before];
+  List<Object?> get props => [good, market, ranges];
 }
 
 /// The wholesale prices the phone has read from HARTI's bulletins, kept as
@@ -166,19 +156,6 @@ final class WholesalePrices extends Equatable {
 
   /// The latest bulletin's day.
   DateTime? get latest => days.lastOrNull;
-
-  /// The good named [name] priced at [market]: a name can be both a
-  /// vegetable at the centres and a dried food at Pettah (big onions,
-  /// potatoes).
-  WholesaleGood? good(String name, {String? market}) {
-    for (final good in goods) {
-      if (good.name == name &&
-          (market == null || good.prices.containsKey(market))) {
-        return good;
-      }
-    }
-    return null;
-  }
 
   /// The latest day's prices in [group]: vegetables at [centre], rice and
   /// dried foods at Pettah.

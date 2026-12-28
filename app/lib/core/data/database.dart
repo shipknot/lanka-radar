@@ -308,13 +308,6 @@ class AppDatabase extends _$AppDatabase {
   Future<void> saveFuelPrices(List<FuelPriceRow> rows) =>
       batch((batch) => batch.insertAllOnConflictUpdate(fuelPrices, rows));
 
-  /// Rates from [from] (yyyy-MM-dd) on, newest first.
-  Future<List<RateRow>> ratesSince(String from) =>
-      (select(rates)
-            ..where((row) => row.day.isBiggerOrEqualValue(from))
-            ..orderBy([(row) => OrderingTerm.desc(row.day)]))
-          .get();
-
   Future<List<RateRow>> allRates() => select(rates).get();
 
   Future<void> saveRates(List<RateRow> rows) =>

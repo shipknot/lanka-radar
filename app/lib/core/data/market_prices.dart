@@ -4,13 +4,18 @@ import 'package:equatable/equatable.dart';
 import 'package:lanka_radar/core/data/market_report.dart';
 import 'package:lanka_radar/core/data/price_history.dart';
 import 'package:lanka_radar/core/format/dates.dart';
+import 'package:lanka_radar/core/format/labels.dart';
 
-/// The markets a good's price is taken from, in order: Narahenpita's retail
-/// price is the one shown, then Pettah's, and Negombo's for fish.
-const marketOrder = ['Narahenpita', 'Pettah', 'Negombo', 'Dambulla'];
+/// The markets food can be shown for. Negombo is the fourth in the report, but
+/// it has prices for fish only.
+const foodMarkets = ['Pettah', 'Narahenpita', 'Dambulla'];
 
-/// The report's sections in the order Prices offers them.
-const marketSections = ['Vegetables', 'Fruits', 'Rice', 'Fish', 'Other'];
+/// The market shown until another is picked.
+const defaultFoodMarket = 'Pettah';
+
+/// Where the price of a good comes from when the market picked has none, in
+/// order. Fish is at Negombo and Narahenpita only.
+const _elsewhere = ['Pettah', 'Negombo', 'Narahenpita', 'Dambulla'];
 
 /// Other names people search for.
 const _aliases = {
@@ -39,34 +44,25 @@ final class MarketGood extends Equatable {
   /// Each market's prices, oldest first; days the market had none left out.
   final Map<String, List<PricePoint>> prices;
 
-  /// The markets with prices, in [marketOrder].
-  List<String> get markets => [
-    for (final market in marketOrder)
-      if (prices[market]?.isNotEmpty ?? false) market,
-  ];
-
-  /// "per kg", "per litre", "per nut" or "each".
-  String get perUnit => switch (unit) {
-    'each' => 'each',
-    'l' => 'per litre',
-    _ => 'per $unit',
+  /// "a kilo", "a litre" or "each": what a price is for.
+  String get aUnit => switch (unit) {
+    'kg' => 'a kilo',
+    'l' => 'a litre',
+    'nut' || 'each' => 'each',
+    _ => 'a $unit',
   };
 
   /// What search matches it by.
-  String get searchText => '$name ${_aliases[name] ?? ''} $section market';
+  String get searchText =>
+      '$name ${foodName(name)} ${_aliases[name] ?? ''} $section market';
 
-  /// Its price on report day [day], from the first market in [marketOrder]
-  /// that had one; null when none did.
-  MarketQuote? quoteOn(DateTime day) {
-    for (final market in marketOrder) {
+  /// Its price on report day [day] at [market], or else at the first other
+  /// market that had one; null when none did.
+  MarketQuote? quoteOn(DateTime day, {String market = defaultFoodMarket}) {
+    for (final market in {market, ..._elsewhere}) {
       final points = prices[market] ?? const <PricePoint>[];
       if (points.isNotEmpty && points.last.day == day) {
-        return MarketQuote(
-          good: this,
-          market: market,
-          price: points.last.value,
-          before: points.length > 1 ? points[points.length - 2].value : null,
-        );
+        return MarketQuote(good: this, market: market, points: points);
       }
     }
     return null;
@@ -76,22 +72,24 @@ final class MarketGood extends Equatable {
   List<Object?> get props => [name, unit, section, prices];
 }
 
-/// A good's latest price at one market, and its price in the report before.
+/// A good's prices at one market, up to the latest report.
 final class MarketQuote extends Equatable {
   const MarketQuote({
     required this.good,
     required this.market,
-    required this.price,
-    this.before,
+    required this.points,
   });
 
   final MarketGood good;
   final String market;
-  final double price;
-  final double? before;
+
+  /// Oldest first, never empty.
+  final List<PricePoint> points;
+
+  double get price => points.last.value;
 
   @override
-  List<Object?> get props => [good, market, price, before];
+  List<Object?> get props => [good, market, points];
 }
 
 /// The market prices the phone has read from the Central Bank's reports, kept
@@ -157,22 +155,14 @@ final class MarketPrices extends Equatable {
   /// The latest report's day.
   DateTime? get latest => days.lastOrNull;
 
-  /// The goods priced in the latest report, in the report's order.
-  List<MarketQuote> get quotes {
+  /// The goods priced in the latest report, in the report's order: at [market],
+  /// or elsewhere for those it had no price for.
+  List<MarketQuote> quotes({String market = defaultFoodMarket}) {
     final latest = this.latest;
     if (latest == null) {
       return const [];
     }
-    return [for (final good in goods) ?good.quoteOn(latest)];
-  }
-
-  MarketGood? good(String name) {
-    for (final good in goods) {
-      if (good.name == name) {
-        return good;
-      }
-    }
-    return null;
+    return [for (final good in goods) ?good.quoteOn(latest, market: market)];
   }
 
   /// With [day]'s report added, or put in place of what that day had.

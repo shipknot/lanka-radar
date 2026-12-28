@@ -3,11 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lanka_radar/app/home_tabs.dart';
 import 'package:lanka_radar/app/theme.dart';
+import 'package:lanka_radar/app/viz/rolling_number.dart';
 import 'package:lanka_radar/core/data/database.dart';
 import 'package:lanka_radar/core/data/feed_repository.dart';
+import 'package:lanka_radar/features/home/cubit/home_cubit.dart';
+import 'package:lanka_radar/features/prices/view/prices_page.dart';
 import 'package:lanka_radar/features/search/view/search_page.dart';
 
 import '../../helpers/fake_branch.dart';
+import '../../helpers/fake_home_widget.dart';
+import '../../helpers/fake_notifier.dart';
 import '../../helpers/fake_sources.dart';
 
 void main() {
@@ -48,6 +53,18 @@ void main() {
       await feed.refresh();
       await phone.refresh();
     });
+    // The graph and the numbers of a price's page would still be drawing.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final home = HomeCubit(
+      feed,
+      phone,
+      fakeAlerts(database),
+      FakeHomeScreenWidget(),
+    );
+    addTearDown(home.close);
+    await tester.runAsync(home.reloadNow);
     await tester.pumpWidget(
       MultiRepositoryProvider(
         providers: [
@@ -61,7 +78,7 @@ void main() {
               builder: (context) => Scaffold(
                 body: TextButton(
                   onPressed: () =>
-                      Navigator.of(context).push(SearchPage.route(tabs)),
+                      Navigator.of(context).push(SearchPage.route(tabs, home)),
                   child: const Text('open'),
                 ),
               ),
@@ -100,7 +117,8 @@ void main() {
     expect(find.text('All results'), findsOneWidget);
   });
 
-  testWidgets('a fuel price opens the Prices tab', (tester) async {
+  testWidgets('a price opens its page of Prices with it on the graph, and back '
+      'returns to the results', (tester) async {
     await open(tester);
 
     await tester.tap(find.widgetWithText(ActionChip, 'Diesel'));
@@ -108,8 +126,17 @@ void main() {
     await tester.tap(find.textContaining('CEYPETCO').first);
     await settle(tester);
 
-    expect(tabs.value, HomeTab.prices);
-    expect(find.byType(SearchPage), findsNothing);
+    expect(find.byType(PricesPage), findsOneWidget);
+    expect(find.text('All fuel'), findsOneWidget);
+    expect(
+      tester.widget<RollingNumber>(find.byType(RollingNumber)).text,
+      '392',
+    );
+
+    await tester.pageBack();
+    await settle(tester);
+    expect(find.byType(PricesPage), findsNothing);
+    expect(find.textContaining('CEYPETCO'), findsWidgets);
   });
 
   testWidgets('remembers a search and forgets it on request', (tester) async {

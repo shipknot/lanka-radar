@@ -145,7 +145,7 @@ class _PowerLineState extends State<PowerLine>
   }
 }
 
-/// A place on the line: its initial in a circle, teal while clear, ochre and
+/// A place on the line: its initial in a circle, teal while clear, orange and
 /// glowing while it has a cut, quiet while it waits, hollow while it still
 /// needs setting up.
 class _Node extends StatelessWidget {
@@ -280,7 +280,7 @@ class _LinePainter extends CustomPainter {
       canvas.drawLine(Offset(start, y), Offset(end, y), base);
     }
 
-    // Each break: the cut ends of the line in ochre, sparking into the gap.
+    // Each break: the cut ends of the line in orange, sparking into the gap.
     final broken = Paint()
       ..color = spark
       ..strokeWidth = 2.5
