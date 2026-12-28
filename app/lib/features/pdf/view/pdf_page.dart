@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lanka_radar/core/format/numbers.dart';
 import 'package:lanka_radar/core/links.dart';
 import 'package:lanka_radar/core/pdf_store.dart';
 import 'package:lanka_radar/core/sharing.dart';
@@ -43,6 +45,9 @@ class PdfPage extends StatefulWidget {
 
 class _PdfPageState extends State<PdfPage> {
   late Future<File> _file;
+
+  /// The bytes downloaded so far, and how many there will be when known.
+  final _arrived = ValueNotifier<(int, int?)>((0, null));
   bool? _saved;
 
   @override
@@ -51,10 +56,33 @@ class _PdfPageState extends State<PdfPage> {
     _file = _load();
   }
 
+  @override
+  void dispose() {
+    _arrived.dispose();
+    super.dispose();
+  }
+
+  void _tryAgain() {
+    _arrived.value = (0, null);
+    setState(() {
+      _file = _load();
+    });
+  }
+
   Future<File> _load() async {
     final store = context.read<PdfStore>();
-    final file = await store.open(widget.url, title: widget.title);
-    await pdfrxFlutterInitialize();
+    // Gets ready while the file comes.
+    final reader = pdfrxFlutterInitialize()..ignore();
+    final file = await store.open(
+      widget.url,
+      title: widget.title,
+      onProgress: (bytes, of) {
+        if (mounted) {
+          _arrived.value = (bytes, of);
+        }
+      },
+    );
+    await reader;
     final saved = await store.isSaved(widget.url);
     if (mounted) {
       setState(() => _saved = saved);
@@ -120,15 +148,16 @@ class _PdfPageState extends State<PdfPage> {
       body: FutureBuilder<File>(
         future: _file,
         builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return _Failed(
-              onRetry: () => setState(() => _file = _load()),
-              onOpenElsewhere: () => unawaited(_openElsewhere()),
-            );
+          // Trying again, the snapshot holds the last failure until it ends.
+          if (snapshot.connectionState != ConnectionState.done) {
+            return _Arriving(arrived: _arrived);
           }
           final file = snapshot.data;
           if (file == null) {
-            return const Center(child: CircularProgressIndicator());
+            return _Failed(
+              onRetry: _tryAgain,
+              onOpenElsewhere: () => unawaited(_openElsewhere()),
+            );
           }
           return PdfViewer.file(file.path, initialPageNumber: widget.page);
         },
@@ -141,6 +170,42 @@ class _PdfPageState extends State<PdfPage> {
     if (mounted) {
       await context.read<Sharing>().shareFile(file.path, title: widget.title);
     }
+  }
+}
+
+/// A download's progress: a ring that fills when its size is known, and how
+/// much has come.
+class _Arriving extends StatelessWidget {
+  const _Arriving({required this.arrived});
+
+  final ValueListenable<(int, int?)> arrived;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Center(
+      child: ValueListenableBuilder(
+        valueListenable: arrived,
+        builder: (context, arrived, _) {
+          final (bytes, of) = arrived;
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircularProgressIndicator(
+                value: of == null || bytes == 0 ? null : bytes / of,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                bytes == 0 ? '' : fileSize(bytes),
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
   }
 }
 

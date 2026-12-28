@@ -1,8 +1,8 @@
 import 'dart:async';
+import 'dart:isolate';
 
 import 'package:flutter/widgets.dart';
 import 'package:lanka_radar/app/app.dart';
-import 'package:lanka_radar/app/app_info.dart';
 import 'package:lanka_radar/app/home_tabs.dart';
 import 'package:lanka_radar/app/notification_router.dart';
 import 'package:lanka_radar/background.dart';
@@ -15,13 +15,20 @@ import 'package:lanka_radar/core/data/now_repository.dart';
 import 'package:lanka_radar/core/data/phone_sources.dart';
 import 'package:lanka_radar/core/home_screen_widget.dart';
 import 'package:lanka_radar/core/pdf_store.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  final package = await PackageInfo.fromPlatform();
+/// The splash stays at most this long for the widget tap that opened the app.
+const _widgetWait = Duration(milliseconds: 300);
+
+/// Shows the first screen before anything it doesn't need: the notifications
+/// and the background sync are set up once it is there.
+void main() {
+  final binding = WidgetsFlutterBinding.ensureInitialized();
   final database = AppDatabase();
-  final feed = FeedRepository(database: database, remote: DataBranch());
+  final feed = FeedRepository(
+    database: database,
+    remote: DataBranch(),
+    apart: Isolate.run,
+  );
   final now = NowRepository(
     database: database,
     ceypetco: Ceypetco(),
@@ -29,32 +36,50 @@ Future<void> main() async {
     market: CbslMarket(),
     edl: EdlCare(),
   );
-  final tabs = TabSelection(
-    tabFromWidget(await HomeScreenWidget.launchedWith()) ?? HomeTab.today,
-  );
+  final tabs = TabSelection();
   final router = NotificationRouter(feed, tabs);
-  HomeScreenWidget.taps.listen((link) {
-    if (tabFromWidget(link) case final tab?) {
-      router.showTab(tab);
-    }
-  });
-  final notifier = await LocalNotifier.start(
+  final notifier = LocalNotifier(
     onTap: (payload) => unawaited(router.open(payload)),
   );
-  router.pending = await notifier.launchPayload();
-  await scheduleBackgroundSync();
+
+  // Built behind the splash meanwhile, so a widget tap opens on its tab
+  // instead of flashing Today first.
+  binding.deferFirstFrame();
+  final fromWidget = HomeScreenWidget.launchedWith().then((link) {
+    tabs.value = tabFromWidget(link) ?? tabs.value;
+  });
+  unawaited(
+    fromWidget
+        .timeout(_widgetWait, onTimeout: () {})
+        .whenComplete(binding.allowFirstFrame),
+  );
   runApp(
     LankaRadarApp(
       feed: feed,
       now: now,
       alerts: AlertsRepository(database: database, notifier: notifier),
       pdfs: PdfStore(database: database),
-      info: AppInfo(version: '${package.version} (${package.buildNumber})'),
       tabs: tabs,
       navigatorKey: router.navigatorKey,
     ),
   );
-  WidgetsBinding.instance.addPostFrameCallback(
-    (_) => unawaited(router.openPending()),
+  unawaited(
+    binding.waitUntilFirstFrameRasterized.then(
+      (_) => _settleIn(router, notifier),
+    ),
   );
+}
+
+/// What a running app needs but its first screen doesn't.
+Future<void> _settleIn(
+  NotificationRouter router,
+  LocalNotifier notifier,
+) async {
+  HomeScreenWidget.taps.listen((link) {
+    if (tabFromWidget(link) case final tab?) {
+      router.showTab(tab);
+    }
+  });
+  await router.open(await notifier.launchPayload());
+  await scheduleBackgroundSync();
 }

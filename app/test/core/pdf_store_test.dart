@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -60,6 +61,55 @@ void main() {
     expect(again.lengthSync(), 300);
     final row = (await database.allPdfs()).single;
     expect((row.title, row.bytes, row.openedAt), ('A gazette', 300, now));
+  });
+
+  test('a site that gets nowhere is asked once more', () async {
+    var asked = 0;
+    PdfStore answering({required int from}) => PdfStore(
+      database: database,
+      client: MockClient((request) {
+        asked++;
+        return asked < from
+            ? Completer<http.Response>().future
+            : Future.value(http.Response.bytes(pdf(300), 200));
+      }),
+      folder: () async => folder,
+      patience: const Duration(milliseconds: 20),
+    );
+
+    final file = await answering(from: 2).open('https://a.pdf', title: 'a');
+    expect(file.lengthSync(), 300);
+    expect(asked, 2);
+
+    asked = 0;
+    await expectLater(
+      answering(from: 3).open('https://b.pdf', title: 'b'),
+      throwsA(isA<PdfException>()),
+    );
+    expect(asked, 2);
+  });
+
+  test('a download says how much has come, and of how much', () async {
+    final progress = <(int, int?)>[];
+    final store = PdfStore(
+      database: database,
+      client: MockClient.streaming(
+        (request, body) async => http.StreamedResponse(
+          Stream.fromIterable([pdf(200), Uint8List(100)]),
+          200,
+          contentLength: 300,
+        ),
+      ),
+      folder: () async => folder,
+    );
+
+    await store.open(
+      'https://a.pdf',
+      title: 'a',
+      onProgress: (bytes, of) => progress.add((bytes, of)),
+    );
+
+    expect(progress, [(200, 300), (300, 300)]);
   });
 
   test('what is not a PDF, or not there, is not kept', () async {

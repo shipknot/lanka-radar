@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lanka_radar/app/home_tabs.dart';
 import 'package:lanka_radar/app/segments.dart';
 import 'package:lanka_radar/app/share.dart';
+import 'package:lanka_radar/app/shown.dart';
 import 'package:lanka_radar/app/theme.dart';
 import 'package:lanka_radar/app/viz/marks.dart';
 import 'package:lanka_radar/app/viz/press.dart';
@@ -34,7 +35,7 @@ class TodayTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<HomeCubit, HomeState>(
+    return WhileShown<HomeCubit, HomeState>(
       builder: (context, state) {
         final items = state.items;
         if (items == null || (items.isEmpty && state.refreshing)) {

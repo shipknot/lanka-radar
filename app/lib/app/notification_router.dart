@@ -19,10 +19,6 @@ class NotificationRouter {
   final TabSelection tabs;
   final navigatorKey = GlobalKey<NavigatorState>();
 
-  /// The payload of a notification that started the app, opened once the app
-  /// is on screen.
-  String? pending;
-
   Future<void> open(String? payload) async {
     switch (payload) {
       case fuelPayload:
@@ -38,12 +34,6 @@ class NotificationRouter {
           await _item(itemIdFrom(payload));
         }
     }
-  }
-
-  Future<void> openPending() async {
-    final payload = pending;
-    pending = null;
-    await open(payload);
   }
 
   Future<void> _item(String? id) async {

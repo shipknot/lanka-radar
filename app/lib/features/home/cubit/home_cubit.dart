@@ -47,6 +47,10 @@ class HomeCubit extends Cubit<HomeState> {
   bool? _exactAlarms;
   StreamSubscription<List<FeedItem>>? _items;
 
+  /// The numbers being read, and whether something changed since they began.
+  Future<void>? _loading;
+  bool _changed = false;
+
   /// Shows the stored items as they change, marks what arrived since the last
   /// visit, and refreshes if the feed is stale.
   Future<void> watch() async {
@@ -66,13 +70,14 @@ class HomeCubit extends Cubit<HomeState> {
     );
     _items = _feed.watchItems().listen((items) {
       emit(state.copyWith(items: items));
-      unawaited(_loadNowCard());
+      unawaited(reloadNow());
     });
     await _refreshIfStale();
   }
 
   /// Pull to refresh: the feed and the sources the phone reads itself.
-  Future<void> refresh() => _refresh(_feed.refresh, _phone.refresh);
+  Future<void> refresh() =>
+      _refresh(_feed.refresh, () => _phone.refresh(onRead: _numbersCame));
 
   void showTopic(String? topic) => emit(state.copyWith(topic: () => topic));
 
@@ -115,7 +120,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   Future<void> _refreshIfStale() => _refresh(
     () => _feed.refreshIfStale(staleAfter),
-    () => _phone.refreshIfStale(staleAfter),
+    () => _phone.refreshIfStale(staleAfter, onRead: _numbersCame),
   );
 
   Future<void> _refresh(
@@ -123,19 +128,12 @@ class HomeCubit extends Cubit<HomeState> {
     Future<void> Function() phone,
   ) async {
     emit(state.copyWith(refreshing: true, failed: false));
-    var failed = false;
-    try {
-      await feed();
-    } on Exception {
-      // The items already shown stay; only an empty feed turns into an error.
-      failed = true;
-    }
-    try {
-      await phone();
-    } on Exception {
-      // CEYPETCO and CBSL record their own failures, and the Now card shows
-      // the age of what it has; the feed's state is about the feed.
-    }
+    // Side by side, so the numbers don't wait for the feed. The phone's
+    // sources record their own failures, and the numbers say how old they are:
+    // "failed" is about the feed. The items already shown stay either way.
+    final numbers = _tried(phone);
+    final failed = !await _tried(feed);
+    await numbers;
     await _feed.updatePhoneItems();
     try {
       await _alerts.remindHolidays(
@@ -149,26 +147,62 @@ class HomeCubit extends Cubit<HomeState> {
       return;
     }
     emit(state.copyWith(refreshing: false, failed: failed));
-    await _loadNowCard();
+    await reloadNow();
     if (!failed && (state.items?.isNotEmpty ?? false)) {
       // After the first sync that brings a feed, once.
       await _alerts.askPermissionOnce();
     }
   }
 
-  /// Reads the numbers again from what the phone has stored.
-  Future<void> reloadNow() => _loadNowCard();
+  void _numbersCame() => unawaited(reloadNow());
 
-  Future<void> _loadNowCard() async {
-    final card = await _phone.load(state.items ?? const []);
-    final health = await _phone.health();
-    if (!isClosed) {
-      emit(state.copyWith(nowCard: card, health: health));
+  /// Whether [work] went through.
+  static Future<bool> _tried(Future<void> Function() work) async {
+    try {
+      await work();
+      return true;
+    } on Exception {
+      return false;
     }
-    // On screen, so it doesn't alert later; and the reminders follow any
-    // change, such as a place added, or exact alarms allowed in Android's
-    // settings (they come back here on resume).
+  }
+
+  /// Reads the numbers again from what the phone has stored. A refresh asks
+  /// for this many times in a row: what comes while they are being read is
+  /// read once, after it.
+  Future<void> reloadNow() {
+    _changed = true;
+    return _loading ??= _loadWhileChanged();
+  }
+
+  Future<void> _loadWhileChanged() async {
+    NowData card;
+    try {
+      do {
+        _changed = false;
+        card = await _phone.load(state.items ?? const []);
+        final health = await _phone.health();
+        if (isClosed) {
+          return;
+        }
+        emit(state.copyWith(nowCard: card, health: health));
+      } while (_changed);
+    } finally {
+      _loading = null;
+    }
+    await _afterShowing(card);
+  }
+
+  /// What follows from [card] being on screen: it doesn't alert later, and the
+  /// reminders and the home-screen widget say the same.
+  Future<void> _afterShowing(NowData card) async {
     await _alerts.powerShown(card.power);
+    if (state.refreshing) {
+      // The rest takes the thread that draws, so it waits for the refresh to
+      // end instead of running again for each source.
+      return;
+    }
+    // The reminders follow any change, such as a place added, or exact alarms
+    // allowed in Android's settings (they come back here on resume).
     final exact = await _alerts.notifier.exactAlarmsAllowed();
     final alarmsChanged = _exactAlarms != null && exact != _exactAlarms;
     _exactAlarms = exact;

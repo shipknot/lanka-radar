@@ -61,6 +61,7 @@ class AlertsCubit extends Cubit<AlertsState> {
       await _alerts.remindHolidays(
         await _phone.upcomingHolidays(),
         now: _now(),
+        all: true,
       );
     }
     if (alert == AlertSwitch.power) {

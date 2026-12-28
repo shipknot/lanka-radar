@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:drift/native.dart';
@@ -16,6 +17,7 @@ void main() {
   late FakeBranch remote;
   late DateTime now;
   late FeedRepository feed;
+  late FakeSources sources;
   late HomeCubit cubit;
   late FakeNotifier notifier;
   late FakeHomeScreenWidget homeWidget;
@@ -33,11 +35,12 @@ void main() {
       remote: remote.branch,
       now: () => now,
     );
+    sources = FakeSources();
     notifier = FakeNotifier();
     homeWidget = FakeHomeScreenWidget();
     cubit = HomeCubit(
       feed,
-      FakeSources().repository(database, now: () => now),
+      sources.repository(database, now: () => now),
       fakeAlerts(database, notifier),
       homeWidget,
       now: () => now,
@@ -88,16 +91,45 @@ void main() {
   );
 
   test(
-    'the home-screen widget gets the numbers, again only when they change',
+    'the home-screen widget gets the numbers once a refresh, if they changed',
     () async {
       await cubit.watch();
-      final shown = homeWidget.shown.length;
+      expect(homeWidget.shown, [cubit.state.nowCard]);
 
-      expect(homeWidget.shown.last, cubit.state.nowCard);
       await cubit.reloadNow();
-      expect(homeWidget.shown, hasLength(shown));
+      expect(homeWidget.shown, hasLength(1));
     },
   );
+
+  test('a number shows once its own source answers', () async {
+    final answers = Completer<void>();
+    sources.slow['psc.gov.lk'] = answers.future;
+
+    final watched = cubit.watch();
+    final early = await cubit.stream.firstWhere(
+      (state) =>
+          state.nowCard != null &&
+          state.nowCard!.fuel.isNotEmpty &&
+          state.nowCard!.rates.isNotEmpty,
+    );
+    expect(early.refreshing, isTrue);
+
+    answers.complete();
+    await watched;
+    expect(cubit.state.refreshing, isFalse);
+  });
+
+  test('what changes while the numbers are read is read once, after', () async {
+    await cubit.watch();
+
+    final reading = cubit.reloadNow();
+    await database.saveRates([const RateRow(day: '2026-10-16', rate: 340)]);
+    expect(cubit.reloadNow(), same(reading));
+    expect(cubit.reloadNow(), same(reading));
+    await reading;
+
+    expect(cubit.state.nowCard!.rates.first.rate, 340);
+  });
 
   test('a failed refresh keeps the items already shown', () async {
     await cubit.watch();

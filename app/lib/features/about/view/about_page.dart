@@ -23,55 +23,60 @@ class AboutPage extends StatelessWidget {
     final quiet = theme.textTheme.bodyMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
-    final version = context.read<AppInfo>().version;
-    return Scaffold(
-      appBar: AppBar(title: const Text('About')),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-        children: [
-          Text('Lanka Radar', style: theme.textTheme.headlineSmall),
-          Text('Version $version', style: quiet),
-          const SizedBox(height: 16),
-          Text(
-            'What Sri Lankan official sources publish: gazettes, prices, '
-            'rates, holidays and exams.',
-            style: theme.textTheme.bodyLarge,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'An independent app by ShipKnot, not affiliated with the '
-            'Government of Sri Lanka or any of these sources. Every item '
-            'links to its official source.',
-            style: quiet,
-          ),
-          const SizedBox(height: 16),
-          Card(
-            child: Column(
-              children: [
-                ListTile(
-                  leading: const Icon(Icons.code),
-                  title: const Text('Source code'),
-                  onTap: () => open(Uri.parse(repository)),
+    return FutureBuilder(
+      future: context.read<AppInfo>().version,
+      builder: (context, read) {
+        final version = read.data ?? '';
+        return Scaffold(
+          appBar: AppBar(title: const Text('About')),
+          body: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+            children: [
+              Text('Lanka Radar', style: theme.textTheme.headlineSmall),
+              Text('Version $version', style: quiet),
+              const SizedBox(height: 16),
+              Text(
+                'What Sri Lankan official sources publish: gazettes, prices, '
+                'rates, holidays and exams.',
+                style: theme.textTheme.bodyLarge,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'An independent app by ShipKnot, not affiliated with the '
+                'Government of Sri Lanka or any of these sources. Every item '
+                'links to its official source.',
+                style: quiet,
+              ),
+              const SizedBox(height: 16),
+              Card(
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: const Icon(Icons.code),
+                      title: const Text('Source code'),
+                      onTap: () => open(Uri.parse(repository)),
+                    ),
+                    ListTile(
+                      leading: const Icon(Icons.privacy_tip_outlined),
+                      title: const Text('Privacy policy'),
+                      onTap: () => open(Uri.parse(privacyPolicy)),
+                    ),
+                    ListTile(
+                      leading: const Icon(Icons.description_outlined),
+                      title: const Text('Licenses'),
+                      onTap: () => showLicensePage(
+                        context: context,
+                        applicationName: 'Lanka Radar',
+                        applicationVersion: version,
+                      ),
+                    ),
+                  ],
                 ),
-                ListTile(
-                  leading: const Icon(Icons.privacy_tip_outlined),
-                  title: const Text('Privacy policy'),
-                  onTap: () => open(Uri.parse(privacyPolicy)),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.description_outlined),
-                  title: const Text('Licenses'),
-                  onTap: () => showLicensePage(
-                    context: context,
-                    applicationName: 'Lanka Radar',
-                    applicationVersion: version,
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

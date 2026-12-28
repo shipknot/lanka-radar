@@ -90,6 +90,15 @@ void main() {
     );
   }
 
+  /// Opens the PDF at [button] and lets the download finish, whose stream ends
+  /// on the real clock.
+  Future<void> openPdf(WidgetTester tester, String button) async {
+    await tester.tap(find.text(button));
+    await tester.pump();
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('shows the headline with the Tamil one under it, the numbers '
       'and the details', (tester) async {
     await show(tester, fuelRevision());
@@ -114,8 +123,7 @@ void main() {
     await tester.tap(find.text('Official page'));
     expect(opened, [Uri.parse(page)]);
 
-    await tester.tap(find.text('Tamil PDF'));
-    await tester.pumpAndSettle();
+    await openPdf(tester, 'Tamil PDF');
     final viewer = tester.widget<PdfPage>(find.byType(PdfPage));
     expect(viewer.url, tamilPdf);
     expect(viewer.page, 1);
@@ -144,8 +152,7 @@ void main() {
 
     expect(find.textContaining('30 Oct'), findsOneWidget);
 
-    await tester.tap(find.text('English PDF'));
-    await tester.pumpAndSettle();
+    await openPdf(tester, 'English PDF');
 
     expect(tester.widget<PdfPage>(find.byType(PdfPage)).page, 35);
   });

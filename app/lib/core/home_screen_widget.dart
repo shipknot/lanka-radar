@@ -19,7 +19,11 @@ class HomeScreenWidget {
     try {
       final data = widgetData(now, today: DateTime.now());
       for (final MapEntry(:key, :value) in data.entries) {
-        await HomeWidget.saveWidgetData<String>(key, value);
+        // A save is written to storage before it returns, on the thread that
+        // draws the app; asking first costs next to nothing.
+        if (await HomeWidget.getWidgetData<String>(key) != value) {
+          await HomeWidget.saveWidgetData<String>(key, value);
+        }
       }
       await HomeWidget.updateWidget(qualifiedAndroidName: provider);
     } on Exception {

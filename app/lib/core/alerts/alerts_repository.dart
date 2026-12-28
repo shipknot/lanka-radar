@@ -86,15 +86,18 @@ class AlertsRepository {
     await _db.deleteSetting(_heldFuel);
   }
 
-  /// Schedules a reminder the evening before each of [upcoming], or none with
-  /// the switch off.
+  /// Sets a reminder the evening before each of the next [upcoming], or none
+  /// with the switch off. [all] sets every one again and drops the others,
+  /// where nobody is scrolling; without it only new ones are set.
   Future<void> remindHolidays(
     List<HolidayNow> upcoming, {
     required DateTime now,
+    bool all = false,
   }) async => notifier.scheduleHolidays(
     await _isOn(AlertSwitch.holidays)
         ? holidayReminders(upcoming, now: now)
         : const [],
+    all: all,
   );
 
   /// The power cuts and load shedding last seen ([powerKeys]); null before

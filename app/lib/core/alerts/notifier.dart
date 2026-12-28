@@ -23,9 +23,14 @@ abstract interface class Notifier {
   /// tapping it opens the fuel prices.
   Future<void> showFuelChange(String changes);
 
-  /// Replaces the scheduled holiday reminders with [reminders]; tapping one
-  /// opens the holidays.
-  Future<void> scheduleHolidays(List<HolidayReminder> reminders);
+  /// Sets the holiday reminders to [reminders]; tapping one opens the
+  /// holidays. With [all] every one is set again and any other dropped;
+  /// without, only those not set yet are, which is quick enough while the app
+  /// is in use.
+  Future<void> scheduleHolidays(
+    List<HolidayReminder> reminders, {
+    required bool all,
+  });
 
   /// Power cuts at the places watched and load shedding first seen; a later
   /// one about the same replaces it, and tapping one opens Power.
@@ -97,8 +102,25 @@ int notificationId(String id) {
   return hash < 2 ? hash + 2 : hash;
 }
 
+/// The holiday reminders among [wanted] that aren't set yet, or say something
+/// else now; [pending] is what is set.
+List<HolidayReminder> remindersToSet(
+  List<HolidayReminder> wanted,
+  List<PendingNotificationRequest> pending,
+) {
+  final set = {for (final one in pending) one.id: (one.title, one.body)};
+  return [
+    for (final reminder in wanted)
+      if (set[notificationId(reminder.key)] != (reminder.title, reminder.body))
+        reminder,
+  ];
+}
+
 class LocalNotifier implements Notifier {
-  LocalNotifier(this._plugin);
+  /// [onTap] gets the payload of a notification tapped while the app is
+  /// running. The plugin is set up the first time it is needed, so making a
+  /// notifier doesn't hold up opening the app.
+  LocalNotifier({this._onTap});
 
   static const _group = 'app.lankaradar.items';
   static const _channel = 'items';
@@ -132,13 +154,12 @@ class LocalNotifier implements Notifier {
     return tz.getLocation('Asia/Colombo');
   }();
 
-  final FlutterLocalNotificationsPlugin _plugin;
+  final void Function(String? payload)? _onTap;
 
-  /// Sets the plugin up; [onTap] gets the payload of a notification tapped
-  /// while the app is running.
-  static Future<LocalNotifier> start({
-    void Function(String? payload)? onTap,
-  }) async {
+  late final Future<FlutterLocalNotificationsPlugin> _ready = _start();
+
+  Future<FlutterLocalNotificationsPlugin> _start() async {
+    final onTap = _onTap;
     final plugin = FlutterLocalNotificationsPlugin();
     await plugin.initialize(
       settings: const InitializationSettings(
@@ -149,12 +170,13 @@ class LocalNotifier implements Notifier {
           ? null
           : (response) => onTap(response.payload),
     );
-    return LocalNotifier(plugin);
+    return plugin;
   }
 
   /// The payload of the notification that started the app, if one did.
   Future<String?> launchPayload() async {
-    final details = await _plugin.getNotificationAppLaunchDetails();
+    final plugin = await _ready;
+    final details = await plugin.getNotificationAppLaunchDetails();
     return (details?.didNotificationLaunchApp ?? false)
         ? details?.notificationResponse?.payload
         : null;
@@ -162,9 +184,10 @@ class LocalNotifier implements Notifier {
 
   @override
   Future<void> showItems(List<FeedItem> items) async {
+    final plugin = await _ready;
     for (final item in items) {
       final body = notificationBody(item);
-      await _plugin.show(
+      await plugin.show(
         id: notificationId(item.id),
         title: cardTitle(item),
         body: body,
@@ -184,7 +207,7 @@ class LocalNotifier implements Notifier {
       );
     }
     if (items.length > 1) {
-      await _plugin.show(
+      await plugin.show(
         id: _summaryId,
         title: 'Lanka Radar',
         body: '${items.length} new',
@@ -203,8 +226,9 @@ class LocalNotifier implements Notifier {
 
   @override
   Future<void> showWeekly(List<WeeklyAlert> alerts) async {
+    final plugin = await _ready;
     for (final alert in alerts) {
-      await _plugin.show(
+      await plugin.show(
         id: notificationId(weeklyPayload(alert.week)),
         title: alert.title,
         body: alert.body,
@@ -222,7 +246,7 @@ class LocalNotifier implements Notifier {
   }
 
   @override
-  Future<void> showFuelChange(String changes) => _plugin.show(
+  Future<void> showFuelChange(String changes) async => (await _ready).show(
     id: _fuelId,
     title: 'Fuel prices changed',
     body: changes,
@@ -232,16 +256,28 @@ class LocalNotifier implements Notifier {
     payload: fuelPayload,
   );
 
+  // Each reminder set or cancelled makes the plugin read and write its whole
+  // list again on the thread that draws the app, so all of them at once would
+  // be felt while scrolling.
   @override
-  Future<void> scheduleHolidays(List<HolidayReminder> reminders) async {
-    for (final pending in await _plugin.pendingNotificationRequests()) {
-      if (pending.payload == holidaysPayload) {
-        await _plugin.cancel(id: pending.id);
+  Future<void> scheduleHolidays(
+    List<HolidayReminder> reminders, {
+    required bool all,
+  }) async {
+    final plugin = await _ready;
+    final pending = [
+      for (final one in await plugin.pendingNotificationRequests())
+        if (one.payload == holidaysPayload) one,
+    ];
+    if (all) {
+      for (final one in pending) {
+        await plugin.cancel(id: one.id);
       }
     }
-    for (final reminder in reminders) {
+    for (final reminder
+        in all ? reminders : remindersToSet(reminders, pending)) {
       final at = reminder.at;
-      await _plugin.zonedSchedule(
+      await plugin.zonedSchedule(
         id: notificationId(reminder.key),
         title: reminder.title,
         body: reminder.body,
@@ -264,8 +300,9 @@ class LocalNotifier implements Notifier {
 
   @override
   Future<void> showPowerAlerts(List<PowerAlert> alerts) async {
+    final plugin = await _ready;
     for (final alert in alerts) {
-      await _plugin.show(
+      await plugin.show(
         id: notificationId(alert.key),
         title: alert.title,
         body: alert.body,
@@ -279,10 +316,11 @@ class LocalNotifier implements Notifier {
 
   @override
   Future<void> scheduleCutReminders(List<CutReminder> reminders) async {
+    final plugin = await _ready;
     // Only scheduled ones are pending, so posted alerts stay.
-    for (final pending in await _plugin.pendingNotificationRequests()) {
+    for (final pending in await plugin.pendingNotificationRequests()) {
       if (pending.payload == powerPayload) {
-        await _plugin.cancel(id: pending.id);
+        await plugin.cancel(id: pending.id);
       }
     }
     // Exact, so a reminder 30 minutes before isn't up to an hour late;
@@ -290,7 +328,7 @@ class LocalNotifier implements Notifier {
     final exact = await exactAlarmsAllowed();
     for (final reminder in reminders) {
       final at = reminder.at;
-      await _plugin.zonedSchedule(
+      await plugin.zonedSchedule(
         id: notificationId(reminder.key),
         title: reminder.title,
         body: reminder.body,
@@ -315,16 +353,16 @@ class LocalNotifier implements Notifier {
 
   @override
   Future<void> requestPermission() async {
-    await _android?.requestNotificationsPermission();
+    await (await _android)?.requestNotificationsPermission();
   }
 
   @override
   Future<bool> enabled() async =>
-      await _android?.areNotificationsEnabled() ?? true;
+      await (await _android)?.areNotificationsEnabled() ?? true;
 
   @override
   Future<bool> exactAlarmsAllowed() async =>
-      await _android?.canScheduleExactNotifications() ?? true;
+      await (await _android)?.canScheduleExactNotifications() ?? true;
 
   /// [channel] with [text] shown in full when the notification is pulled down.
   static AndroidNotificationDetails _withText(
@@ -337,8 +375,9 @@ class LocalNotifier implements Notifier {
     styleInformation: BigTextStyleInformation(text),
   );
 
-  AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
-      .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin
-      >();
+  Future<AndroidFlutterLocalNotificationsPlugin?> get _android async =>
+      (await _ready)
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
 }

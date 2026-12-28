@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lanka_radar/app/shown.dart';
 import 'package:lanka_radar/app/theme.dart';
 import 'package:lanka_radar/core/calendar.dart';
 import 'package:lanka_radar/core/data/dates_ahead.dart';
@@ -26,7 +26,7 @@ class DatesTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<HomeCubit, HomeState>(
+    return WhileShown<HomeCubit, HomeState>(
       builder: (context, state) {
         final now = state.nowCard;
         if (now == null) {

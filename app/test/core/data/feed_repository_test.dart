@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:isolate';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lanka_radar/core/data/database.dart';
@@ -110,6 +111,43 @@ void main() {
     expect(rows['gazette-2510-21']!.firstSeen, now);
     final items = await feed.watchItems().first;
     expect(items[1].headlineEn, 'Corrected');
+  });
+
+  test('a change reads again only the items it touched', () async {
+    await feed.refresh();
+    final before = await feed.watchItems().first;
+    expect(await feed.watchItems().first, same(before));
+
+    remote.putMonth('2026-10', [
+      item('gazette-2510-30', '2026-10-14'),
+      item('gazette-2510-20', '2026-10-12', headline: 'Corrected'),
+      item('exam-2479', '2026-10-01', topic: 'exams'),
+    ]);
+    await feed.refresh();
+
+    final after = await feed.watchItems().first;
+    expect(
+      [for (final item in after) item.id],
+      ['gazette-2510-30', 'gazette-2510-20', 'exam-2479', 'gazette-2509-59'],
+    );
+    expect(after[1].headlineEn, 'Corrected');
+    expect(after[2], same(before[1]));
+    expect(after[3], same(before[2]));
+  });
+
+  test('month files can be read on another thread', () async {
+    remote.putTexts('2026-10', {'gazette-2510-20': 'Notice under the Act'});
+    final apart = FeedRepository(
+      database: database,
+      remote: remote.branch,
+      apart: Isolate.run,
+      now: () => now,
+    );
+
+    await apart.refresh();
+
+    expect(await ids(), ['gazette-2510-20', 'exam-2479', 'gazette-2509-59']);
+    expect((await apart.searchInside('notice')).single.line, contains('Act'));
   });
 
   test('a month gone from the index loses its items', () async {

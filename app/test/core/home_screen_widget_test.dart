@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lanka_radar/app/home_tabs.dart';
 import 'package:lanka_radar/core/data/now_data.dart';
@@ -136,5 +137,51 @@ void main() {
     expect(tabFromWidget(Uri.parse('lankaradar://nowhere')), isNull);
     expect(tabFromWidget(Uri.parse('https://prices')), isNull);
     expect(tabFromWidget(null), isNull);
+  });
+
+  test('saves only what changed, and is drawn again each time', () async {
+    final binding = TestWidgetsFlutterBinding.ensureInitialized();
+    const channel = MethodChannel('home_widget');
+    final kept = <String, Object?>{};
+    final saved = <String>[];
+    var drawn = 0;
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
+      call,
+    ) async {
+      final id = (call.arguments as Map<Object?, Object?>)['id'] as String?;
+      switch (call.method) {
+        case 'getWidgetData':
+          return kept[id];
+        case 'saveWidgetData':
+          saved.add(id!);
+          kept[id] = (call.arguments as Map<Object?, Object?>)['data'];
+          return true;
+        case 'updateWidget':
+          drawn++;
+          return true;
+      }
+      return null;
+    });
+    addTearDown(
+      () => binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        channel,
+        null,
+      ),
+    );
+
+    await const HomeScreenWidget().show(now());
+    expect(kept['petrol.value'], '399');
+    expect(saved, isNot(contains('cut.title')));
+
+    saved.clear();
+    await const HomeScreenWidget().show(
+      now(
+        places: [
+          PlaceCuts(place: home, outages: outagesAt(outages, gampahaHome)),
+        ],
+      ),
+    );
+    expect(saved, ['cut.title', 'cut.note']);
+    expect(drawn, 2);
   });
 }

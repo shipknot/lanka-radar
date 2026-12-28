@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lanka_radar/app/home_tabs.dart';
+import 'package:lanka_radar/app/shown.dart';
 import 'package:lanka_radar/app/viz/radar.dart';
 import 'package:lanka_radar/core/location.dart';
 import 'package:lanka_radar/features/about/view/about_page.dart';
@@ -57,6 +58,15 @@ class _HomeView extends StatefulWidget {
 
 class _HomeViewState extends State<_HomeView> {
   late final AppLifecycleListener _lifecycle;
+
+  /// Made once, so changing tabs doesn't build them again.
+  late final _pages = [
+    TodayTab(open: (tab) => widget.tabs.value = tab),
+    const PricesTab(),
+    const NoticesTab(),
+    const DatesTab(),
+    PowerTab(locate: widget.locate),
+  ];
 
   @override
   void initState() {
@@ -144,16 +154,7 @@ class _HomeViewState extends State<_HomeView> {
                   unawaited(context.read<HomeCubit>().reloadNow()),
             ),
           ],
-          child: IndexedStack(
-            index: tab.index,
-            children: [
-              TodayTab(open: (tab) => tabs.value = tab),
-              const PricesTab(),
-              const NoticesTab(),
-              const DatesTab(),
-              PowerTab(locate: widget.locate),
-            ],
-          ),
+          child: TabPages(index: tab.index, pages: _pages),
         ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: tab.index,
