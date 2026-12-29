@@ -132,16 +132,18 @@ def item_for(
     reading: dict[str, Any] | None = None,
     before: dict[str, Any] | None = None,
 ) -> Item:
-    """The list's item; with `reading` (its prices) the headline district's prices are
-    its key numbers, against the list `before` it when that one has them."""
+    """The list's item; with `reading` (its prices) it has every district's prices, and the
+    ones of the list `before` it when that one was read too. The headline district's are
+    its key numbers."""
     numbers: list[KeyNumber] = []
     data: dict[str, Any] = {}
     if reading:
         sizes, prices = reading["sizes"], reading["prices"]
+        earlier = before["prices"] if before and before["sizes"] == sizes else None
         data = {"sizes": sizes, "districts": prices}
-        previous = (
-            before["prices"][HEADLINE_DISTRICT] if before and before["sizes"] == sizes else None
-        )
+        if earlier:
+            data["before"] = earlier
+        previous = earlier[HEADLINE_DISTRICT] if earlier else None
         numbers = [
             KeyNumber(size, value, "LKR", previous[index] if previous else None)
             for index, (size, value) in enumerate(

@@ -255,6 +255,7 @@ def test_run_reads_each_list_once_and_keeps_its_prices(
     ]
     assert item["data"]["district"] == "Colombo"
     assert item["data"]["districts"]["Kandy"] == [4493.68, 1827.53, 879.28]
+    assert item["data"]["before"] == old
 
     images.clear()
     gas.run(web, store, date(2026, 10, 17))
