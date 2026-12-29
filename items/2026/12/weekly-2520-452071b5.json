@@ -1,0 +1,26 @@
+{
+  "id": "weekly-2520-452071b5",
+  "source": "weekly",
+  "topic": "jobs",
+  "issuer": "Registrar General's Department",
+  "headline": {
+    "en": "Amendment of closing date of Applications for Recruitment of Registrar of Births. Deaths and Marriages/ Additional Marriages",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-12-18",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(18.12.2026)%20-%20Press%20(E)_1798529873.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.18%20Part%20I-II%20A%20(S)%20Gazettes%20------------_1797936566.pdf"
+  },
+  "data": {
+    "week": "2026-12-18",
+    "section": "vacancies",
+    "page": 6,
+    "number": "2520",
+    "closes": "2027-01-18"
+  },
+  "alert": false
+}

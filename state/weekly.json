@@ -901,6 +901,94 @@
         "weekly-2518-64fe1e31",
         "weekly-2518-f164500a"
       ]
+    },
+    "2026-12-18": {
+      "file": "gazette-content/I-II(A) - (18.12.2026) - Press (E)_1798529873.pdf",
+      "reader": 1,
+      "number": "2520",
+      "notices": [
+        {
+          "section": "vacancies",
+          "title": "Post of Registrar of Births, Deaths and Marriages/ Additional Marriages (Kandyan/ General) Sinhala Medium",
+          "page": 4,
+          "issuer": "Registrar General's Department",
+          "closes": "2027-01-18"
+        },
+        {
+          "section": "vacancies",
+          "title": "Amendment of closing date of Applications for Recruitment of Registrar of Muslim Marriages",
+          "page": 5,
+          "issuer": "Registrar General's Department",
+          "closes": "2027-01-18"
+        },
+        {
+          "section": "vacancies",
+          "title": "Amendment of closing date of Applications for Recruitment of Registrar of Births. Deaths and Marriages/ Additional Marriages",
+          "page": 6,
+          "issuer": "Registrar General's Department",
+          "closes": "2027-01-18"
+        },
+        {
+          "section": "vacancies",
+          "title": "To The Posts of Web Editor (Sinhala) / Web Editor (Tamil) / Web Editor (English) Contract Basis",
+          "page": 10,
+          "issuer": "Department of Government Information Application Form",
+          "closes": "2027-01-08"
+        },
+        {
+          "section": "vacancies",
+          "title": "Recruitment To The Post of Design Editor (Contract)",
+          "page": 14,
+          "issuer": "Department of Government Information",
+          "closes": "2027-01-08"
+        },
+        {
+          "section": "vacancies",
+          "title": "Open Recruitment To The Post of Production Work Assistant (Maintenance)",
+          "page": 20,
+          "issuer": "Department of Government Information",
+          "closes": "2027-01-08"
+        },
+        {
+          "section": "vacancies",
+          "title": "Production work Assistant (Maintenance) - Open Recruitment",
+          "page": 22,
+          "issuer": "Department of Government Information Application Form",
+          "closes": "2027-01-08"
+        },
+        {
+          "section": "vacancies",
+          "title": "Vacancies",
+          "page": 26,
+          "issuer": "Parliament of Sri Lanka",
+          "closes": "2027-01-08"
+        },
+        {
+          "section": "exams",
+          "title": "First Efficiency Bar Examination for Officers in Sri Lanka Administrative Service, Sri Lanka Engineering Service, Sri Lanka Scientific Service, Sri Lanka Architects' Service, Sri Lanka Accountants' Service and Sri Lanka Planning Service - 2026 and Second Efficiency Bar Examination for Officers in Sri Lanka Administrative Service, Sri Lanka Accountants' Service and Sri Lanka Planning Service - 2026",
+          "page": 33,
+          "issuer": "Ministry of Public Administration, Provincial Council and Local Government"
+        },
+        {
+          "section": "exams",
+          "title": "Competitive Examination for Admission to the Sri Lanka School of Animal Husbandry - 2027",
+          "page": 55,
+          "issuer": "Department of Animal Production and Health",
+          "closes": "2027-01-01"
+        }
+      ],
+      "items": [
+        "weekly-2520-02fd0fe7",
+        "weekly-2520-75a342e2",
+        "weekly-2520-452071b5",
+        "weekly-2520-0b651883",
+        "weekly-2520-df1623f6",
+        "weekly-2520-01bf3fbc",
+        "weekly-2520-86f25c98",
+        "weekly-2520-82511ea9",
+        "weekly-2520-d891b65f",
+        "weekly-2520-8adf450b"
+      ]
     }
   }
 }

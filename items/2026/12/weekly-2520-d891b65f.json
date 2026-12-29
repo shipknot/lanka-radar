@@ -1,0 +1,25 @@
+{
+  "id": "weekly-2520-d891b65f",
+  "source": "weekly",
+  "topic": "exams",
+  "issuer": "Ministry of Public Administration, Provincial Council and Local Government",
+  "headline": {
+    "en": "First Efficiency Bar Examination for Officers in Sri Lanka Administrative Service, Sri Lanka Engineering Service, Sri Lanka Scientific Service, Sri Lanka Architects' Service, Sri Lanka Accountants' Service and Sri Lanka Planning Service - 2026 and Second Efficiency Bar Examination for Officers in Sri Lanka Administrative Service, Sri Lanka Accountants' Service and Sri Lanka Planning Service - 2026",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-12-18",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(18.12.2026)%20-%20Press%20(E)_1798529873.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.18%20Part%20I-II%20A%20(S)%20Gazettes%20------------_1797936566.pdf"
+  },
+  "data": {
+    "week": "2026-12-18",
+    "section": "exams",
+    "page": 33,
+    "number": "2520"
+  },
+  "alert": false
+}
