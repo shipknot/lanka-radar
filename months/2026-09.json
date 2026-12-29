@@ -1043,25 +1043,6 @@
       "alert": false
     },
     {
-      "id": "jobs-psc-1789723381",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Open Recruitment of Sri Lanka Education Administrative Service Grade III - 2021- 03rd round",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-09-18",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1789723381-Open-Recruitment-to-Sri-Lanka-Education-Administrative--Service-Grade-III---2021-----03rd-ROUND.pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
-      "alert": true
-    },
-    {
       "id": "gazette-2506-116",
       "source": "gazettes",
       "topic": "gazettes",
@@ -1293,25 +1274,6 @@
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE PELMADULLA PRADESHIYA SABHA UNDER SECTION 66A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
       },
-      "alert": true
-    },
-    {
-      "id": "jobs-psc-1789464305",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Recruitment to the Posts of Legal Officer (Executive Service Grade III) in Environment Ministry - Open Stream - 2026",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-09-15",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1789464305-Recruitment-to-the-Posts-of-Legal-Officer--English.pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
       "alert": true
     },
     {

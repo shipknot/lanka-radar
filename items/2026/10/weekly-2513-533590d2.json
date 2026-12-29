@@ -1,10 +1,10 @@
 {
-  "id": "weekly-2513-c20fbf5b",
+  "id": "weekly-2513-533590d2",
   "source": "weekly",
   "topic": "exams",
-  "issuer": null,
+  "issuer": "Department of Technical Education and Training",
   "headline": {
-    "en": "Agriculture Plantation and Livestock Sector-Part Time Courses",
+    "en": "Admission of Students to Courses Conducted at Colleges of Technology/ Technical Colleges - 2027",
     "ta": null
   },
   "keyNumbers": [],
@@ -19,8 +19,9 @@
   "data": {
     "week": "2026-10-30",
     "section": "exams",
-    "page": 95,
-    "number": "2513"
+    "page": 34,
+    "number": "2513",
+    "closes": "2026-12-04"
   },
   "alert": false
 }

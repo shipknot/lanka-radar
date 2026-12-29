@@ -48,7 +48,8 @@
         "week": "2026-12-18",
         "section": "exams",
         "page": 33,
-        "number": "2520"
+        "number": "2520",
+        "closes": "2027-03-28"
       },
       "alert": false
     },
@@ -75,32 +76,6 @@
         "page": 55,
         "number": "2520",
         "closes": "2027-01-01"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2520-86f25c98",
-      "source": "weekly",
-      "topic": "jobs",
-      "issuer": "Department of Government Information Application Form",
-      "headline": {
-        "en": "Production work Assistant (Maintenance) - Open Recruitment",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-12-18",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(18.12.2026)%20-%20Press%20(E)_1798529873.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.18%20Part%20I-II%20A%20(S)%20Gazettes%20------------_1797936566.pdf"
-      },
-      "data": {
-        "week": "2026-12-18",
-        "section": "vacancies",
-        "page": 22,
-        "number": "2520",
-        "closes": "2027-01-08"
       },
       "alert": false
     },
@@ -183,6 +158,32 @@
       "alert": false
     },
     {
+      "id": "weekly-2520-44bcd73c",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": null,
+      "headline": {
+        "en": "Vacancies at National Dangerous Drugs Control Board",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-18",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(18.12.2026)%20-%20Press%20(E)_1798529873.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.18%20Part%20I-II%20A%20(S)%20Gazettes%20------------_1797936566.pdf"
+      },
+      "data": {
+        "week": "2026-12-18",
+        "section": "vacancies",
+        "page": 31,
+        "number": "2520",
+        "closes": "2027-01-08"
+      },
+      "alert": false
+    },
+    {
       "id": "weekly-2520-0b651883",
       "source": "weekly",
       "topic": "jobs",
@@ -202,7 +203,7 @@
       "data": {
         "week": "2026-12-18",
         "section": "vacancies",
-        "page": 10,
+        "page": 7,
         "number": "2520",
         "closes": "2027-01-08"
       },
@@ -1020,9 +1021,163 @@
             943.1
           ]
         },
+        "before": {
+          "Ampara": [
+            4721.84,
+            1961.18,
+            986.06
+          ],
+          "Anuradhapura": [
+            4555.7,
+            1863.0,
+            904.86
+          ],
+          "Badulla": [
+            4665.66,
+            1930.3,
+            968.25
+          ],
+          "Batticaloa": [
+            4675.1,
+            1933.57,
+            963.28
+          ],
+          "Colombo": [
+            4365.0,
+            1750.0,
+            815.0
+          ],
+          "Galle": [
+            4467.42,
+            1810.85,
+            861.73
+          ],
+          "Gampaha": [
+            4365.0,
+            1750.0,
+            815.0
+          ],
+          "Hambantota": [
+            4556.72,
+            1863.62,
+            905.38
+          ],
+          "Jaffna": [
+            4748.84,
+            1977.13,
+            999.25
+          ],
+          "Kalutara": [
+            4428.02,
+            1787.52,
+            842.45
+          ],
+          "Kandy": [
+            4493.68,
+            1827.53,
+            879.28
+          ],
+          "Kegalle": [
+            4408.23,
+            1775.87,
+            832.81
+          ],
+          "Kilinochchi": [
+            4678.23,
+            1935.41,
+            964.73
+          ],
+          "Kurunegala": [
+            4457.27,
+            1804.7,
+            856.67
+          ],
+          "Mannar": [
+            4626.83,
+            1905.04,
+            939.62
+          ],
+          "Matale": [
+            4521.43,
+            1844.14,
+            893.65
+          ],
+          "Matara": [
+            4500.65,
+            1830.48,
+            877.98
+          ],
+          "Monaragala": [
+            4658.5,
+            1923.74,
+            955.09
+          ],
+          "Mullaitivu": [
+            4678.23,
+            1935.41,
+            964.73
+          ],
+          "Nuwara Eliya": [
+            4594.12,
+            1887.62,
+            931.28
+          ],
+          "Polonnaruwa": [
+            4538.03,
+            1852.57,
+            896.25
+          ],
+          "Puttalam": [
+            4455.07,
+            1803.48,
+            855.64
+          ],
+          "Ratnapura": [
+            4481.97,
+            1819.44,
+            868.85
+          ],
+          "Trincomalee": [
+            4599.31,
+            1888.78,
+            926.17
+          ],
+          "Vavuniya": [
+            4626.83,
+            1905.04,
+            939.62
+          ]
+        },
         "district": "Colombo"
       },
       "alert": true
+    },
+    {
+      "id": "weekly-2518-f28506f9",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": "Sri Lanka Army Regular Force",
+      "headline": {
+        "en": "Enlistment Officer Cadets to The Regular Force of The Sri Lanka Army",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-04",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(04.12.2026)%20-%20Press_1796816854.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.04%20Part%20I-II%20A%20(S)%20press_1797569541.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.04%20%20I-II%20A%20(T)%20B%2082854_1797406931.pdf"
+      },
+      "data": {
+        "week": "2026-12-04",
+        "section": "vacancies",
+        "page": 4,
+        "number": "2518",
+        "closes": "2026-12-31"
+      },
+      "alert": false
     },
     {
       "id": "weekly-2518-f164500a",
@@ -1046,7 +1201,35 @@
         "week": "2026-12-04",
         "section": "exams",
         "page": 30,
-        "number": "2518"
+        "number": "2518",
+        "closes": "2027-01-04"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2518-e27a231e",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Department of Government Factory",
+      "headline": {
+        "en": "Open Competitive Examination for Recruitment to Posts in the Supervisory Management Assistant - Technological Services Category of the Department of Government Factory - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-04",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(04.12.2026)%20-%20Press_1796816854.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.04%20Part%20I-II%20A%20(S)%20press_1797569541.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.04%20%20I-II%20A%20(T)%20B%2082854_1797406931.pdf"
+      },
+      "data": {
+        "week": "2026-12-04",
+        "section": "exams",
+        "page": 18,
+        "number": "2518",
+        "closes": "2027-01-01"
       },
       "alert": false
     },
@@ -1101,6 +1284,33 @@
         "page": 15,
         "number": "2518",
         "closes": "2026-12-18"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2518-3677a2f1",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Public Service Commission",
+      "headline": {
+        "en": "Competitive Examination For Recruitment To The Post of Labour Officer (Special Grade) In The Management Assistant Supra Grade Service Category of The Department of Labour on Merit Basis 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-04",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(04.12.2026)%20-%20Press_1796816854.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.04%20Part%20I-II%20A%20(S)%20press_1797569541.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.04%20%20I-II%20A%20(T)%20B%2082854_1797406931.pdf"
+      },
+      "data": {
+        "week": "2026-12-04",
+        "section": "exams",
+        "page": 23,
+        "number": "2518",
+        "closes": "2027-01-04"
       },
       "alert": false
     },
@@ -1455,7 +1665,8 @@
         "week": "2026-11-27",
         "section": "exams",
         "page": 11,
-        "number": "2517"
+        "number": "2517",
+        "closes": "2026-12-17"
       },
       "alert": false
     },
@@ -1483,32 +1694,6 @@
         "page": 6,
         "number": "2517",
         "closes": "2026-12-18"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2517-7b8675d3",
-      "source": "weekly",
-      "topic": "jobs",
-      "issuer": null,
-      "headline": {
-        "en": "Recruitment to the Post of Bungalow Keeper in the Primary Semi Skilled Service Category of the Inland Revenue Department on Contract Basis",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-11-27",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(27.11.2026)%20-%20Press%20(E)_1796377539.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.27%20Part%20I-II%20A%20(S)%20press_1797576006.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.27%20%20I-II%20A%20(T)%20B%2082852_1796993591.pdf"
-      },
-      "data": {
-        "week": "2026-11-27",
-        "section": "vacancies",
-        "page": 9,
-        "number": "2517"
       },
       "alert": false
     },
@@ -1561,7 +1746,8 @@
         "week": "2026-11-27",
         "section": "exams",
         "page": 16,
-        "number": "2517"
+        "number": "2517",
+        "closes": "2026-12-17"
       },
       "alert": false
     },
@@ -1790,12 +1976,12 @@
       "alert": false
     },
     {
-      "id": "weekly-2516-d1986043",
+      "id": "weekly-2516-a2003b7f",
       "source": "weekly",
-      "topic": "jobs",
-      "issuer": null,
+      "topic": "exams",
+      "issuer": "Ministry of Foreign Affairs, Foreign Employment and Tourism",
       "headline": {
-        "en": "Recruitment on open basis to the Post of Hydrological Survey Labourer (III) in Primary Level Semi- skilled Service Category in the Irrigation Department - 2026",
+        "en": "Limited Competitive Examination for Fillng of Vacancies in the Home Based Personal Assistants' Posts in Sri Lanka Missions/Posts Abroad - 2026",
         "ta": null
       },
       "keyNumbers": [],
@@ -1809,10 +1995,10 @@
       },
       "data": {
         "week": "2026-11-20",
-        "section": "vacancies",
-        "page": 12,
+        "section": "exams",
+        "page": 33,
         "number": "2516",
-        "closes": "2026-12-21"
+        "closes": "2026-12-22"
       },
       "alert": false
     },
@@ -1838,7 +2024,35 @@
         "week": "2026-11-20",
         "section": "exams",
         "page": 21,
-        "number": "2516"
+        "number": "2516",
+        "closes": "2026-12-04"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2516-598c4c7c",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": "Public Service Commission",
+      "headline": {
+        "en": "Recruitment of the Post of Assistant Legal Draftsman on a Contract Basis in the Legal Draftsman's Department - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-20",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(20.11.2026)%20-%20Press_1796125562.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20Part%20I-II%20A%20(S)%20press_1796023551.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20%20I-II%20A%20(T)%20B%2082850_1796899956.pdf"
+      },
+      "data": {
+        "week": "2026-11-20",
+        "section": "vacancies",
+        "page": 15,
+        "number": "2516",
+        "closes": "2026-12-21"
       },
       "alert": false
     },
@@ -2101,25 +2315,6 @@
         ],
         "title": "CENTRAL BANK OF SRI LANKA ACT, No. 16 OF 2023"
       },
-      "alert": true
-    },
-    {
-      "id": "jobs-psc-1795080610",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Recruitment to the Post of Assistant Registrar General (Registrar Service Class I Grade III) in Department of Registrar General's - Merit Stream -2026",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-11-19",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1795080610-Web-update---Excise---Eng..pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
       "alert": true
     },
     {
@@ -2587,63 +2782,6 @@
       "alert": true
     },
     {
-      "id": "jobs-psc-1794821669",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Recruitment to the Grade III Posts of Sri Lanka Scientific Service - 2025 (Open)",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-11-16",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1794821669-2026.12.01.pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
-      "alert": true
-    },
-    {
-      "id": "jobs-psc-1794802966",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Recruitment to the Post of Legal Officer Grade III Department of Public Trustee",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-11-16",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1794802966-PUBLIC-TRUSTEE-ENGLISH.pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
-      "alert": true
-    },
-    {
-      "id": "jobs-psc-1794799905",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Recruitment to the Post of Assistant Secretary (Legal) Grade III in the Executive Service Category in the Ministry of Justice & National Integration - 2026",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-11-16",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1794799905-as-legal-english.pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
-      "alert": true
-    },
-    {
       "id": "gazette-2515-06",
       "source": "gazettes",
       "topic": "gazettes",
@@ -3089,6 +3227,60 @@
       "alert": false
     },
     {
+      "id": "weekly-2515-ed71046c",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Commission to Investigate Allegations of Bribery or Corruption",
+      "headline": {
+        "en": "Open Recruitment To The Post of Assistant Director (Maintenance) - Grade II - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-13",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(13.11.2026)%20-%20Press%20(E)_1795605021.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.13%20Part%20I-II%20A%20(S)%20Press_1796023515.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2013.11.2026%20NEW%20B%2082848_1796125509.pdf"
+      },
+      "data": {
+        "week": "2026-11-13",
+        "section": "exams",
+        "page": 40,
+        "number": "2515",
+        "closes": "2026-12-14"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2515-e827d08a",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": "Ministry of Health and Mass Media",
+      "headline": {
+        "en": "Recruitment (Limited) To The Post of Nutritionist In Grade II Belonging To The Field / Office Based Officer Segment - 02 Service Category (M N 05 - 2006 A) - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-13",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(13.11.2026)%20-%20Press%20(E)_1795605021.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.13%20Part%20I-II%20A%20(S)%20Press_1796023515.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2013.11.2026%20NEW%20B%2082848_1796125509.pdf"
+      },
+      "data": {
+        "week": "2026-11-13",
+        "section": "vacancies",
+        "page": 12,
+        "number": "2515",
+        "closes": "2026-12-14"
+      },
+      "alert": false
+    },
+    {
       "id": "weekly-2515-e38dd29c",
       "source": "weekly",
       "topic": "jobs",
@@ -3219,7 +3411,7 @@
         "section": "vacancies",
         "page": 6,
         "number": "2515",
-        "closes": "2026-12-14"
+        "closes": "2026-12-09"
       },
       "alert": false
     },
@@ -3245,6 +3437,33 @@
         "week": "2026-11-13",
         "section": "exams",
         "page": 93,
+        "number": "2515",
+        "closes": "2026-12-14"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2515-88ad5b32",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Sri Lanka Railway Department",
+      "headline": {
+        "en": "Open Competitive Examination for Recruitment to the Training Grade of Draughtsman (Civil / Signaling / Mechanical) In The Supervisory Management Assistant - Technical Service Category of The Sri Lanka Railway Department - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-13",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(13.11.2026)%20-%20Press%20(E)_1795605021.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.13%20Part%20I-II%20A%20(S)%20Press_1796023515.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2013.11.2026%20NEW%20B%2082848_1796125509.pdf"
+      },
+      "data": {
+        "week": "2026-11-13",
+        "section": "exams",
+        "page": 27,
         "number": "2515",
         "closes": "2026-12-14"
       },
@@ -3477,25 +3696,6 @@
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE THUNUKKAI PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
       },
-      "alert": true
-    },
-    {
-      "id": "jobs-psc-1794477003",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Recruitment to the Post of Superintendent of Excise (Executive Service) in Department of Excise - Merit Stream - 2026",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-11-12",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1794477003-Web-update---English---pdf.pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
       "alert": true
     },
     {
@@ -3769,25 +3969,6 @@
       "alert": true
     },
     {
-      "id": "jobs-psc-1794291621",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Recruitment to the Post of Legal Officer at Ministry of Public Administration (Provincial Councial & Local Government Division) - 2025(Open Basis)",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-11-10",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1794291621-Legal-Officer-Pubad-English-.pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
-      "alert": true
-    },
-    {
       "id": "gazette-2514-23",
       "source": "gazettes",
       "topic": "gazettes",
@@ -3864,18 +4045,17 @@
         "week": "2026-11-06",
         "section": "exams",
         "page": 20,
-        "number": "2514",
-        "closes": "2026-12-07"
+        "number": "2514"
       },
       "alert": false
     },
     {
-      "id": "weekly-2514-9e47cfac",
+      "id": "weekly-2514-b3ac2efb",
       "source": "weekly",
       "topic": "jobs",
-      "issuer": null,
+      "issuer": "Valuation Department",
       "headline": {
-        "en": "Recruitment for the Post of Lecturer - Grade II of the Sri Lanka Planetarium",
+        "en": "Recruitment to the Post of Legal Officer (Grade III of Executive Officer Category) - 2026",
         "ta": null
       },
       "keyNumbers": [],
@@ -3890,8 +4070,9 @@
       "data": {
         "week": "2026-11-06",
         "section": "vacancies",
-        "page": 10,
-        "number": "2514"
+        "page": 12,
+        "number": "2514",
+        "closes": "2026-12-04"
       },
       "alert": false
     },
@@ -3917,7 +4098,8 @@
         "week": "2026-11-06",
         "section": "exams",
         "page": 35,
-        "number": "2514"
+        "number": "2514",
+        "closes": "2026-12-07"
       },
       "alert": false
     },
@@ -3999,6 +4181,33 @@
         "page": 31,
         "number": "2514",
         "closes": "2026-12-01"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2514-0b512ec3",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": "Ministry of Rural Development, Social Security and Community Empowerment",
+      "headline": {
+        "en": "Department of Social Services Vocational Instructor (Grade III)",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-06",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(06.11.2026)%20-%20Press%20(E)_1794997061.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.06%20Part%20I-II%20A%20(S)%20press_1794896741.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%202026.11.06%20%20B%2082845_1795090072.pdf"
+      },
+      "data": {
+        "week": "2026-11-06",
+        "section": "vacancies",
+        "page": 4,
+        "number": "2514",
+        "closes": "2026-11-30"
       },
       "alert": false
     },
@@ -4193,25 +4402,6 @@
         ],
         "title": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131"
       },
-      "alert": true
-    },
-    {
-      "id": "jobs-psc-1793614382",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Internal Recruitment of Post of the Assistant Superintendent of Prison (Disciplinary) - Appointment Date:2026.11.02",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-11-02",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1793614382-Web-Publishing---Eng.pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
       "alert": true
     },
     {
@@ -4439,38 +4629,12 @@
       "alert": false
     },
     {
-      "id": "weekly-2513-f90c6712",
-      "source": "weekly",
-      "topic": "exams",
-      "issuer": null,
-      "headline": {
-        "en": "Refrigeration and Air Conditioning Sector - Full Time Courses",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-30",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(30.10.2026)%20_%20Press%20(E)_1794546779.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.30%20Part%20I-II%20A%20(S)%20press_1793965300.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2030.10.2026%20PRESS_1794048868.pdf"
-      },
-      "data": {
-        "week": "2026-10-30",
-        "section": "exams",
-        "page": 93,
-        "number": "2513"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2513-f2108a0c",
+      "id": "weekly-2513-a7323cda",
       "source": "weekly",
       "topic": "jobs",
       "issuer": "Ministry of Education, Higher Education and Vocational Education",
       "headline": {
-        "en": "Department of Technical Education and Training",
+        "en": "Registration of External Resource Persons as Visiting Instructors for Academic Year 2027",
         "ta": null
       },
       "keyNumbers": [],
@@ -4488,85 +4652,6 @@
         "page": 30,
         "number": "2513",
         "closes": "2026-12-07"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2513-f1accec9",
-      "source": "weekly",
-      "topic": "jobs",
-      "issuer": null,
-      "headline": {
-        "en": "Recruitment for vacancies in the Office Employees' Service",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-30",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(30.10.2026)%20_%20Press%20(E)_1794546779.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.30%20Part%20I-II%20A%20(S)%20press_1793965300.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2030.10.2026%20PRESS_1794048868.pdf"
-      },
-      "data": {
-        "week": "2026-10-30",
-        "section": "vacancies",
-        "page": 11,
-        "number": "2513",
-        "closes": "2026-11-20"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2513-d18df5ae",
-      "source": "weekly",
-      "topic": "exams",
-      "issuer": null,
-      "headline": {
-        "en": "Food Technology Sector - Full time Courses",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-30",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(30.10.2026)%20_%20Press%20(E)_1794546779.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.30%20Part%20I-II%20A%20(S)%20press_1793965300.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2030.10.2026%20PRESS_1794048868.pdf"
-      },
-      "data": {
-        "week": "2026-10-30",
-        "section": "exams",
-        "page": 101,
-        "number": "2513"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2513-c20fbf5b",
-      "source": "weekly",
-      "topic": "exams",
-      "issuer": null,
-      "headline": {
-        "en": "Agriculture Plantation and Livestock Sector-Part Time Courses",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-30",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(30.10.2026)%20_%20Press%20(E)_1794546779.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.30%20Part%20I-II%20A%20(S)%20press_1793965300.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2030.10.2026%20PRESS_1794048868.pdf"
-      },
-      "data": {
-        "week": "2026-10-30",
-        "section": "exams",
-        "page": 95,
-        "number": "2513"
       },
       "alert": false
     },
@@ -4598,6 +4683,33 @@
       "alert": false
     },
     {
+      "id": "weekly-2513-82511ea9",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": "Parliament of Sri Lanka",
+      "headline": {
+        "en": "Vacancies",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-10-30",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(30.10.2026)%20_%20Press%20(E)_1794546779.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.30%20Part%20I-II%20A%20(S)%20press_1793965300.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2030.10.2026%20PRESS_1794048868.pdf"
+      },
+      "data": {
+        "week": "2026-10-30",
+        "section": "vacancies",
+        "page": 14,
+        "number": "2513",
+        "closes": "2026-11-16"
+      },
+      "alert": false
+    },
+    {
       "id": "weekly-2513-69d40a72",
       "source": "weekly",
       "topic": "jobs",
@@ -4625,12 +4737,12 @@
       "alert": false
     },
     {
-      "id": "weekly-2513-6088f8ae",
+      "id": "weekly-2513-533590d2",
       "source": "weekly",
-      "topic": "jobs",
-      "issuer": "Department of the Registrar General",
+      "topic": "exams",
+      "issuer": "Department of Technical Education and Training",
       "headline": {
-        "en": "Recruitment To Posts In Grade III Of The Office Employees' Service of The Combined Service",
+        "en": "Admission of Students to Courses Conducted at Colleges of Technology/ Technical Colleges - 2027",
         "ta": null
       },
       "keyNumbers": [],
@@ -4644,10 +4756,10 @@
       },
       "data": {
         "week": "2026-10-30",
-        "section": "vacancies",
-        "page": 11,
+        "section": "exams",
+        "page": 34,
         "number": "2513",
-        "closes": "2026-11-20"
+        "closes": "2026-12-04"
       },
       "alert": false
     },
@@ -4674,33 +4786,7 @@
         "section": "vacancies",
         "page": 21,
         "number": "2513",
-        "closes": "2026-12-07"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2513-3f6e0fd1",
-      "source": "weekly",
-      "topic": "exams",
-      "issuer": null,
-      "headline": {
-        "en": "Details of courses to be conducted in Colleges of Technology/ Technical Colleges NVQ Level 3/4 courses in the Academic Year 2027",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-30",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(30.10.2026)%20_%20Press%20(E)_1794546779.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.30%20Part%20I-II%20A%20(S)%20press_1793965300.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2030.10.2026%20PRESS_1794048868.pdf"
-      },
-      "data": {
-        "week": "2026-10-30",
-        "section": "exams",
-        "page": 41,
-        "number": "2513"
+        "closes": "2026-11-08"
       },
       "alert": false
     },
@@ -5123,7 +5209,7 @@
         "section": "exams",
         "page": 21,
         "number": "2512",
-        "closes": "2026-11-20"
+        "closes": "2026-11-25"
       },
       "alert": false
     },
@@ -5151,58 +5237,6 @@
         "page": 16,
         "number": "2512",
         "closes": "2026-11-06"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2512-51aeb33e",
-      "source": "weekly",
-      "topic": "jobs",
-      "issuer": null,
-      "headline": {
-        "en": "Applications for the Post of Medical Officer (Primary Grade) in the Sri Lanka Ayurvedic Medical Service - 2026",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-23",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(23.10.2026)%20-%20Press%20(E)_1793687259.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.23%20Part%20I-II%20A%20(S)%20press_1793965272.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2023.10.2026%20press_1794643048.pdf"
-      },
-      "data": {
-        "week": "2026-10-23",
-        "section": "vacancies",
-        "page": 19,
-        "number": "2512"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2512-510770c6",
-      "source": "weekly",
-      "topic": "jobs",
-      "issuer": "Ministry of Justice and National Integration",
-      "headline": {
-        "en": "For the Post of Labour Tribunal Assistant Secretary",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-23",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(23.10.2026)%20-%20Press%20(E)_1793687259.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.23%20Part%20I-II%20A%20(S)%20press_1793965272.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2023.10.2026%20press_1794643048.pdf"
-      },
-      "data": {
-        "week": "2026-10-23",
-        "section": "vacancies",
-        "page": 5,
-        "number": "2512"
       },
       "alert": false
     },
@@ -5463,25 +5497,6 @@
         ],
         "title": "L. D.-B 3/2006 (II) FINANCIAL TRANSACTIONS REPORTING ACT, No. 6 OF 2006"
       },
-      "alert": true
-    },
-    {
-      "id": "jobs-psc-1792579132",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Recruitment to Sri Lanka Teacher Educators Service Grade III (Open Basis) 2019/2020",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-10-21",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1792579132-slte-serGIIIo.pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
       "alert": true
     },
     {
@@ -6240,6 +6255,216 @@
           "ta"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MANMUNAI PATTU PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2510-70",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE KORALAI PATTU WEST PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
+        "ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் கோறளைப்பற்று மேற்கு பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
+      },
+      "keyNumbers": [],
+      "published": "2026-10-15",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208077%20(E)%20%20IV%20(B)%20Filling%20of%20a%20Vacancy%2066A(1)%20(b)_1792988879.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208077%20-%20Filling%20Vacancy%20-%20IV-B%20-%20(S)%2066A(1)(b)_1792988871.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208077%20(T)_1792666360.pdf"
+      },
+      "data": {
+        "number": "2510/70",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE KORALAI PATTU WEST PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2510-69",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "Election Commission - Filling of a Vacancy - Seethawaka P.S",
+        "ta": "(262 ஆம் அத்தியாயமான) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் சீதாவக்க பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
+      },
+      "keyNumbers": [],
+      "published": "2026-10-15",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208076%20(E)_1792743512.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208076%20(S)_1792743500.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208076%20(T)_1793088968.pdf"
+      },
+      "data": {
+        "number": "2510/69",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE SEETHAWAKA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2510-61",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Elections Commission",
+      "headline": {
+        "en": "Elections Commission - Filling of a vacancy - Udunuwara p.s",
+        "ta": "(262 ஆம் அத்தியாயமான) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் உடுநுவர பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
+      },
+      "keyNumbers": [],
+      "published": "2026-10-14",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208074%20(E)_1792577209.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208074%20(S)_1792577601.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208074%20(T)%20IV(B)%20%2066%C3%A0%C2%AE%C2%85(1)%20%C3%A0%C2%AE%C2%86%20262%20Filling%20a%20vacancy_1792234925.pdf"
+      },
+      "data": {
+        "number": "2510/61",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE UDUNUWARA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2510-60",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Elections Commission",
+      "headline": {
+        "en": "Elections Commission - Filling of a vacancy - Madurawela p.s",
+        "ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் மதுராவல பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
+      },
+      "keyNumbers": [],
+      "published": "2026-10-14",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208073%20(E)_1793252525.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208073%20%20(S)_1793252513.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208073%20(T)_1793272103.pdf"
+      },
+      "data": {
+        "number": "2510/60",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MADURAWALA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2510-45",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Department of Labour",
+      "headline": {
+        "en": "SPECIAL ALLOWANCE PAYBLE TO WORKERS IN THE COCOA, CARDAMOM AND PEPPER GROWING AND MANUFACTURING TRADE",
+        "ta": "கொக்கோ, ஏலம், மிளகு பயிரிடுதலுக்கும் உற்பத்திக்குமான தொழிலின் வேலையாட்களுக்கு செலுத்தத்தக்க விசேட படி"
+      },
+      "keyNumbers": [],
+      "published": "2026-10-13",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48280(E)%20%5BI%20-%20I%5D_1792652962.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48280%20%5BS%5D%20%5B1-1%5D_1792652945.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48280%20(T)%20I-I_1795691364.pdf"
+      },
+      "data": {
+        "number": "2510/45",
+        "group": "labour",
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "SPECIAL ALLOWANCE PAYBLE TO WORKERS IN THE COCOA, CARDAMOM AND PEPPER GROWING AND MANUFACTURING TRADE"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2510-44",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE GALIGAMUWA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
+        "ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் கலிகமுவ பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
+      },
+      "keyNumbers": [],
+      "published": "2026-10-13",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208070%20(E)_1792575343.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208070%20(S)_1792575356.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208070%20(T)_1792146463.pdf"
+      },
+      "data": {
+        "number": "2510/44",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE GALIGAMUWA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2510-43",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MANNAR URBAN COUNCIL UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
+        "ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் மன்னார் நகர சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
+      },
+      "keyNumbers": [],
+      "published": "2026-10-13",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208069%20(E)_1792666222.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208069%20(S)_1792666214.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208069%20(T)_1792146427.pdf"
+      },
+      "data": {
+        "number": "2510/43",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MANNAR URBAN COUNCIL UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
       },
       "alert": true
     }

@@ -1,10 +1,10 @@
 {
-  "id": "weekly-2513-f1accec9",
+  "id": "weekly-2513-a7323cda",
   "source": "weekly",
   "topic": "jobs",
-  "issuer": null,
+  "issuer": "Ministry of Education, Higher Education and Vocational Education",
   "headline": {
-    "en": "Recruitment for vacancies in the Office Employees' Service",
+    "en": "Registration of External Resource Persons as Visiting Instructors for Academic Year 2027",
     "ta": null
   },
   "keyNumbers": [],
@@ -19,9 +19,9 @@
   "data": {
     "week": "2026-10-30",
     "section": "vacancies",
-    "page": 11,
+    "page": 30,
     "number": "2513",
-    "closes": "2026-11-20"
+    "closes": "2026-12-07"
   },
   "alert": false
 }

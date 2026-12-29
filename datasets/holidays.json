@@ -174,7 +174,7 @@
     {
       "date": "2027-03-10",
       "name": "Eid al-Fitr",
-      "tentative": true
+      "tentative": false
     },
     {
       "date": "2027-03-22",
@@ -209,11 +209,16 @@
     {
       "date": "2027-05-17",
       "name": "Eid al-Adha",
-      "tentative": true
+      "tentative": false
     },
     {
       "date": "2027-05-19",
       "name": "Vesak Full Moon Poya Day",
+      "tentative": false
+    },
+    {
+      "date": "2027-05-20",
+      "name": "Day after Vesak Full Moon Poya Day",
       "tentative": false
     },
     {
@@ -229,7 +234,7 @@
     {
       "date": "2027-08-15",
       "name": "Milad-Un-Nabi",
-      "tentative": true
+      "tentative": false
     },
     {
       "date": "2027-08-16",

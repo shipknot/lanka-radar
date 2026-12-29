@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "gazettes": [
+    {
+      "week": "2026-12-25",
+      "links": {
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.24%20Part%20I-II%20A%20(S)%20tem._1798529599.pdf"
+      }
+    },
+    {
+      "week": "2026-12-18",
+      "links": {
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(18.12.2026)%20-%20Press%20(E)_1798529873.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.18%20Part%20I-II%20A%20(S)%20Gazettes%20------------_1797936566.pdf"
+      }
+    },
+    {
+      "week": "2026-12-11",
+      "links": {
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.11%20Part%20I-II%20A%20(S)%20press_1797576075.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%202026.12.11%20PRESS_1798092245.pdf"
+      }
+    },
+    {
+      "week": "2026-12-04",
+      "links": {
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(04.12.2026)%20-%20Press_1796816854.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.04%20Part%20I-II%20A%20(S)%20press_1797569541.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.04%20%20I-II%20A%20(T)%20B%2082854_1797406931.pdf"
+      }
+    },
+    {
+      "week": "2026-11-27",
+      "links": {
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(27.11.2026)%20-%20Press%20(E)_1796377539.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.27%20Part%20I-II%20A%20(S)%20press_1797576006.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.27%20%20I-II%20A%20(T)%20B%2082852_1796993591.pdf"
+      }
+    },
+    {
+      "week": "2026-11-20",
+      "links": {
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(20.11.2026)%20-%20Press_1796125562.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20Part%20I-II%20A%20(S)%20press_1796023551.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20%20I-II%20A%20(T)%20B%2082850_1796899956.pdf"
+      }
+    },
+    {
+      "week": "2026-11-13",
+      "links": {
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(13.11.2026)%20-%20Press%20(E)_1795605021.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.13%20Part%20I-II%20A%20(S)%20Press_1796023515.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2013.11.2026%20NEW%20B%2082848_1796125509.pdf"
+      }
+    },
+    {
+      "week": "2026-11-06",
+      "links": {
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(06.11.2026)%20-%20Press%20(E)_1794997061.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.06%20Part%20I-II%20A%20(S)%20press_1794896741.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%202026.11.06%20%20B%2082845_1795090072.pdf"
+      }
+    },
+    {
+      "week": "2026-10-30",
+      "links": {
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(30.10.2026)%20_%20Press%20(E)_1794546779.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.30%20Part%20I-II%20A%20(S)%20press_1793965300.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2030.10.2026%20PRESS_1794048868.pdf"
+      }
+    },
+    {
+      "week": "2026-10-23",
+      "links": {
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(23.10.2026)%20-%20Press%20(E)_1793687259.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.23%20Part%20I-II%20A%20(S)%20press_1793965272.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2023.10.2026%20press_1794643048.pdf"
+      }
+    }
+  ]
+}

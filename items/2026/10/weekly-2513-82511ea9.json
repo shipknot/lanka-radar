@@ -1,10 +1,10 @@
 {
-  "id": "weekly-2513-f2108a0c",
+  "id": "weekly-2513-82511ea9",
   "source": "weekly",
   "topic": "jobs",
-  "issuer": "Ministry of Education, Higher Education and Vocational Education",
+  "issuer": "Parliament of Sri Lanka",
   "headline": {
-    "en": "Department of Technical Education and Training",
+    "en": "Vacancies",
     "ta": null
   },
   "keyNumbers": [],
@@ -19,9 +19,9 @@
   "data": {
     "week": "2026-10-30",
     "section": "vacancies",
-    "page": 30,
+    "page": 14,
     "number": "2513",
-    "closes": "2026-12-07"
+    "closes": "2026-11-16"
   },
   "alert": false
 }

@@ -1,10 +1,10 @@
 {
-  "id": "weekly-2514-9e47cfac",
+  "id": "weekly-2514-b3ac2efb",
   "source": "weekly",
   "topic": "jobs",
-  "issuer": null,
+  "issuer": "Valuation Department",
   "headline": {
-    "en": "Recruitment for the Post of Lecturer - Grade II of the Sri Lanka Planetarium",
+    "en": "Recruitment to the Post of Legal Officer (Grade III of Executive Officer Category) - 2026",
     "ta": null
   },
   "keyNumbers": [],
@@ -19,8 +19,9 @@
   "data": {
     "week": "2026-11-06",
     "section": "vacancies",
-    "page": 10,
-    "number": "2514"
+    "page": 12,
+    "number": "2514",
+    "closes": "2026-12-04"
   },
   "alert": false
 }

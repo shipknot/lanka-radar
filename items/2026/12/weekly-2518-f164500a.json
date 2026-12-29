@@ -20,7 +20,8 @@
     "week": "2026-12-04",
     "section": "exams",
     "page": 30,
-    "number": "2518"
+    "number": "2518",
+    "closes": "2027-01-04"
   },
   "alert": false
 }

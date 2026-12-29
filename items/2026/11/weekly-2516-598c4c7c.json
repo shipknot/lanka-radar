@@ -1,0 +1,27 @@
+{
+  "id": "weekly-2516-598c4c7c",
+  "source": "weekly",
+  "topic": "jobs",
+  "issuer": "Public Service Commission",
+  "headline": {
+    "en": "Recruitment of the Post of Assistant Legal Draftsman on a Contract Basis in the Legal Draftsman's Department - 2026",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-11-20",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(20.11.2026)%20-%20Press_1796125562.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20Part%20I-II%20A%20(S)%20press_1796023551.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20%20I-II%20A%20(T)%20B%2082850_1796899956.pdf"
+  },
+  "data": {
+    "week": "2026-11-20",
+    "section": "vacancies",
+    "page": 15,
+    "number": "2516",
+    "closes": "2026-12-21"
+  },
+  "alert": false
+}

@@ -1,0 +1,27 @@
+{
+  "id": "weekly-2518-e27a231e",
+  "source": "weekly",
+  "topic": "exams",
+  "issuer": "Department of Government Factory",
+  "headline": {
+    "en": "Open Competitive Examination for Recruitment to Posts in the Supervisory Management Assistant - Technological Services Category of the Department of Government Factory - 2026",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-12-04",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(04.12.2026)%20-%20Press_1796816854.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.04%20Part%20I-II%20A%20(S)%20press_1797569541.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.04%20%20I-II%20A%20(T)%20B%2082854_1797406931.pdf"
+  },
+  "data": {
+    "week": "2026-12-04",
+    "section": "exams",
+    "page": 18,
+    "number": "2518",
+    "closes": "2027-01-01"
+  },
+  "alert": false
+}

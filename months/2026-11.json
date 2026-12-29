@@ -121,7 +121,8 @@
         "week": "2026-11-27",
         "section": "exams",
         "page": 11,
-        "number": "2517"
+        "number": "2517",
+        "closes": "2026-12-17"
       },
       "alert": false
     },
@@ -149,32 +150,6 @@
         "page": 6,
         "number": "2517",
         "closes": "2026-12-18"
-      },
-      "alert": false
-    },
-    {
-      "id": "weekly-2517-7b8675d3",
-      "source": "weekly",
-      "topic": "jobs",
-      "issuer": null,
-      "headline": {
-        "en": "Recruitment to the Post of Bungalow Keeper in the Primary Semi Skilled Service Category of the Inland Revenue Department on Contract Basis",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-11-27",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(27.11.2026)%20-%20Press%20(E)_1796377539.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.27%20Part%20I-II%20A%20(S)%20press_1797576006.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.27%20%20I-II%20A%20(T)%20B%2082852_1796993591.pdf"
-      },
-      "data": {
-        "week": "2026-11-27",
-        "section": "vacancies",
-        "page": 9,
-        "number": "2517"
       },
       "alert": false
     },
@@ -227,7 +202,8 @@
         "week": "2026-11-27",
         "section": "exams",
         "page": 16,
-        "number": "2517"
+        "number": "2517",
+        "closes": "2026-12-17"
       },
       "alert": false
     },
@@ -456,12 +432,12 @@
       "alert": false
     },
     {
-      "id": "weekly-2516-d1986043",
+      "id": "weekly-2516-a2003b7f",
       "source": "weekly",
-      "topic": "jobs",
-      "issuer": null,
+      "topic": "exams",
+      "issuer": "Ministry of Foreign Affairs, Foreign Employment and Tourism",
       "headline": {
-        "en": "Recruitment on open basis to the Post of Hydrological Survey Labourer (III) in Primary Level Semi- skilled Service Category in the Irrigation Department - 2026",
+        "en": "Limited Competitive Examination for Fillng of Vacancies in the Home Based Personal Assistants' Posts in Sri Lanka Missions/Posts Abroad - 2026",
         "ta": null
       },
       "keyNumbers": [],
@@ -475,10 +451,10 @@
       },
       "data": {
         "week": "2026-11-20",
-        "section": "vacancies",
-        "page": 12,
+        "section": "exams",
+        "page": 33,
         "number": "2516",
-        "closes": "2026-12-21"
+        "closes": "2026-12-22"
       },
       "alert": false
     },
@@ -504,7 +480,35 @@
         "week": "2026-11-20",
         "section": "exams",
         "page": 21,
-        "number": "2516"
+        "number": "2516",
+        "closes": "2026-12-04"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2516-598c4c7c",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": "Public Service Commission",
+      "headline": {
+        "en": "Recruitment of the Post of Assistant Legal Draftsman on a Contract Basis in the Legal Draftsman's Department - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-20",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(20.11.2026)%20-%20Press_1796125562.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20Part%20I-II%20A%20(S)%20press_1796023551.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.20%20%20I-II%20A%20(T)%20B%2082850_1796899956.pdf"
+      },
+      "data": {
+        "week": "2026-11-20",
+        "section": "vacancies",
+        "page": 15,
+        "number": "2516",
+        "closes": "2026-12-21"
       },
       "alert": false
     },
@@ -767,25 +771,6 @@
         ],
         "title": "CENTRAL BANK OF SRI LANKA ACT, No. 16 OF 2023"
       },
-      "alert": true
-    },
-    {
-      "id": "jobs-psc-1795080610",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Recruitment to the Post of Assistant Registrar General (Registrar Service Class I Grade III) in Department of Registrar General's - Merit Stream -2026",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-11-19",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1795080610-Web-update---Excise---Eng..pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
       "alert": true
     },
     {
@@ -1253,63 +1238,6 @@
       "alert": true
     },
     {
-      "id": "jobs-psc-1794821669",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Recruitment to the Grade III Posts of Sri Lanka Scientific Service - 2025 (Open)",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-11-16",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1794821669-2026.12.01.pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
-      "alert": true
-    },
-    {
-      "id": "jobs-psc-1794802966",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Recruitment to the Post of Legal Officer Grade III Department of Public Trustee",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-11-16",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1794802966-PUBLIC-TRUSTEE-ENGLISH.pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
-      "alert": true
-    },
-    {
-      "id": "jobs-psc-1794799905",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Recruitment to the Post of Assistant Secretary (Legal) Grade III in the Executive Service Category in the Ministry of Justice & National Integration - 2026",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-11-16",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1794799905-as-legal-english.pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
-      "alert": true
-    },
-    {
       "id": "gazette-2515-06",
       "source": "gazettes",
       "topic": "gazettes",
@@ -1755,6 +1683,60 @@
       "alert": false
     },
     {
+      "id": "weekly-2515-ed71046c",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Commission to Investigate Allegations of Bribery or Corruption",
+      "headline": {
+        "en": "Open Recruitment To The Post of Assistant Director (Maintenance) - Grade II - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-13",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(13.11.2026)%20-%20Press%20(E)_1795605021.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.13%20Part%20I-II%20A%20(S)%20Press_1796023515.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2013.11.2026%20NEW%20B%2082848_1796125509.pdf"
+      },
+      "data": {
+        "week": "2026-11-13",
+        "section": "exams",
+        "page": 40,
+        "number": "2515",
+        "closes": "2026-12-14"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2515-e827d08a",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": "Ministry of Health and Mass Media",
+      "headline": {
+        "en": "Recruitment (Limited) To The Post of Nutritionist In Grade II Belonging To The Field / Office Based Officer Segment - 02 Service Category (M N 05 - 2006 A) - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-13",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(13.11.2026)%20-%20Press%20(E)_1795605021.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.13%20Part%20I-II%20A%20(S)%20Press_1796023515.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2013.11.2026%20NEW%20B%2082848_1796125509.pdf"
+      },
+      "data": {
+        "week": "2026-11-13",
+        "section": "vacancies",
+        "page": 12,
+        "number": "2515",
+        "closes": "2026-12-14"
+      },
+      "alert": false
+    },
+    {
       "id": "weekly-2515-e38dd29c",
       "source": "weekly",
       "topic": "jobs",
@@ -1885,7 +1867,7 @@
         "section": "vacancies",
         "page": 6,
         "number": "2515",
-        "closes": "2026-12-14"
+        "closes": "2026-12-09"
       },
       "alert": false
     },
@@ -1911,6 +1893,33 @@
         "week": "2026-11-13",
         "section": "exams",
         "page": 93,
+        "number": "2515",
+        "closes": "2026-12-14"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2515-88ad5b32",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Sri Lanka Railway Department",
+      "headline": {
+        "en": "Open Competitive Examination for Recruitment to the Training Grade of Draughtsman (Civil / Signaling / Mechanical) In The Supervisory Management Assistant - Technical Service Category of The Sri Lanka Railway Department - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-13",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(13.11.2026)%20-%20Press%20(E)_1795605021.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.13%20Part%20I-II%20A%20(S)%20Press_1796023515.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2013.11.2026%20NEW%20B%2082848_1796125509.pdf"
+      },
+      "data": {
+        "week": "2026-11-13",
+        "section": "exams",
+        "page": 27,
         "number": "2515",
         "closes": "2026-12-14"
       },
@@ -2143,25 +2152,6 @@
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE THUNUKKAI PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
       },
-      "alert": true
-    },
-    {
-      "id": "jobs-psc-1794477003",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Recruitment to the Post of Superintendent of Excise (Executive Service) in Department of Excise - Merit Stream - 2026",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-11-12",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1794477003-Web-update---English---pdf.pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
       "alert": true
     },
     {
@@ -2435,25 +2425,6 @@
       "alert": true
     },
     {
-      "id": "jobs-psc-1794291621",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Recruitment to the Post of Legal Officer at Ministry of Public Administration (Provincial Councial & Local Government Division) - 2025(Open Basis)",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-11-10",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1794291621-Legal-Officer-Pubad-English-.pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
-      "alert": true
-    },
-    {
       "id": "gazette-2514-23",
       "source": "gazettes",
       "topic": "gazettes",
@@ -2530,18 +2501,17 @@
         "week": "2026-11-06",
         "section": "exams",
         "page": 20,
-        "number": "2514",
-        "closes": "2026-12-07"
+        "number": "2514"
       },
       "alert": false
     },
     {
-      "id": "weekly-2514-9e47cfac",
+      "id": "weekly-2514-b3ac2efb",
       "source": "weekly",
       "topic": "jobs",
-      "issuer": null,
+      "issuer": "Valuation Department",
       "headline": {
-        "en": "Recruitment for the Post of Lecturer - Grade II of the Sri Lanka Planetarium",
+        "en": "Recruitment to the Post of Legal Officer (Grade III of Executive Officer Category) - 2026",
         "ta": null
       },
       "keyNumbers": [],
@@ -2556,8 +2526,9 @@
       "data": {
         "week": "2026-11-06",
         "section": "vacancies",
-        "page": 10,
-        "number": "2514"
+        "page": 12,
+        "number": "2514",
+        "closes": "2026-12-04"
       },
       "alert": false
     },
@@ -2583,7 +2554,8 @@
         "week": "2026-11-06",
         "section": "exams",
         "page": 35,
-        "number": "2514"
+        "number": "2514",
+        "closes": "2026-12-07"
       },
       "alert": false
     },
@@ -2665,6 +2637,33 @@
         "page": 31,
         "number": "2514",
         "closes": "2026-12-01"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2514-0b512ec3",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": "Ministry of Rural Development, Social Security and Community Empowerment",
+      "headline": {
+        "en": "Department of Social Services Vocational Instructor (Grade III)",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-11-06",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(06.11.2026)%20-%20Press%20(E)_1794997061.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.11.06%20Part%20I-II%20A%20(S)%20press_1794896741.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%202026.11.06%20%20B%2082845_1795090072.pdf"
+      },
+      "data": {
+        "week": "2026-11-06",
+        "section": "vacancies",
+        "page": 4,
+        "number": "2514",
+        "closes": "2026-11-30"
       },
       "alert": false
     },
@@ -2859,25 +2858,6 @@
         ],
         "title": "THE INDUSTRIAL DISPUTES ACT, CHAPTER 131"
       },
-      "alert": true
-    },
-    {
-      "id": "jobs-psc-1793614382",
-      "source": "jobs",
-      "topic": "jobs",
-      "issuer": "Public Service Commission",
-      "headline": {
-        "en": "Internal Recruitment of Post of the Assistant Superintendent of Prison (Disciplinary) - Appointment Date:2026.11.02",
-        "ta": null
-      },
-      "keyNumbers": [],
-      "published": "2026-11-02",
-      "effective": null,
-      "links": {
-        "pdf_en": "https://psc.gov.lk/images/latest_document/psc_announcements/2026/1793614382-Web-Publishing---Eng.pdf",
-        "page": "https://psc.gov.lk/index.php?lang=en"
-      },
-      "data": {},
       "alert": true
     },
     {

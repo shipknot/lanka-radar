@@ -489,7 +489,7 @@
     },
     "2026-10-23": {
       "file": "gazette-content/I-II(A) - (23.10.2026) - Press (E)_1793687259.pdf",
-      "reader": 1,
+      "reader": 2,
       "number": "2512",
       "notices": [
         {
@@ -498,12 +498,6 @@
           "page": 4,
           "issuer": "Ministry of Jus Tice and National Integration",
           "closes": "2026-11-23"
-        },
-        {
-          "section": "vacancies",
-          "title": "For the Post of Labour Tribunal Assistant Secretary",
-          "page": 5,
-          "issuer": "Ministry of Justice and National Integration"
         },
         {
           "section": "vacancies",
@@ -527,15 +521,10 @@
           "closes": "2026-11-16"
         },
         {
-          "section": "vacancies",
-          "title": "Applications for the Post of Medical Officer (Primary Grade) in the Sri Lanka Ayurvedic Medical Service - 2026",
-          "page": 19
-        },
-        {
           "section": "exams",
           "title": "Limited Competitive Examination for the Recruitment to Posts of Grade III in Sri Lanka Technological Service in the Irrigation Department - 2026",
           "page": 21,
-          "closes": "2026-11-20"
+          "closes": "2026-11-25"
         },
         {
           "section": "exams",
@@ -547,18 +536,16 @@
       ],
       "items": [
         "weekly-2512-f0011d39",
-        "weekly-2512-510770c6",
         "weekly-2512-d0de3f8a",
         "weekly-2512-84148196",
         "weekly-2512-8a7fe027",
-        "weekly-2512-51aeb33e",
         "weekly-2512-84dce94b",
         "weekly-2512-3e3a52cb"
       ]
     },
     "2026-10-30": {
       "file": "gazette-content/I-II(A) - (30.10.2026) _ Press (E)_1794546779.pdf",
-      "reader": 1,
+      "reader": 2,
       "number": "2513",
       "notices": [
         {
@@ -577,50 +564,31 @@
         },
         {
           "section": "vacancies",
-          "title": "Recruitment for vacancies in the Office Employees' Service",
-          "page": 11,
-          "closes": "2026-11-20"
-        },
-        {
-          "section": "vacancies",
-          "title": "Recruitment To Posts In Grade III Of The Office Employees' Service of The Combined Service",
-          "page": 11,
-          "issuer": "Department of the Registrar General",
-          "closes": "2026-11-20"
+          "title": "Vacancies",
+          "page": 14,
+          "issuer": "Parliament of Sri Lanka",
+          "closes": "2026-11-16"
         },
         {
           "section": "vacancies",
           "title": "Notification on Recruitment of Dental Surgeons to Grade II of the Ministry of Health and Mass",
           "page": 21,
           "issuer": "Health Service Committee of the Public Service Commission",
-          "closes": "2026-12-07"
+          "closes": "2026-11-08"
         },
         {
           "section": "vacancies",
-          "title": "Department of Technical Education and Training",
+          "title": "Registration of External Resource Persons as Visiting Instructors for Academic Year 2027",
           "page": 30,
           "issuer": "Ministry of Education, Higher Education and Vocational Education",
           "closes": "2026-12-07"
         },
         {
           "section": "exams",
-          "title": "Details of courses to be conducted in Colleges of Technology/ Technical Colleges NVQ Level 3/4 courses in the Academic Year 2027",
-          "page": 41
-        },
-        {
-          "section": "exams",
-          "title": "Refrigeration and Air Conditioning Sector - Full Time Courses",
-          "page": 93
-        },
-        {
-          "section": "exams",
-          "title": "Agriculture Plantation and Livestock Sector-Part Time Courses",
-          "page": 95
-        },
-        {
-          "section": "exams",
-          "title": "Food Technology Sector - Full time Courses",
-          "page": 101
+          "title": "Admission of Students to Courses Conducted at Colleges of Technology/ Technical Colleges - 2027",
+          "page": 34,
+          "issuer": "Department of Technical Education and Training",
+          "closes": "2026-12-04"
         },
         {
           "section": "exams",
@@ -633,22 +601,25 @@
       "items": [
         "weekly-2513-fd3ddc9b",
         "weekly-2513-69d40a72",
-        "weekly-2513-f1accec9",
-        "weekly-2513-6088f8ae",
+        "weekly-2513-82511ea9",
         "weekly-2513-42909c4e",
-        "weekly-2513-f2108a0c",
-        "weekly-2513-3f6e0fd1",
-        "weekly-2513-f90c6712",
-        "weekly-2513-c20fbf5b",
-        "weekly-2513-d18df5ae",
+        "weekly-2513-a7323cda",
+        "weekly-2513-533590d2",
         "weekly-2513-992126d7"
       ]
     },
     "2026-11-06": {
       "file": "gazette-content/I-II(A) - (06.11.2026) - Press (E)_1794997061.pdf",
-      "reader": 1,
+      "reader": 2,
       "number": "2514",
       "notices": [
+        {
+          "section": "vacancies",
+          "title": "Department of Social Services Vocational Instructor (Grade III)",
+          "page": 4,
+          "issuer": "Ministry of Rural Development, Social Security and Community Empowerment",
+          "closes": "2026-11-30"
+        },
         {
           "section": "vacancies",
           "title": "Recruitment for the post of Lecturer (Grade II of Field/ Office-Based Officer Segment 01 Service Category) of the Sri Lanka Planetarium under the Ministry of Science and Technology on Open Basis - 2026",
@@ -658,15 +629,16 @@
         },
         {
           "section": "vacancies",
-          "title": "Recruitment for the Post of Lecturer - Grade II of the Sri Lanka Planetarium",
-          "page": 10
+          "title": "Recruitment to the Post of Legal Officer (Grade III of Executive Officer Category) - 2026",
+          "page": 12,
+          "issuer": "Valuation Department",
+          "closes": "2026-12-04"
         },
         {
           "section": "exams",
           "title": "Publishing of Vacancies for the Recruitment of the officers to the Grade III of the Sri Lanka Principals Service - 2025/2026",
           "page": 20,
-          "issuer": "Ministry of Education, Higher Education and Vocational Education",
-          "closes": "2026-12-07"
+          "issuer": "Ministry of Education, Higher Education and Vocational Education"
         },
         {
           "section": "exams",
@@ -686,12 +658,14 @@
           "section": "exams",
           "title": "Open Competitive Examination for Recruitment to the Post of Inspector of Excise in the Excise Department of Sri Lanka - 2026",
           "page": 35,
-          "issuer": "Ministry of Finance Planning and Economic Development Excise Department of Sri Lanka"
+          "issuer": "Ministry of Finance Planning and Economic Development Excise Department of Sri Lanka",
+          "closes": "2026-12-07"
         }
       ],
       "items": [
+        "weekly-2514-0b512ec3",
         "weekly-2514-875b3473",
-        "weekly-2514-9e47cfac",
+        "weekly-2514-b3ac2efb",
         "weekly-2514-eb5a0431",
         "weekly-2514-6b307408",
         "weekly-2514-17b9c42b",
@@ -700,7 +674,7 @@
     },
     "2026-11-13": {
       "file": "gazette-content/I-II(A) - (13.11.2026) - Press (E)_1795605021.pdf",
-      "reader": 1,
+      "reader": 2,
       "number": "2515",
       "notices": [
         {
@@ -722,12 +696,19 @@
           "title": "Amendment of closing date of Applications for Recruitment of Registrar of Births, Deaths and Marriages/ Additional Marriages",
           "page": 6,
           "issuer": "Registrar General's Department",
-          "closes": "2026-12-14"
+          "closes": "2026-12-09"
         },
         {
           "section": "vacancies",
           "title": "Recruitment On Open Basis to the Post of Nutritionist In Grade II of The Field/Office-Based Officer Segment 02, Service Category (MN 05-2006 A) - 2026",
           "page": 7,
+          "issuer": "Ministry of Health and Mass Media",
+          "closes": "2026-12-14"
+        },
+        {
+          "section": "vacancies",
+          "title": "Recruitment (Limited) To The Post of Nutritionist In Grade II Belonging To The Field / Office Based Officer Segment - 02 Service Category (M N 05 - 2006 A) - 2026",
+          "page": 12,
           "issuer": "Ministry of Health and Mass Media",
           "closes": "2026-12-14"
         },
@@ -740,10 +721,24 @@
         },
         {
           "section": "exams",
+          "title": "Open Competitive Examination for Recruitment to the Training Grade of Draughtsman (Civil / Signaling / Mechanical) In The Supervisory Management Assistant - Technical Service Category of The Sri Lanka Railway Department - 2026",
+          "page": 27,
+          "issuer": "Sri Lanka Railway Department",
+          "closes": "2026-12-14"
+        },
+        {
+          "section": "exams",
           "title": "Open Competitive Examination for Recruitment to Grade III of the Departmental Posts in the Primary Level Skilled Service Category (PL 03-2006-A) of the Ministry of Health and Mass Media-2026",
           "page": 33,
           "issuer": "Ministry of Health and Mass Media",
           "closes": "2026-12-13"
+        },
+        {
+          "section": "exams",
+          "title": "Open Recruitment To The Post of Assistant Director (Maintenance) - Grade II - 2026",
+          "page": 40,
+          "issuer": "Commission to Investigate Allegations of Bribery or Corruption",
+          "closes": "2026-12-14"
         },
         {
           "section": "exams",
@@ -779,8 +774,11 @@
         "weekly-2515-e38dd29c",
         "weekly-2515-afa7e26d",
         "weekly-2515-c4a21c65",
+        "weekly-2515-e827d08a",
         "weekly-2515-bfca7310",
+        "weekly-2515-88ad5b32",
         "weekly-2515-716ae18d",
+        "weekly-2515-ed71046c",
         "weekly-2515-6d7ab9b1",
         "weekly-2515-1797304a",
         "weekly-2515-f5cd1672",
@@ -789,7 +787,7 @@
     },
     "2026-11-20": {
       "file": "gazette-content/I-II(A) - (E) (20.11.2026) - Press_1796125562.pdf",
-      "reader": 1,
+      "reader": 2,
       "number": "2516",
       "notices": [
         {
@@ -808,27 +806,37 @@
         },
         {
           "section": "vacancies",
-          "title": "Recruitment on open basis to the Post of Hydrological Survey Labourer (III) in Primary Level Semi- skilled Service Category in the Irrigation Department - 2026",
-          "page": 12,
+          "title": "Recruitment of the Post of Assistant Legal Draftsman on a Contract Basis in the Legal Draftsman's Department - 2026",
+          "page": 15,
+          "issuer": "Public Service Commission",
           "closes": "2026-12-21"
         },
         {
           "section": "exams",
           "title": "Third Efficiency Bar Examination for Grade I Officers of the Sri Lanka Grama Niladhari Service-2026",
           "page": 21,
-          "issuer": "Ministry of Public Administration, Provincial Councils and Local Government"
+          "issuer": "Ministry of Public Administration, Provincial Councils and Local Government",
+          "closes": "2026-12-04"
+        },
+        {
+          "section": "exams",
+          "title": "Limited Competitive Examination for Fillng of Vacancies in the Home Based Personal Assistants' Posts in Sri Lanka Missions/Posts Abroad - 2026",
+          "page": 33,
+          "issuer": "Ministry of Foreign Affairs, Foreign Employment and Tourism",
+          "closes": "2026-12-22"
         }
       ],
       "items": [
         "weekly-2516-2d7ccfdc",
         "weekly-2516-e3646b34",
-        "weekly-2516-d1986043",
-        "weekly-2516-74dcd1c5"
+        "weekly-2516-598c4c7c",
+        "weekly-2516-74dcd1c5",
+        "weekly-2516-a2003b7f"
       ]
     },
     "2026-11-27": {
       "file": "gazette-content/I-II(A) - (27.11.2026) - Press (E)_1796377539.pdf",
-      "reader": 1,
+      "reader": 2,
       "number": "2517",
       "notices": [
         {
@@ -846,36 +854,39 @@
           "closes": "2026-12-18"
         },
         {
-          "section": "vacancies",
-          "title": "Recruitment to the Post of Bungalow Keeper in the Primary Semi Skilled Service Category of the Inland Revenue Department on Contract Basis",
-          "page": 9
-        },
-        {
           "section": "exams",
           "title": "Efficiency Bar Examinations for Officers in Grade III of Class 1, Grade II of Class 1 and Grade I of Class 1 of Sri Lanka Information and Communication Technology Service - 2026",
           "page": 11,
-          "issuer": "Ministry of Public Administration, Provincial Councils and Local Government"
+          "issuer": "Ministry of Public Administration, Provincial Councils and Local Government",
+          "closes": "2026-12-17"
         },
         {
           "section": "exams",
           "title": "Efficiency Bar Examinations for Officers in Grade III of Class 3, Grade II of Class 3, Grade I of Class 3, Grade II of Class 2 and Grade I of Class 2 of Sri Lanka Information and Communication Technology Service - 2026",
           "page": 16,
-          "issuer": "Ministry of Public Administration, Provincial Councils and Local Government"
+          "issuer": "Ministry of Public Administration, Provincial Councils and Local Government",
+          "closes": "2026-12-17"
         }
       ],
       "items": [
         "weekly-2517-62a8e131",
         "weekly-2517-86d19e82",
-        "weekly-2517-7b8675d3",
         "weekly-2517-b80a93fc",
         "weekly-2517-0fb6e4b1"
       ]
     },
     "2026-12-04": {
       "file": "gazette-content/I-II(A) - (E) (04.12.2026) - Press_1796816854.pdf",
-      "reader": 1,
+      "reader": 2,
       "number": "2518",
       "notices": [
+        {
+          "section": "vacancies",
+          "title": "Enlistment Officer Cadets to The Regular Force of The Sri Lanka Army",
+          "page": 4,
+          "issuer": "Sri Lanka Army Regular Force",
+          "closes": "2026-12-31"
+        },
         {
           "section": "vacancies",
           "title": "Recruitment to the post of Marine Engineer (Fisheries and Aquatic Resources) Grade III (in the Departmental Executive Category) of the Department of Fisheries and Aquatic Resources - 2026",
@@ -891,20 +902,38 @@
         },
         {
           "section": "exams",
+          "title": "Open Competitive Examination for Recruitment to Posts in the Supervisory Management Assistant - Technological Services Category of the Department of Government Factory - 2026",
+          "page": 18,
+          "issuer": "Department of Government Factory",
+          "closes": "2027-01-01"
+        },
+        {
+          "section": "exams",
+          "title": "Competitive Examination For Recruitment To The Post of Labour Officer (Special Grade) In The Management Assistant Supra Grade Service Category of The Department of Labour on Merit Basis 2026",
+          "page": 23,
+          "issuer": "Public Service Commission",
+          "closes": "2027-01-04"
+        },
+        {
+          "section": "exams",
           "title": "Open Competitive Examination for Recruitment to the Post of Technical Officer (Biomedical) in Grade III of the Supervisory Management Assistant Non-Technical/Technical Service Category (MN 03 - 2006 - A), Ministry of Health and Mass Media - 2026",
           "page": 30,
-          "issuer": "Ministry of Health and Mass Media"
+          "issuer": "Ministry of Health and Mass Media",
+          "closes": "2027-01-04"
         }
       ],
       "items": [
+        "weekly-2518-f28506f9",
         "weekly-2518-b27b6616",
         "weekly-2518-64fe1e31",
+        "weekly-2518-e27a231e",
+        "weekly-2518-3677a2f1",
         "weekly-2518-f164500a"
       ]
     },
     "2026-12-18": {
       "file": "gazette-content/I-II(A) - (18.12.2026) - Press (E)_1798529873.pdf",
-      "reader": 1,
+      "reader": 2,
       "number": "2520",
       "notices": [
         {
@@ -931,7 +960,7 @@
         {
           "section": "vacancies",
           "title": "To The Posts of Web Editor (Sinhala) / Web Editor (Tamil) / Web Editor (English) Contract Basis",
-          "page": 10,
+          "page": 7,
           "issuer": "Department of Government Information Application Form",
           "closes": "2027-01-08"
         },
@@ -951,23 +980,23 @@
         },
         {
           "section": "vacancies",
-          "title": "Production work Assistant (Maintenance) - Open Recruitment",
-          "page": 22,
-          "issuer": "Department of Government Information Application Form",
-          "closes": "2027-01-08"
-        },
-        {
-          "section": "vacancies",
           "title": "Vacancies",
           "page": 26,
           "issuer": "Parliament of Sri Lanka",
           "closes": "2027-01-08"
         },
         {
+          "section": "vacancies",
+          "title": "Vacancies at National Dangerous Drugs Control Board",
+          "page": 31,
+          "closes": "2027-01-08"
+        },
+        {
           "section": "exams",
           "title": "First Efficiency Bar Examination for Officers in Sri Lanka Administrative Service, Sri Lanka Engineering Service, Sri Lanka Scientific Service, Sri Lanka Architects' Service, Sri Lanka Accountants' Service and Sri Lanka Planning Service - 2026 and Second Efficiency Bar Examination for Officers in Sri Lanka Administrative Service, Sri Lanka Accountants' Service and Sri Lanka Planning Service - 2026",
           "page": 33,
-          "issuer": "Ministry of Public Administration, Provincial Council and Local Government"
+          "issuer": "Ministry of Public Administration, Provincial Council and Local Government",
+          "closes": "2027-03-28"
         },
         {
           "section": "exams",
@@ -984,8 +1013,8 @@
         "weekly-2520-0b651883",
         "weekly-2520-df1623f6",
         "weekly-2520-01bf3fbc",
-        "weekly-2520-86f25c98",
         "weekly-2520-82511ea9",
+        "weekly-2520-44bcd73c",
         "weekly-2520-d891b65f",
         "weekly-2520-8adf450b"
       ]
