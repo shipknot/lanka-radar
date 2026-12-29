@@ -7,6 +7,9 @@ import 'package:lanka_radar/core/data/feed_repository.dart';
 import '../helpers/fake_branch.dart';
 
 void main() {
+  // The router asks for its navigator's state, which needs the binding.
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('a holiday reminder opens the month of the holiday', () async {
     final database = memoryDatabase();
     addTearDown(database.close);
