@@ -18,6 +18,10 @@ final class PricePoint extends Equatable {
   List<Object?> get props => [day, value];
 }
 
+/// CEYPETCO's price list, its archive and the gazettes can date one change this
+/// many days apart.
+const _sameChange = 7;
+
 /// A fuel's prices over time, oldest first, up to the one in force: [archive]
 /// (CEYPETCO's own record), the fuel revision gazettes since it ends, and what
 /// CEYPETCO told the phone, which wins on the same day.
@@ -29,8 +33,9 @@ List<PricePoint> fuelHistory(
 }) {
   final byDay = {for (final point in archive) point.day: point.value};
   final archived = archive.lastOrNull?.day;
+  final gazetted = <({PricePoint point, double? before})>[];
   for (final item in items) {
-    final day = _day(item.effective ?? item.published);
+    final day = dayOf(item.effective ?? item.published);
     if (item.topic != 'prices' ||
         (archived != null && !day.isAfter(archived))) {
       continue;
@@ -38,33 +43,53 @@ List<PricePoint> fuelHistory(
     for (final number in item.keyNumbers) {
       if (shortLabel(number.label) == name) {
         byDay[day] = number.value;
+        gazetted.add((
+          point: PricePoint(day, number.value),
+          before: number.previous,
+        ));
       }
     }
   }
-  PricePoint? inForce;
+  PricePoint? listed;
   for (final row in rows) {
     if (shortLabel(row.product) == name) {
-      final day = _day(DateTime.parse(row.effective));
+      final day = dayOf(DateTime.parse(row.effective));
       byDay[day] = row.price;
-      if (inForce == null || day.isAfter(inForce.day)) {
-        inForce = PricePoint(day, row.price);
+      if (listed == null || day.isAfter(listed.day)) {
+        listed = PricePoint(day, row.price);
       }
     }
   }
   final points = changes(_points(byDay));
+  final inForce = listed ?? points.lastOrNull;
   if (inForce == null) {
-    return points;
+    return const [];
   }
-  // The archive can date the same change a few days off, so the price in force
-  // starts when CEYPETCO's price list says.
+  bool isIt(PricePoint point) =>
+      point.value == inForce.value &&
+      daysBetween(point.day, inForce.day).abs() <= _sameChange;
   final earlier = [
     for (final point in points)
       if (point.day.isBefore(inForce.day)) point,
   ];
-  while (earlier.isNotEmpty && earlier.last.value == inForce.value) {
+  // The price in force starts when CEYPETCO's price list says. One it lists
+  // anew much later, at the same price, has been in force since the first time.
+  while (earlier.isNotEmpty && isIt(earlier.last)) {
     earlier.removeLast();
   }
-  return [...earlier, inForce];
+  // Few changes are gazetted, but a gazette names the price it replaced.
+  if (archive.isEmpty) {
+    final before = gazetted.where((it) => isIt(it.point)).firstOrNull?.before;
+    final eve = DateTime(
+      inForce.day.year,
+      inForce.day.month,
+      inForce.day.day - 1,
+    );
+    if (before != null && (earlier.lastOrNull?.day.isBefore(eve) ?? true)) {
+      earlier.add(PricePoint(eve, before));
+    }
+  }
+  return changes([...earlier, inForce]);
 }
 
 /// [points] (oldest first) without the days that repeat the price before.
@@ -78,8 +103,8 @@ List<PricePoint> changes(List<PricePoint> points) => [
 /// from CBSL itself, which win on the same day.
 List<PricePoint> rateHistory(String? dataset, List<RateRow> phone) => _points({
   for (final MapEntry(key: day, value: rate) in datasetRates(dataset).entries)
-    _day(DateTime.parse(day)): rate,
-  for (final row in phone) _day(DateTime.parse(row.day)): row.rate,
+    dayOf(DateTime.parse(day)): rate,
+  for (final row in phone) dayOf(DateTime.parse(row.day)): row.rate,
 });
 
 /// What a [size] cylinder has cost in [district] over Litro's price lists,
@@ -94,7 +119,7 @@ List<PricePoint> gasHistory(
       for (final price
           in gasPrices([list], district)?.prices ?? const <GasPrice>[])
         if (price.size == size)
-          _day(list.effective ?? list.published): price.price,
+          dayOf(list.effective ?? list.published): price.price,
 });
 
 /// Where a price that moves most days stood a week before the latest one in
@@ -134,7 +159,7 @@ Map<String, List<PricePoint>> goodsHistory(List<FeedItem> items) {
         goods.putIfAbsent(
           name,
           () => {},
-        )[_day(item.effective ?? item.published)] = number.value;
+        )[dayOf(item.effective ?? item.published)] = number.value;
       }
     }
   }
@@ -149,13 +174,13 @@ Map<String, List<PricePoint>> goodsHistory(List<FeedItem> items) {
 Map<String, FeedItem> goodsOrders(List<FeedItem> items) {
   final orders = <String, FeedItem>{};
   for (final item in priceOrders(items)) {
-    final day = _day(item.effective ?? item.published);
+    final day = dayOf(item.effective ?? item.published);
     for (final number in item.keyNumbers) {
       final name = shortLabel(number.label);
       final held = orders[name];
       if (!fuelOrder.contains(name) &&
           (held == null ||
-              day.isAfter(_day(held.effective ?? held.published)))) {
+              day.isAfter(dayOf(held.effective ?? held.published)))) {
         orders[name] = item;
       }
     }
@@ -184,5 +209,3 @@ List<PricePoint> since(List<PricePoint> points, DateTime from) {
 List<PricePoint> _points(Map<DateTime, double> byDay) => [
   for (final day in byDay.keys.toList()..sort()) PricePoint(day, byDay[day]!),
 ];
-
-DateTime _day(DateTime time) => DateTime(time.year, time.month, time.day);

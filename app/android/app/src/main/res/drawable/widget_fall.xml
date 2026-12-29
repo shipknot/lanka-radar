@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Material's arrow_downward, in the fall colour. -->
+<!-- A fall, as on the chips of Prices, in its colour. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="14dp"
-    android:height="14dp"
+    android:width="9dp"
+    android:height="9dp"
     android:tint="@color/widget_fall"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
+    android:viewportWidth="10"
+    android:viewportHeight="10">
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M20,12l-1.41,-1.41L13,16.17V4h-2v12.17l-5.58,-5.59L4,12l8,8 8,-8z" />
+        android:pathData="M0,0.5L10,0.5L5,9.5Z" />
 </vector>

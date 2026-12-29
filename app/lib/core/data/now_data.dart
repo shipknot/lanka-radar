@@ -5,6 +5,7 @@ import 'package:lanka_radar/core/data/database.dart';
 import 'package:lanka_radar/core/data/feed_item.dart';
 import 'package:lanka_radar/core/data/fuel_archive.dart';
 import 'package:lanka_radar/core/data/gas_prices.dart';
+import 'package:lanka_radar/core/data/job_gazettes.dart';
 import 'package:lanka_radar/core/data/market_prices.dart';
 import 'package:lanka_radar/core/data/power_cuts.dart';
 import 'package:lanka_radar/core/data/price_history.dart';
@@ -82,11 +83,13 @@ final class NowData extends Equatable {
     this.rateHistory = const [],
     this.ratesFromBackup = false,
     this.holidays = const [],
+    this.allHolidays = const [],
     this.gas,
     this.laugfs,
     this.timetable,
     this.market = const MarketPrices(),
     this.wholesale = const WholesalePrices(),
+    this.jobGazettes = const [],
     this.power,
   });
 
@@ -112,6 +115,10 @@ final class NowData extends Equatable {
   /// The holidays left this year (next year's once this year's are over).
   final List<HolidayNow> holidays;
 
+  /// Every holiday known, past ones and next year's too, for the calendar,
+  /// oldest first.
+  final List<HolidayNow> allHolidays;
+
   /// The latest LP gas price list (Litro's).
   final FeedItem? gas;
 
@@ -127,6 +134,9 @@ final class NowData extends Equatable {
   /// HARTI's daily wholesale prices.
   final WholesalePrices wholesale;
 
+  /// The last weeks' job gazettes, newest first.
+  final List<JobGazette> jobGazettes;
+
   /// Power cuts at the places watched; null until a place is set.
   final PowerNow? power;
 
@@ -140,11 +150,13 @@ final class NowData extends Equatable {
     rateHistory,
     ratesFromBackup,
     holidays,
+    allHolidays,
     gas,
     laugfs,
     timetable,
     market,
     wholesale,
+    jobGazettes,
     power,
   ];
 }
@@ -165,32 +177,38 @@ NowData buildNow({
   WholesalePrices wholesale = const WholesalePrices(),
   PowerNow? power,
   String? laugfs,
+  String? jobGazettes,
   FuelArchive fuelArchive = const FuelArchive(),
 }) {
-  final gazettes = _fuelGazettes(items);
-  final fromGazette = fuelRows.isEmpty && gazettes.isNotEmpty;
-  final fuel = fromGazette
-      ? _fuelFromGazette(gazettes.first)
-      : _fuelFromRows(fuelRows, gazettes, fuelArchive);
+  final gazette = fuelRows.isEmpty ? _latest(items, _setsFuel) : null;
+  final histories = {
+    for (final name in {
+      for (final row in fuelRows) shortLabel(row.product),
+      if (gazette != null)
+        for (final number in gazette.keyNumbers)
+          if (fuelOrder.contains(shortLabel(number.label)))
+            shortLabel(number.label),
+    })
+      name: fuelHistory(
+        name,
+        fuelRows,
+        items,
+        archive: fuelArchive.prices[name] ?? const [],
+      ),
+  };
   final monthAgo = today.subtract(const Duration(days: 30));
   final lately = _rates(rates, monthAgo);
+  final allHolidays = holidaysFrom(holidays, tamilNames);
   return NowData(
-    fuel: fuel,
-    fuelHistories: {
-      for (final price in fuel)
-        price.name: fuelHistory(
-          price.name,
-          fuelRows,
-          items,
-          archive: fuelArchive.prices[price.name] ?? const [],
-        ),
-    },
-    fuelAsOf: fromGazette ? gazettes.first.published : fuelChecked,
-    fuelFromGazette: fromGazette,
+    fuel: _fuelFrom(histories),
+    fuelHistories: histories,
+    fuelAsOf: gazette?.published ?? fuelChecked,
+    fuelFromGazette: gazette != null,
     rates: lately.isNotEmpty ? lately : _backup(backupRates, monthAgo),
     rateHistory: rateHistory(backupRates, rates),
     ratesFromBackup: lately.isEmpty,
-    holidays: _holidays(holidays, today, tamilNames),
+    holidays: _leftOfTheYear(allHolidays, today),
+    allHolidays: allHolidays,
     gas: _latest(items, (item) => item.source == 'gas'),
     laugfs: GasTable.parse(laugfs),
     timetable: _latest(
@@ -199,6 +217,7 @@ NowData buildNow({
     ),
     market: market,
     wholesale: wholesale,
+    jobGazettes: jobGazettesFrom(jobGazettes),
     power: power,
   );
 }
@@ -212,98 +231,22 @@ FeedItem? _latest(List<FeedItem> items, bool Function(FeedItem) test) {
   return null;
 }
 
-/// Gazettes with fuel prices among their key numbers, newest first.
-List<FeedItem> _fuelGazettes(List<FeedItem> items) => [
-  for (final item in items)
-    if (item.keyNumbers.any(
-      (number) => fuelOrder.contains(shortLabel(number.label)),
-    ))
-      item,
-];
+/// Whether [item] is a gazette with fuel prices among its key numbers.
+bool _setsFuel(FeedItem item) => item.keyNumbers.any(
+  (number) => fuelOrder.contains(shortLabel(number.label)),
+);
 
-List<FuelNow> _fuelFromGazette(FeedItem gazette) => _ordered([
-  for (final number in gazette.keyNumbers)
-    if (fuelOrder.contains(shortLabel(number.label)))
+/// Each fuel's price now, as the last of its history.
+List<FuelNow> _fuelFrom(Map<String, List<PricePoint>> histories) => _ordered([
+  for (final MapEntry(key: name, value: points) in histories.entries)
+    if (points.lastOrNull case PricePoint(:final day, :final value))
       FuelNow(
-        name: shortLabel(number.label),
-        price: number.value,
-        since: gazette.effective ?? gazette.published,
-        was: number.previous,
+        name: name,
+        price: value,
+        since: day,
+        was: points.length > 1 ? points[points.length - 2].value : null,
       ),
 ]);
-
-List<FuelNow> _fuelFromRows(
-  List<FuelPriceRow> rows,
-  List<FeedItem> gazettes,
-  FuelArchive archive,
-) {
-  final byProduct = <String, List<FuelPriceRow>>{};
-  for (final row in rows) {
-    byProduct.putIfAbsent(shortLabel(row.product), () => []).add(row);
-  }
-  return _ordered([
-    for (final MapEntry(key: name, value: history) in byProduct.entries)
-      _fuelNow(
-        name,
-        history..sort((a, b) => b.effective.compareTo(a.effective)),
-        gazettes,
-        archive.prices[name] ?? const [],
-      ),
-  ]);
-}
-
-FuelNow _fuelNow(
-  String name,
-  List<FuelPriceRow> history,
-  List<FeedItem> gazettes,
-  List<PricePoint> archive,
-) {
-  final current = history.first;
-  final since = DateTime.parse(current.effective);
-  return FuelNow(
-    name: name,
-    price: current.price,
-    since: since,
-    was: history.length > 1
-        ? history[1].price
-        : _wasFromGazettes(name, current.price, since, gazettes) ??
-              _wasFromArchive(current.price, since, archive),
-  );
-}
-
-/// The price before [price] in CEYPETCO's archive: the last other one that
-/// started before it did.
-double? _wasFromArchive(
-  double price,
-  DateTime since,
-  List<PricePoint> archive,
-) => archive.reversed
-    .where((point) => point.day.isBefore(since) && point.value != price)
-    .firstOrNull
-    ?.value;
-
-/// The price before [price], from the latest fuel gazette up to a few days
-/// after it started: that gazette set this price (its "before" is the answer)
-/// or the one that was in force until then.
-double? _wasFromGazettes(
-  String name,
-  double price,
-  DateTime since,
-  List<FeedItem> gazettes,
-) {
-  final limit = since.add(const Duration(days: 3));
-  for (final gazette in gazettes) {
-    if (gazette.published.isAfter(limit)) {
-      continue;
-    }
-    for (final number in gazette.keyNumbers) {
-      if (shortLabel(number.label) == name) {
-        return number.value == price ? number.previous : number.value;
-      }
-    }
-  }
-  return null;
-}
 
 List<FuelNow> _ordered(List<FuelNow> prices) => prices
   ..sort((a, b) {
@@ -331,13 +274,9 @@ List<RateNow> _backup(String? body, DateTime from) {
   ];
 }
 
-/// Every holiday in the workflow's `datasets/holidays.json` from [today] on,
-/// soonest first, with its Tamil name when the app has one.
-List<HolidayNow> holidaysFrom(
-  String? body,
-  DateTime today,
-  Map<String, String> tamilNames,
-) {
+/// The holidays in the workflow's `datasets/holidays.json`, oldest first, each
+/// with its Tamil name when the app has one.
+List<HolidayNow> holidaysFrom(String? body, Map<String, String> tamilNames) {
   if (body == null) {
     return const [];
   }
@@ -345,22 +284,23 @@ List<HolidayNow> holidaysFrom(
   return [
     for (final entry in json['holidays'] as List<Object?>? ?? const [])
       if (entry case {'date': final String date, 'name': final String name})
-        if (!DateTime.parse(date).isBefore(today))
-          HolidayNow(
-            day: DateTime.parse(date),
-            name: name,
-            tamil: tamilNames[name],
-            tentative: (entry as Map<String, Object?>)['tentative'] == true,
-          ),
+        HolidayNow(
+          day: DateTime.parse(date),
+          name: name,
+          tamil: tamilNames[name],
+          tentative: (entry as Map<String, Object?>)['tentative'] == true,
+        ),
   ]..sort((a, b) => a.day.compareTo(b.day));
 }
 
-List<HolidayNow> _holidays(
-  String? body,
-  DateTime today,
-  Map<String, String> tamilNames,
-) {
-  final upcoming = holidaysFrom(body, today, tamilNames);
+/// The ones from [today] on.
+List<HolidayNow> holidaysAhead(List<HolidayNow> holidays, DateTime today) => [
+  for (final holiday in holidays)
+    if (!holiday.day.isBefore(today)) holiday,
+];
+
+List<HolidayNow> _leftOfTheYear(List<HolidayNow> holidays, DateTime today) {
+  final upcoming = holidaysAhead(holidays, today);
   if (upcoming.isEmpty) {
     return const [];
   }

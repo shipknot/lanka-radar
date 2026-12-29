@@ -1,10 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lanka_radar/app/kit.dart';
 import 'package:lanka_radar/core/alerts/weekly_alerts.dart';
 import 'package:lanka_radar/core/data/feed_item.dart';
 import 'package:lanka_radar/core/data/feed_repository.dart';
 import 'package:lanka_radar/core/format/dates.dart';
-import 'package:lanka_radar/features/home/widgets/pieces.dart';
 import 'package:lanka_radar/features/item/view/item_page.dart';
 import 'package:lanka_radar/features/item/widgets/item_card.dart';
 
@@ -19,11 +21,15 @@ class WeekPage extends StatelessWidget {
   /// The gazette's date.
   final DateTime week;
 
+  static const _groups = [('Vacancies', 'jobs'), ('Examinations', 'exams')];
+
   @override
   Widget build(BuildContext context) {
     final feed = context.read<FeedRepository>();
     return Scaffold(
-      appBar: AppBar(title: Text('Gazette of ${shortDate(week)}')),
+      appBar: AppBar(
+        title: Text('Gazette of ${cardDate(week, today: DateTime.now())}'),
+      ),
       body: StreamBuilder<List<FeedItem>>(
         stream: feed.watchItems(),
         builder: (context, snapshot) {
@@ -32,47 +38,40 @@ class WeekPage extends StatelessWidget {
             return const Center(child: CircularProgressIndicator());
           }
           final notices = weekNotices(items, week);
-          return ListView(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-            children: [
-              for (final (title, topic) in const [
-                ('Vacancies', 'jobs'),
-                ('Examinations', 'exams'),
-              ])
-                if (notices.where((item) => item.topic == topic).toList()
-                    case final group when group.isNotEmpty)
-                  Section(
-                    title: title,
-                    card: false,
-                    children: [
-                      ItemGroup(
-                        children: [
-                          for (final item in group)
-                            ItemTile(
-                              item: item,
-                              onTap: () => Navigator.of(
-                                context,
-                              ).push(ItemPage.route(item)),
-                            ),
-                        ],
-                      ),
-                    ],
-                  ),
+          return CustomScrollView(
+            slivers: [
+              for (final (title, topic) in _groups)
+                ..._group(title, [
+                  for (final item in notices)
+                    if (item.topic == topic) item,
+                ]),
+              const SliverPadding(padding: EdgeInsets.only(bottom: 28)),
             ],
           );
         },
       ),
     );
   }
+
+  static List<Widget> _group(String title, List<FeedItem> notices) => [
+    if (notices.isNotEmpty) ...[
+      SliverToBoxAdapter(child: Heading(title)),
+      SliverList.builder(
+        itemCount: notices.length,
+        itemBuilder: (context, index) => ItemTile(
+          item: notices[index],
+          showDate: false,
+          onTap: () => unawaited(
+            Navigator.of(context).push(ItemPage.route(notices[index])),
+          ),
+        ),
+      ),
+    ],
+  ];
 }
 
 /// The weekly gazette notices of [week], in the gazette's page order.
 List<FeedItem> weekNotices(List<FeedItem> items, DateTime week) => [
   for (final item in items)
     if (item.source == 'weekly' && weekOf(item) == week) item,
-]..sort((a, b) => _page(a).compareTo(_page(b)));
-
-int _page(FeedItem item) => switch (item.data['page']) {
-  final int page => page,
-  _ => 0,
-};
+]..sort((a, b) => pageOf(a).compareTo(pageOf(b)));

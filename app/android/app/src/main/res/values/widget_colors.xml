@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The home-screen widget's colours before Android 12: the app's own (AppTheme,
-     light). From Android 12 they come from the wallpaper (values-v31). -->
+<!-- The home-screen widget's colours: the app's own (AppTheme, light). From
+     Android 12 the card takes the wallpaper's (values-v31). -->
 <resources>
     <color name="widget_surface">#FFFFFF</color>
-    <color name="widget_on_surface">#191C1C</color>
-    <color name="widget_muted">#5D6564</color>
+    <color name="widget_on_surface">#0C1614</color>
+    <color name="widget_muted">#5C6E69</color>
     <!-- A rise and a fall, as tertiary and primary in the app. -->
-    <color name="widget_rise">#9A5B13</color>
-    <color name="widget_fall">#0F766E</color>
-    <color name="widget_cut">#F6E4CC</color>
-    <color name="widget_on_cut">#3B2306</color>
+    <color name="widget_rise">#A5560B</color>
+    <color name="widget_fall">#0B7767</color>
+    <color name="widget_cut">#FBE9D6</color>
+    <color name="widget_on_cut">#4A2500</color>
 </resources>

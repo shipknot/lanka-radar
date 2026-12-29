@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The widget's colours in dark mode before Android 12 (AppTheme, dark). -->
+<!-- The widget's colours in dark mode: the app's own (AppTheme, dark). From
+     Android 12 the card takes the wallpaper's (values-night-v31). -->
 <resources>
-    <color name="widget_surface">#191E1E</color>
-    <color name="widget_on_surface">#E1E6E5</color>
-    <color name="widget_muted">#A7B1AF</color>
-    <color name="widget_rise">#E9B36B</color>
-    <color name="widget_fall">#7FD3C8</color>
-    <color name="widget_cut">#4A3313</color>
-    <color name="widget_on_cut">#FCE3C0</color>
+    <color name="widget_surface">#0A1110</color>
+    <color name="widget_on_surface">#EEF4F2</color>
+    <color name="widget_muted">#93A5A0</color>
+    <color name="widget_rise">#F5A65F</color>
+    <color name="widget_fall">#6FE0CB</color>
+    <color name="widget_cut">#43290F</color>
+    <color name="widget_on_cut">#FFDFBF</color>
 </resources>

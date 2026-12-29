@@ -33,8 +33,14 @@ abstract final class Motion {
   /// A page of a tab sliding in.
   static const turn = Duration(milliseconds: 280);
 
+  /// A month growing out of its year.
+  static const grow = Duration(milliseconds: 380);
+
   /// One turn of the radar's sweep.
   static const sweep = Duration(milliseconds: 1400);
+
+  /// One turn of Power's large radar.
+  static const scan = Duration(seconds: 6);
 
   /// Most motion: a quick start and a gentle landing.
   static const Curve standard = Curves.easeInOutCubicEmphasized;

@@ -5,13 +5,14 @@ final class HomeState extends Equatable {
     this.items,
     this.refreshing = false,
     this.failed = false,
-    this.topic,
+    this.notices = NoticeFilter.forYou,
     this.newSince,
     this.nowCard,
     this.health,
     this.gasDistrict = defaultGasDistrict,
     this.wholesaleCentre = defaultWholesaleCentre,
     this.foodMarket = defaultFoodMarket,
+    this.picked,
   });
 
   /// How far back a new item may have been published: history filling in is
@@ -25,8 +26,8 @@ final class HomeState extends Equatable {
   /// The last refresh failed.
   final bool failed;
 
-  /// The topic chip chosen; null for All.
-  final String? topic;
+  /// What Notices lists.
+  final NoticeFilter notices;
 
   /// When the feed was last left: items that arrived after it are new. Null on a
   /// fresh install, when nothing is marked.
@@ -47,39 +48,27 @@ final class HomeState extends Equatable {
   /// The market whose food prices Prices shows.
   final String foodMarket;
 
-  List<FeedItem>? get visibleItems => topic == null
+  /// The feed's topics picked to follow; null for all of them.
+  final Set<String>? picked;
+
+  /// Whether [topic] is among the topics picked.
+  bool follows(String topic) => picked?.contains(topic) ?? true;
+
+  /// The items of the topics picked.
+  List<FeedItem>? get forYou => picked == null
       ? items
       : [
           for (final item in items ?? const <FeedItem>[])
-            if (item.topic == topic) item,
+            if (follows(item.topic)) item,
         ];
 
-  /// How many of the latest items Today lists when nothing is new.
-  static const latestOnToday = 5;
-
-  /// What Today lists: what arrived since the last visit, or the latest few when
-  /// nothing has. Never election notices, which fold away in Notices, nor the
-  /// weekly gazette's vacancies and exams, which alert once a week and are in
-  /// Notices and Dates.
-  List<FeedItem> get todayItems {
-    final notices = [
-      for (final item in items ?? const <FeedItem>[])
-        if (_onToday(item)) item,
-    ];
-    final fresh = [
-      for (final item in notices)
-        if (isNew(item)) item,
-    ];
-    return fresh.isNotEmpty ? fresh : notices.take(latestOnToday).toList();
-  }
-
-  /// Whether Today lists new items rather than the latest ones.
-  bool get todayHasNew => (items ?? const <FeedItem>[]).any(
-    (item) => _onToday(item) && isNew(item),
-  );
-
-  static bool _onToday(FeedItem item) =>
-      !isElectionNotice(item) && item.source != 'weekly';
+  /// The items Notices lists.
+  List<FeedItem>? get visibleItems => notices == NoticeFilter.forYou
+      ? forYou
+      : [
+          for (final item in items ?? const <FeedItem>[])
+            if (notices.lists(item.topic)) item,
+        ];
 
   bool isNew(FeedItem item) {
     final since = newSince;
@@ -94,24 +83,26 @@ final class HomeState extends Equatable {
     List<FeedItem>? items,
     bool? refreshing,
     bool? failed,
-    String? Function()? topic,
+    NoticeFilter? notices,
     DateTime? Function()? newSince,
     NowData? nowCard,
     Health? health,
     String? gasDistrict,
     String? wholesaleCentre,
     String? foodMarket,
+    Set<String>? Function()? picked,
   }) => HomeState(
     items: items ?? this.items,
     refreshing: refreshing ?? this.refreshing,
     failed: failed ?? this.failed,
-    topic: topic != null ? topic() : this.topic,
+    notices: notices ?? this.notices,
     newSince: newSince != null ? newSince() : this.newSince,
     nowCard: nowCard ?? this.nowCard,
     health: health ?? this.health,
     gasDistrict: gasDistrict ?? this.gasDistrict,
     wholesaleCentre: wholesaleCentre ?? this.wholesaleCentre,
     foodMarket: foodMarket ?? this.foodMarket,
+    picked: picked != null ? picked() : this.picked,
   );
 
   @override
@@ -119,12 +110,13 @@ final class HomeState extends Equatable {
     items,
     refreshing,
     failed,
-    topic,
+    notices,
     newSince,
     nowCard,
     health,
     gasDistrict,
     wholesaleCentre,
     foodMarket,
+    picked,
   ];
 }

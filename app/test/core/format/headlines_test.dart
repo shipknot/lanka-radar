@@ -96,9 +96,13 @@ void main() {
     });
   });
 
-  test('the meta line has the topic and the issuer', () {
-    final item = gazette(headline: 'X');
-
-    expect(itemMeta(item), 'Gazettes${dot}Election Commission');
+  test('a name has a capital on each word but the small ones', () {
+    expect(nameCase('Ministry Of energy'), 'Ministry of Energy');
+    expect(
+      nameCase('DEPARTMENT OF CENSUS AND STATISTICS'),
+      'Department of Census and Statistics',
+    );
+    expect(nameCase('the "associated officer"'), 'The "Associated Officer"');
+    expect(nameCase('NVQ level 3/4'), 'NVQ Level 3/4');
   });
 }

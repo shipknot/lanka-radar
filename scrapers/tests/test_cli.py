@@ -84,6 +84,37 @@ def test_no_alert_turns_the_alert_off(monkeypatch: pytest.MonkeyPatch, tmp_path:
     assert alerts == [True, False]
 
 
+def test_drops_the_psc_lists_of_people_already_appointed(store: Store) -> None:
+    # Two of the ten in the data branch, and a notice of the same month as the first.
+    for item_id, title, day in (
+        (
+            "jobs-psc-1789464305",
+            "Recruitment to the Posts of Legal Officer (Executive Service Grade III) in "
+            "Environment Ministry - Open Stream - 2026",
+            date(2026, 9, 15),
+        ),
+        (
+            "jobs-psc-1794802966",
+            "Recruitment to the Post of Legal Officer Grade III Department of Public Trustee",
+            date(2026, 11, 16),
+        ),
+        ("weekly-2507-0a1b2c3d", "Post of Legal Officer", date(2026, 9, 18)),
+    ):
+        store.put_item(
+            Item(id=item_id, source="jobs", topic="jobs", headline_en=title, published=day)
+        )
+    store.write_months()
+
+    cli.run(store, None, ["b"], NOW, {"b": source(lambda web, store, today: 0)})
+
+    assert [item["id"] for item in store.read_items("")] == ["weekly-2507-0a1b2c3d"]
+    latest = json.loads((store.root / "latest.json").read_text(encoding="utf-8"))
+    assert [entry["id"] for entry in latest["items"]] == ["weekly-2507-0a1b2c3d"]
+    index = json.loads((store.root / "months" / "index.json").read_text(encoding="utf-8"))
+    assert [(entry["month"], entry["count"]) for entry in index["months"]] == [("2026-09", 1)]
+    assert not (store.root / "months" / "2026-11.json").exists()
+
+
 def test_drops_the_status_of_a_removed_source(store: Store) -> None:
     store.write_status({"sources": {"fuel": {"failures": 1}}}, NOW)
 

@@ -10,13 +10,16 @@ import '../../helpers/fake_branch.dart';
 import '../../helpers/fake_sources.dart';
 
 void main() {
-  test('a notice: its title, who and when, then its English PDF', () {
+  test('a notice as its row says it, when, then its English PDF', () {
     final notice = FeedItem.fromJson({
       ...item(
         'gazette-2510-20',
         '2026-10-12',
-        headline: 'Wages Boards Ordinance',
-        issuer: 'Department of Labour',
+        headline:
+            'WAGES BOARDS ORDINANCE Notification WAGES BOARD FOR THE '
+            'ENGINEERING TRADE',
+        issuer: 'M/of Labour',
+        group: 'labour',
       ),
       'links': {
         'page': 'https://documents.gov.lk/web/extra_gazettes',
@@ -26,8 +29,8 @@ void main() {
 
     expect(
       noticeShare(notice),
-      'Wages Boards Ordinance\n'
-      'Department of Labour, 12 Oct 2026\n'
+      'Wages board for the engineering trade\n'
+      'Ministry of Labour, 12 Oct 2026\n'
       'https://documents.gov.lk/2510-20_E.pdf',
     );
   });
@@ -65,7 +68,7 @@ void main() {
     );
   });
 
-  test("USD/LKR: the rate and the week's move", () {
+  test("the dollar: its rate and the week's move", () {
     final rates = [
       RateNow(day: DateTime(2026, 10, 20), rate: 301.2),
       RateNow(day: DateTime(2026, 10, 13), rate: 300),
@@ -73,12 +76,12 @@ void main() {
 
     expect(
       rateShare(rates, backup: false),
-      'USD/LKR: 301.20, up 0.4% in a week\n'
+      'US dollar: Rs 301.20, up 0.4% in a week\n'
       'Central Bank of Sri Lanka, 20 Oct 2026\n'
       'https://www.cbsl.gov.lk/en/rates-and-indicators/exchange-rates',
     );
     expect(rateShare(rates.take(1).toList(), backup: true).split('\n'), [
-      'USD/LKR: 301.20',
+      'US dollar: Rs 301.20',
       'Backup copy, 20 Oct 2026',
       'https://www.cbsl.gov.lk/en/rates-and-indicators/exchange-rates',
     ]);

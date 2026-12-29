@@ -4,15 +4,20 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lanka_radar/app/empty_page.dart';
+import 'package:lanka_radar/app/icons.dart';
+import 'package:lanka_radar/app/kit.dart';
+import 'package:lanka_radar/app/theme.dart';
 import 'package:lanka_radar/core/format/numbers.dart';
 import 'package:lanka_radar/core/links.dart';
 import 'package:lanka_radar/core/pdf_store.dart';
 import 'package:lanka_radar/core/sharing.dart';
+import 'package:lanka_radar/features/pdf/widgets/save_button.dart';
 import 'package:pdfrx/pdfrx.dart';
 
 /// An official PDF in the app, from the copy kept on the phone (downloaded and
 /// kept the first time). It can be saved, so it is always kept, shared, or
-/// opened in another app.
+/// opened in the browser.
 class PdfPage extends StatefulWidget {
   const PdfPage({
     required this.url,
@@ -98,7 +103,7 @@ class _PdfPageState extends State<PdfPage> {
     }
   }
 
-  Future<void> _openElsewhere() async {
+  Future<void> _openInBrowser() async {
     final messenger = ScaffoldMessenger.of(context);
     var opened = false;
     try {
@@ -118,18 +123,24 @@ class _PdfPageState extends State<PdfPage> {
     final saved = _saved;
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+        // Smaller than a screen's name: a document's title is a sentence.
+        title: Text(
+          widget.title,
+          style: AppText.heading(context),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
         actions: [
           if (saved != null)
-            IconButton(
-              tooltip: saved ? 'Saved' : 'Save',
-              isSelected: saved,
-              icon: const Icon(Icons.bookmark_border),
-              selectedIcon: const Icon(Icons.bookmark),
+            SaveButton(
+              saved: saved,
+              style: roundButton(context),
               onPressed: () => unawaited(_toggleSaved()),
             ),
           PopupMenuButton<void Function()>(
+            style: roundButton(context),
             tooltip: 'More',
+            icon: const Icon(AppIcons.more),
             onSelected: (action) => action(),
             itemBuilder: (context) => [
               if (saved != null)
@@ -138,11 +149,12 @@ class _PdfPageState extends State<PdfPage> {
                   child: const Text('Share'),
                 ),
               PopupMenuItem(
-                value: () => unawaited(_openElsewhere()),
-                child: const Text('Open in another app'),
+                value: () => unawaited(_openInBrowser()),
+                child: const Text('Open in the browser'),
               ),
             ],
           ),
+          const SizedBox(width: 8),
         ],
       ),
       body: FutureBuilder<File>(
@@ -154,12 +166,35 @@ class _PdfPageState extends State<PdfPage> {
           }
           final file = snapshot.data;
           if (file == null) {
-            return _Failed(
-              onRetry: _tryAgain,
-              onOpenElsewhere: () => unawaited(_openElsewhere()),
+            return EmptyPage(
+              icon: AppIcons.warning,
+              title: "Couldn't download it",
+              hint: "No internet, or the site isn't answering.",
+              actions: [
+                FilledButton(
+                  onPressed: _tryAgain,
+                  child: const Text('Try again'),
+                ),
+                TextButton(
+                  onPressed: () => unawaited(_openInBrowser()),
+                  child: const Text(
+                    'Open in the browser',
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ],
             );
           }
-          return PdfViewer.file(file.path, initialPageNumber: widget.page);
+          return PdfViewer.file(
+            file.path,
+            initialPageNumber: widget.page,
+            params: PdfViewerParams(
+              backgroundColor: Theme.of(
+                context,
+              ).colorScheme.surfaceContainerHigh,
+              pageDropShadow: null,
+            ),
+          );
         },
       ),
     );
@@ -182,7 +217,7 @@ class _Arriving extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final colors = Theme.of(context).colorScheme;
     return Center(
       child: ValueListenableBuilder(
         valueListenable: arrived,
@@ -191,54 +226,36 @@ class _Arriving extends StatelessWidget {
           return Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              CircularProgressIndicator(
-                value: of == null || bytes == 0 ? null : bytes / of,
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  const RoundIcon(AppIcons.pdf, size: 64, iconSize: 32),
+                  SizedBox.square(
+                    dimension: 78,
+                    child: CircularProgressIndicator(
+                      value: of == null || bytes == 0 ? null : bytes / of,
+                      strokeWidth: 3,
+                      strokeCap: StrokeCap.round,
+                      backgroundColor: colors.surfaceContainerHigh,
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 16),
               Text(
-                bytes == 0 ? '' : fileSize(bytes),
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
+                switch (arrived) {
+                  (0, _) => '',
+                  (final bytes, null) => fileSize(bytes),
+                  (final bytes, final of?) =>
+                    '${fileSize(bytes)} of ${fileSize(of)}',
+                },
+                style: AppText.detail(
+                  context,
+                ).copyWith(fontSize: 14.3, fontFeatures: tabular),
               ),
             ],
           );
         },
-      ),
-    );
-  }
-}
-
-class _Failed extends StatelessWidget {
-  const _Failed({required this.onRetry, required this.onOpenElsewhere});
-
-  final VoidCallback onRetry;
-  final VoidCallback onOpenElsewhere;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.cloud_off_outlined,
-            size: 40,
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-          const SizedBox(height: 16),
-          Text("Couldn't download it", style: theme.textTheme.titleMedium),
-          const SizedBox(height: 16),
-          FilledButton.tonal(
-            onPressed: onRetry,
-            child: const Text('Try again'),
-          ),
-          TextButton(
-            onPressed: onOpenElsewhere,
-            child: const Text('Open in another app'),
-          ),
-        ],
       ),
     );
   }

@@ -67,6 +67,7 @@ void main() {
 
   test('finds USD/LKR and LP gas by the usual words', () {
     expect(search('dollar').prices, [RateHit(now.rates.first)]);
+    expect(search('US dollar').prices, [RateHit(now.rates.first)]);
     expect(search('lpg').prices, [GasHit(now.gas!)]);
   });
 

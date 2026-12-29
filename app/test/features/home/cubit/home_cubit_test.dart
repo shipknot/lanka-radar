@@ -5,7 +5,9 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lanka_radar/core/data/database.dart';
 import 'package:lanka_radar/core/data/feed_repository.dart';
+import 'package:lanka_radar/core/data/now_data.dart';
 import 'package:lanka_radar/features/home/cubit/home_cubit.dart';
+import 'package:lanka_radar/features/home/notice_rows.dart';
 
 import '../../../helpers/fake_branch.dart';
 import '../../../helpers/fake_home_widget.dart';
@@ -55,6 +57,11 @@ void main() {
   List<String> visible() => [
     for (final item in cubit.state.visibleItems!) item.id,
   ];
+
+  Future<void> pick(Set<String>? topics) async {
+    await feed.setPickedTopics(topics);
+    await cubit.choicesSaved();
+  }
 
   test('watching refreshes a stale feed and shows its items', () async {
     await cubit.watch();
@@ -131,6 +138,39 @@ void main() {
     expect(cubit.state.nowCard!.rates.first.rate, 340);
   });
 
+  test(
+    'a file the app cannot read leaves the feed, and the numbers it had',
+    () async {
+      await cubit.watch();
+      final card = cubit.state.nowCard;
+      expect(card, isNotNull);
+
+      await database.saveFile(
+        FileRow(
+          path: 'datasets/usd-lkr.json',
+          body: 'not JSON',
+          fetchedAt: now,
+        ),
+      );
+      await cubit.reloadNow();
+
+      expect(cubit.state.nowCard, card);
+      expect(visible(), ['gazette-2510-20', 'exam-2479']);
+
+      // Not even the first time.
+      final again = HomeCubit(
+        feed,
+        sources.repository(database, now: () => now),
+        fakeAlerts(database, notifier),
+        homeWidget,
+        now: () => now,
+      );
+      addTearDown(again.close);
+      await again.reloadNow();
+      expect(again.state.nowCard, const NowData());
+    },
+  );
+
   test('a failed refresh keeps the items already shown', () async {
     await cubit.watch();
     remote.offline = true;
@@ -151,14 +191,33 @@ void main() {
     expect(cubit.state.items, isEmpty);
   });
 
-  test('a topic chip shows only that topic', () async {
+  test('Notices lists what is picked on top of it', () async {
     await cubit.watch();
 
-    cubit.showTopic('exams');
+    cubit.showNotices(NoticeFilter.exams);
     expect(visible(), ['exam-2479']);
 
-    cubit.showTopic(null);
-    expect(visible(), ['gazette-2510-20', 'exam-2479']);
+    cubit.showNotices(NoticeFilter.official);
+    expect(visible(), ['gazette-2510-20']);
+
+    // A pill lists its own, also what For you leaves out.
+    await pick({'exams'});
+    expect(visible(), ['gazette-2510-20']);
+    cubit.showNotices(NoticeFilter.forYou);
+    expect(visible(), ['exam-2479']);
+  });
+
+  test('For you has the topics picked, and stays that way', () async {
+    List<String> forYou() => [for (final item in cubit.state.forYou!) item.id];
+    await cubit.watch();
+    expect(forYou(), ['gazette-2510-20', 'exam-2479']);
+
+    await pick({'exams', 'jobs'});
+    expect(forYou(), ['exam-2479']);
+    expect(await feed.pickedTopics(), {'exams', 'jobs'});
+
+    await pick(null);
+    expect(forYou(), ['gazette-2510-20', 'exam-2479']);
   });
 
   test('a fresh install marks nothing new', () async {
@@ -247,34 +306,66 @@ void main() {
     expect(home.state.items, hasLength(3));
   });
 
-  test('Today lists what is new, else the latest, never election or weekly '
-      'gazette notices', () async {
-    final october = [
-      item('gazette-2510-20', '2026-10-12'),
-      item('gazette-2510-19', '2026-10-11', group: 'elections'),
-      item('exam-2479', '2026-10-01', topic: 'exams'),
-    ];
-    remote.putMonth('2026-10', october);
-    List<String> today() => [
-      for (final item in cubit.state.todayItems) item.id,
-    ];
+  group('the first open', () {
+    HomeCubit another() => HomeCubit(
+      feed,
+      sources.repository(database, now: () => now),
+      fakeAlerts(database, notifier),
+      homeWidget,
+      now: () => now,
+    );
 
+    test('is one with nothing read, left or watched yet', () async {
+      expect(await cubit.firstOpen(), isTrue);
+
+      await feed.saveVisit(now);
+      expect(await another().firstOpen(), isFalse);
+    });
+
+    test("isn't one after a refresh", () async {
+      await feed.refresh();
+
+      expect(await cubit.firstOpen(), isFalse);
+    });
+
+    test("isn't one with a place watched", () async {
+      await storePowerSetup(sources.repository(database));
+
+      expect(await cubit.firstOpen(), isFalse);
+    });
+
+    test('keeps the notification permission for after its question', () async {
+      await cubit.firstOpen();
+      await cubit.watch();
+      expect(notifier.permissionRequests, 0);
+
+      await cubit.answered();
+      expect(notifier.permissionRequests, 1);
+    });
+
+    test('answered before the feed came, asks for the permission with '
+        'it', () async {
+      remote.offline = true;
+      await cubit.firstOpen();
+      await cubit.watch();
+      await cubit.answered();
+      expect(notifier.permissionRequests, 0);
+
+      remote.offline = false;
+      await cubit.refresh();
+      expect(notifier.permissionRequests, 1);
+    });
+  });
+
+  test('what was picked and the district show once they are saved', () async {
     await cubit.watch();
-    expect(cubit.state.todayHasNew, isFalse);
-    expect(today(), ['gazette-2510-20', 'exam-2479']);
+    expect(cubit.state.picked, isNull);
 
-    now = now.add(const Duration(hours: 1));
-    await cubit.leave();
-    remote.putMonth('2026-10', [
-      item('gazette-2510-22', '2026-10-15', group: 'elections'),
-      item('gazette-2510-21', '2026-10-15'),
-      notice('weekly-2510-a', '2026-10-09'),
-      ...october,
-    ]);
-    now = now.add(const Duration(hours: 3));
-    await cubit.resume();
+    await feed.setPickedTopics({'exams'});
+    await feed.setGasDistrict('Galle');
+    await cubit.choicesSaved();
 
-    expect(cubit.state.todayHasNew, isTrue);
-    expect(today(), ['gazette-2510-21']);
+    expect(cubit.state.forYou!.map((item) => item.id), ['exam-2479']);
+    expect(cubit.state.gasDistrict, 'Galle');
   });
 }

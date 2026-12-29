@@ -21,22 +21,21 @@ class PriceOrdersPage extends StatelessWidget {
       buildWhen: (before, now) =>
           !identical(before.items, now.items) ||
           before.newSince != now.newSince,
-      builder: (context, state) => ListView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-        children: [
-          ItemGroup(
-            children: [
-              for (final order in priceOrders(state.items ?? const []))
-                ItemTile(
-                  item: order,
-                  isNew: state.isNew(order),
-                  onTap: () =>
-                      Navigator.of(context).push(ItemPage.route(order)),
-                ),
-            ],
-          ),
-        ],
-      ),
+      builder: (context, state) {
+        final orders = priceOrders(state.items ?? const []);
+        return ListView.builder(
+          padding: const EdgeInsets.only(bottom: 28),
+          itemCount: orders.length,
+          itemBuilder: (context, index) {
+            final order = orders[index];
+            return ItemTile(
+              item: order,
+              isNew: state.isNew(order),
+              onTap: () => Navigator.of(context).push(ItemPage.route(order)),
+            );
+          },
+        );
+      },
     ),
   );
 }

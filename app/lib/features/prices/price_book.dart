@@ -127,6 +127,9 @@ final class PriceLine extends Equatable {
 
   double get price => points.last.value;
 
+  /// The day the price became what it is: a later list can repeat it.
+  DateTime get since => changes(points).last.day;
+
   /// Whether there is a line to draw: a price of a single day has none.
   bool get drawn => steps || points.length > 1;
 
@@ -204,6 +207,11 @@ class PriceBook {
   static String wholesaleId(WholesaleGood good) =>
       'wholesale/${good.group}/${good.name}';
 
+  static TwoTone fuelIcon(String name) =>
+      name.toLowerCase().contains('kerosene')
+      ? AppIcons.kerosene
+      : AppIcons.fuel;
+
   final NowData now;
   final List<FeedItem> items;
   final DateTime today;
@@ -221,9 +229,7 @@ class PriceBook {
           id: fuelId(price.name),
           name: price.name,
           unit: 'a litre',
-          icon: price.name.toLowerCase().contains('kerosene')
-              ? AppIcons.kerosene
-              : AppIcons.fuel,
+          icon: fuelIcon(price.name),
           points: points,
           steps: true,
           move: PriceMove.held(points, today: today),
@@ -420,7 +426,7 @@ class PriceBook {
       id: foodId(good.name),
       name: foodName(good.name),
       unit: '$unit, ${quote.market}',
-      icon: _iconOf(good.name, good.section),
+      icon: foodIcon(good.name, good.section),
       points: quote.points,
       move: PriceMove.weekly(quote.points, today: today),
       detail: extras.isEmpty ? null : extras.join(', '),
@@ -438,7 +444,7 @@ class PriceBook {
       unit: low == high
           ? '${good.aUnit}, ${quote.market}'
           : '${amount(low)} to ${amount(high)} ${good.aUnit}',
-      icon: _iconOf(good.name, good.group),
+      icon: foodIcon(good.name, good.group),
       points: points,
       move: PriceMove.weekly(points, today: today),
       detail: good.aUnit == 'a kilo' ? null : good.aUnit,
@@ -459,7 +465,8 @@ class PriceBook {
     'katta': AppIcons.fish,
   };
 
-  static TwoTone _iconOf(String name, String section) {
+  /// A food's icon, by its name or else by the [section] it is listed in.
+  static TwoTone foodIcon(String name, String section) {
     final lower = name.toLowerCase();
     for (final MapEntry(key: word, value: icon) in _icons.entries) {
       if (lower.contains(word)) {

@@ -1,8 +1,8 @@
 /// The remote off-switch. `switches.json` on the data site (`site/` in the
 /// repo) names the phone's sources to leave alone, by their status names
-/// (`ceypetco`, `cbsl`, `cbsl-market`, `harti`, `edlcare`, `psc`), so every
-/// phone stops calling one within about an hour, with no app update, if it
-/// misbehaves or its site asks.
+/// (`ceypetco`, `cbsl`, `cbsl-market`, `harti`, `edlcare`, `edlcare-around`,
+/// `psc`), so every phone stops calling one within about an hour, with no app
+/// update, if it misbehaves or its site asks.
 library;
 
 import 'dart:convert';

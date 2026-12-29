@@ -5,6 +5,7 @@ import 'package:lanka_radar/core/data/data_branch.dart';
 import 'package:lanka_radar/core/data/database.dart';
 import 'package:lanka_radar/core/data/feed_item.dart';
 import 'package:lanka_radar/core/data/gas_prices.dart';
+import 'package:lanka_radar/core/data/job_gazettes.dart';
 import 'package:lanka_radar/core/data/market_prices.dart';
 import 'package:lanka_radar/core/data/psc_jobs.dart';
 import 'package:lanka_radar/core/data/rate_moves.dart';
@@ -44,6 +45,7 @@ class FeedRepository {
     'datasets/holidays.json',
     usdLkrPath,
     laugfsPath,
+    jobGazettesPath,
     'status.json',
   ];
 
@@ -56,6 +58,7 @@ class FeedRepository {
   static const _gasDistrict = 'gas.district';
   static const _wholesaleCentre = 'wholesale.centre';
   static const _foodMarket = 'food.market';
+  static const _picked = 'topics.picked';
   static const _recent = 'search.recent';
 
   /// How many recent searches are kept.
@@ -135,9 +138,9 @@ class FeedRepository {
   /// Makes the workflow's USD/LKR move items from the rates the phone read from
   /// CBSL, for the days the workflow's copy of the rates doesn't reach yet, and
   /// drops those it has caught up with: if it found the move too, its own item
-  /// comes in the month files under the same ID. Makes the workflow's job
-  /// items too, from the PSC announcements the phone read; those the workflow
-  /// published before it lost the site stay as they are.
+  /// comes in the month files under the same ID. Adds the PSC's calls for
+  /// applications too, and drops its other announcements: the workflow and
+  /// earlier versions took its lists of people already appointed for jobs.
   Future<void> updatePhoneItems() async {
     final dataset = datasetRates((await _db.file(usdLkrPath))?.body);
     final last = dataset.isEmpty ? null : (dataset.keys.toList()..sort()).last;
@@ -149,22 +152,19 @@ class FeedRepository {
       // Where both have a day, the workflow's rate, so both find the same moves.
       ...dataset,
     };
-    final announcements = switch ((await _db.file(
-      pscAnnouncementsPath,
-    ))?.body) {
-      final String body => [
-        for (final one in jsonDecode(body) as List<Object?>)
-          PscAnnouncement.fromJson(one! as Map<String, Object?>),
-      ],
-      null => const <PscAnnouncement>[],
-    };
+    final calls = (await _db.file(pscCallsPath))?.body;
     final now = _now();
     await _db.addPhoneItems([
       for (final move in weeklyMoves(rates))
         if (last == null || move.day.compareTo(last) > 0)
           _row(moveItem(move), AppDatabase.phoneMonth, now),
-      for (final item in pscJobItems(announcements))
-        _row(item, AppDatabase.phoneMonth, now),
+      if (calls != null)
+        for (final call in jsonDecode(calls) as List<Object?>)
+          _row(call! as Map<String, Object?>, AppDatabase.phoneMonth, now),
+    ]);
+    await _db.dropItems([
+      for (final row in await _db.itemsNamed(pscIdPrefix))
+        if (!isPscCall(_item(row).headlineEn)) row.id,
     ]);
   }
 
@@ -218,6 +218,18 @@ class FeedRepository {
 
   Future<void> setFoodMarket(String market) =>
       _db.saveSetting(_foodMarket, market);
+
+  /// The feed's topics picked to follow; null for all of them.
+  Future<Set<String>?> pickedTopics() async => switch (await _db.setting(
+    _picked,
+  )) {
+    final String picked => {...picked.split(',').where((it) => it.isNotEmpty)},
+    null => null,
+  };
+
+  Future<void> setPickedTopics(Set<String>? topics) => topics == null
+      ? _db.deleteSetting(_picked)
+      : _db.saveSetting(_picked, topics.join(','));
 
   /// When the feed was last left, if ever: items that arrived after it are new.
   Future<DateTime?> lastVisit() async {

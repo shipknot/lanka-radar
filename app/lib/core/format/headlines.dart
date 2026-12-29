@@ -1,5 +1,4 @@
 import 'package:lanka_radar/core/data/feed_item.dart';
-import 'package:lanka_radar/core/format/topics.dart';
 
 const _smallWords = {
   'a',
@@ -45,6 +44,7 @@ const _acronyms = {
 final _spaces = RegExp(r'\s+');
 final _capitals = RegExp(r'^[A-Z]{2,}$');
 final _vowel = RegExp('[AEIOUY]');
+final _letter = RegExp('[A-Za-z]');
 final _roman = RegExp(r'^(?=[IVXLC])C{0,3}(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$');
 final _word = RegExp(r'^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9]*)$');
 
@@ -87,6 +87,25 @@ String _titleWord(String word, {required bool first}) {
   return '${word[0]}${lower.substring(1)}';
 }
 
+/// A name typed in any case with a capital on each word but the small ones:
+/// "Ministry Of energy" reads "Ministry of Energy".
+String nameCase(String name) {
+  final words = <String>[];
+  for (final word in titleCase(name).split(' ')) {
+    final lower = word.toLowerCase();
+    final at = word.indexOf(_letter);
+    words.add(
+      words.isNotEmpty && _smallWords.contains(lower)
+          ? lower
+          : at < 0
+          ? word
+          : '${word.substring(0, at)}${word[at].toUpperCase()}'
+                '${word.substring(at + 1)}',
+    );
+  }
+  return words.join(' ');
+}
+
 /// The headline to show for an item. The English one, in title case and without
 /// the issuer's name the list puts in front ("Issuer - Subject"). When there was
 /// no English PDF and the headline is only the issuer, the Tamil title instead,
@@ -114,7 +133,3 @@ bool _onlyIssuer(FeedItem item) => item.headlineEn == item.issuer;
 /// A middle dot between parts of a line, written by code point to keep the
 /// source plain ASCII.
 final dot = ' ${String.fromCharCode(0xB7)} ';
-
-/// The line above a headline: the topic and who published it.
-String itemMeta(FeedItem item) =>
-    [topicLabel(item.topic), ?item.issuer].join(dot);

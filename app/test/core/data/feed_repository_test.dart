@@ -209,7 +209,9 @@ void main() {
     )..where((row) => row.id.equals('gazette-2510-20'))).getSingle();
     expect(
       row.search,
-      ' filling of a vacancy ta election commission gazettes gazette 2510/20',
+      ' filling of a vacancy ta election commission '
+      // Again as its row says it.
+      'filling of a vacancy election commission gazettes gazette 2510/20',
     );
   });
 
@@ -409,67 +411,83 @@ void main() {
     });
   });
 
-  group("the phone's own PSC jobs", () {
-    // On the saved homepage: two recruitments from 2026 and two from 2023.
-    const legal = 'jobs-psc-1789464305';
-    const education = 'jobs-psc-1789723381';
+  group("the PSC's calls for applications", () {
+    final call = parsePscCalls(fixture('psc_calls.html')).first;
+    final id = call['id']! as String;
 
-    Future<void> readHomepage() => database.saveFile(
-      FileRow(
-        path: pscAnnouncementsPath,
-        body: jsonEncode([
-          for (final one in parsePscAnnouncements(fixture('psc_home.html')))
-            one.toJson(),
-        ]),
-        fetchedAt: now,
-      ),
+    Future<void> list(List<Map<String, Object?>> calls) => database.saveFile(
+      FileRow(path: pscCallsPath, body: jsonEncode(calls), fetchedAt: now),
     );
 
     setUp(() async {
       await feed.refresh();
-      await readHomepage();
+      await list([call]);
+      await feed.updatePhoneItems();
     });
 
-    test("are the workflow's items for this year's recruitments", () async {
+    test('are jobs in the feed, also once the list has moved on', () async {
+      expect((await feed.item(id))?.topic, 'jobs');
+
+      await list(const []);
+      await feed.refresh();
       await feed.updatePhoneItems();
 
-      final item = await feed.item(education);
-      expect(item?.topic, 'jobs');
-      expect(item?.issuer, 'Public Service Commission');
-      expect(item?.firstSeen, now);
-      expect(await feed.item(legal), isNotNull);
-      expect(await feed.item('jobs-psc-1693975072'), isNull);
+      expect((await feed.item(id))?.links, contains('pdf_en'));
     });
 
-    test('leave an item the workflow published before as it was', () async {
+    test('take the new link of a PDF put up again, as first seen', () async {
+      const pdf = 'https://psc.gov.lk/psc_announcements/2026/c1e4.pdf';
       final seen = now;
-      remote.putMonth('2026-09', [
-        item(legal, '2026-09-15', topic: 'jobs', headline: 'From the workflow'),
-      ]);
-      await feed.refresh();
-      now = now.add(const Duration(hours: 3));
+      now = now.add(const Duration(hours: 6));
 
+      await list([
+        {
+          ...call,
+          'links': {'pdf_en': pdf, 'page': '$pscPage'},
+        },
+      ]);
       await feed.updatePhoneItems();
 
-      final kept = await feed.item(legal);
-      expect(kept?.headlineEn, 'From the workflow');
-      expect(kept?.firstSeen, seen);
+      final job = await feed.item(id);
+      expect(job?.links['pdf_en'], pdf);
+      // Made again, it would alert again.
+      expect(job?.firstSeen, seen);
     });
 
-    test("stay when the workflow's rates catch up with the phone's", () async {
-      await feed.updatePhoneItems();
-      remote.files[FeedRepository.usdLkrPath] = jsonEncode({
-        'source': 'frankfurter',
-        'rates': [
-          {'date': '2026-10-14', 'rate': 331},
-        ],
-      });
-      await feed.refresh();
+    test('are all that stays of its announcements: neither its lists of people '
+        'appointed that an earlier version stored nor those a month file '
+        'brings back', () async {
+      final appointed = item(
+        'jobs-psc-1795080610',
+        '2026-11-19',
+        topic: 'jobs',
+        headline: 'Recruitment to the Post of Assistant Registrar General',
+      );
+      await database.addPhoneItems([
+        ItemsCompanion.insert(
+          id: 'jobs-psc-1796977647',
+          month: AppDatabase.phoneMonth,
+          published: '2026-12-11',
+          topic: 'jobs',
+          search: '',
+          json: jsonEncode({...appointed, 'id': 'jobs-psc-1796977647'}),
+          firstSeen: now,
+        ),
+      ]);
+      remote.putMonth('2026-11', [appointed]);
 
-      await feed.updatePhoneItems();
+      for (final others in [
+        const <Map<String, Object?>>[],
+        [item('gazette-2515-01', '2026-11-17')],
+      ]) {
+        remote.putMonth('2026-11', [appointed, ...others]);
+        await feed.refresh();
+        expect(await ids(), contains('jobs-psc-1795080610'));
+        await feed.updatePhoneItems();
+        expect(await ids(), isNot(contains(startsWith('jobs-psc-1'))));
+      }
 
-      expect(await feed.item(education), isNotNull);
-      expect(await feed.item(legal), isNotNull);
+      expect(await ids(), contains(id));
     });
   });
 

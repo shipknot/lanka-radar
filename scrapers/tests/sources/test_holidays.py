@@ -1,5 +1,7 @@
+import json
 from collections.abc import Callable
 from datetime import date
+from pathlib import Path
 
 import httpx
 
@@ -7,6 +9,7 @@ from lanka_radar.sources import holidays
 from lanka_radar.store import Store
 
 CALENDAR = "google_holidays_lk.ics"
+TAMIL_NAMES = Path(__file__).parents[3] / "app/assets/holidays_ta.json"
 
 
 def event(start: str, summary: str, description: str) -> str:
@@ -57,6 +60,45 @@ def test_unfolds_long_lines() -> None:
     ]
 
 
+def test_the_official_list_replaces_the_calendars_year(
+    fixture_bytes: Callable[[str], bytes],
+) -> None:
+    calendar = holidays.parse(fixture_bytes(CALENDAR).decode("utf-8"))
+    found = holidays.with_official(calendar)
+    of_2027 = [holiday for holiday in found if holiday.day.year == 2027]
+
+    assert len(of_2027) == 25
+    # The calendar leaves this day out, and it marks the ones that depend on the moon.
+    assert holidays.Holiday(date(2027, 5, 20), "Day after Vesak Full Moon Poya Day", False) in found
+    assert holidays.Holiday(date(2027, 3, 10), "Eid al-Fitr", False) in found
+    assert not any(holiday.tentative for holiday in of_2027)
+    assert [holiday for holiday in found if holiday.day.year == 2026] == [
+        holiday for holiday in calendar if holiday.day.year == 2026
+    ]
+
+
+def test_the_calendar_only_adds_days_declared_after_the_official_list() -> None:
+    calendar = [
+        holidays.Holiday(date(2027, 5, 16), "Eid al-Adha", True),
+        holidays.Holiday(date(2027, 5, 18), "Hajj Festival", True),
+        holidays.Holiday(date(2027, 5, 19), "Buddha Purnima", False),
+        holidays.Holiday(date(2027, 6, 2), "Election Day", False),
+        holidays.Holiday(date(2028, 1, 11), "Duruthu Full Moon Poya Day", True),
+    ]
+
+    found = holidays.with_official(calendar)
+
+    assert len(found) == 27
+    assert holidays.Holiday(date(2027, 5, 17), "Eid al-Adha", False) in found
+    assert [holiday for holiday in calendar if holiday in found] == calendar[3:]
+
+
+def test_the_app_knows_the_official_names_in_tamil() -> None:
+    tamil = json.loads(TAMIL_NAMES.read_text("utf-8"))
+
+    assert {name for listed in holidays.OFFICIAL.values() for name in listed} <= set(tamil)
+
+
 def test_run_keeps_2026_onwards(make_web: Callable[..., object], store: Store) -> None:
     calendar = event("20251225", "Christmas Day", "Public holiday") + event(
         "20260115", "Tamil Thai Pongal Day", "Public holiday"
@@ -67,6 +109,7 @@ def test_run_keeps_2026_onwards(make_web: Callable[..., object], store: Store) -
 
     dataset = store.read_dataset("holidays")
     assert dataset is not None
-    assert dataset["holidays"] == [
-        {"date": "2026-01-15", "name": "Tamil Thai Pongal Day", "tentative": False}
+    assert dataset["holidays"][:2] == [
+        {"date": "2026-01-15", "name": "Tamil Thai Pongal Day", "tentative": False},
+        {"date": "2027-01-15", "name": "Tamil Thai Pongal Day", "tentative": False},
     ]

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:lanka_radar/app/home_tabs.dart';
+import 'package:lanka_radar/core/alerts/holiday_reminders.dart';
 import 'package:lanka_radar/core/alerts/notifier.dart';
 import 'package:lanka_radar/core/alerts/weekly_alerts.dart';
 import 'package:lanka_radar/core/data/feed_repository.dart';
@@ -14,10 +15,12 @@ import 'package:lanka_radar/features/prices/price_book.dart';
 /// for fuel prices, holidays and power cuts. A tap on the home-screen widget
 /// opens its tab the same way.
 class NotificationRouter {
-  NotificationRouter(this._feed, this.tabs);
+  NotificationRouter(this._feed, this.tabs, {DateTime Function()? now})
+    : _now = now ?? DateTime.now;
 
   final FeedRepository _feed;
   final TabSelection tabs;
+  final DateTime Function() _now;
   final navigatorKey = GlobalKey<NavigatorState>();
 
   Future<void> open(String? payload) async {
@@ -26,7 +29,13 @@ class NotificationRouter {
         _goHome();
         tabs.openPrices(page: PricePage.fuel);
       case holidaysPayload:
-        showTab(HomeTab.dates);
+        _goHome();
+        // The reminder comes the evening before.
+        final now = _now();
+        final evening = now.hour >= reminderHour;
+        tabs.openDates(
+          DateTime(now.year, now.month, now.day + (evening ? 1 : 0)),
+        );
       case powerPayload:
         showTab(HomeTab.power);
       default:

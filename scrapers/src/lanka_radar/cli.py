@@ -73,6 +73,9 @@ def run(
         name: entry for name, entry in report.get("sources", {}).items() if name in sources
     }
     alerting = status.take_alerts(report) if alert else []
+    # The PSC's "recruitments" were lists of people already appointed, not jobs.
+    for item in store.read_items("jobs-psc-"):
+        store.drop_item(item["id"])
     store.write_latest()
     store.write_months()
     store.write_texts()

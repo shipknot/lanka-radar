@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lanka_radar/core/data/power_cuts.dart';
@@ -57,6 +58,99 @@ void main() {
     // About 40 m and 80 m north of it.
     expect(spot.covers((lat: 7.03881, lon: 79.96877)), isTrue);
     expect(spot.covers((lat: 7.03917, lon: 79.96877)), isFalse);
+  });
+
+  group('the cuts around a place', () {
+    /// A point this many kilometres north and east of home.
+    GeoPoint from(double north, double east) => (
+      lat: gampahaHome.lat + north / 111.195,
+      lon: gampahaHome.lon + east / 110.344,
+    );
+    Outage breakdown(List<GeoPoint> shape) => Outage(
+      kind: OutageKind.breakdown,
+      customers: 1,
+      shapes: [shape],
+      time: DateTime(2026, 10, 20, 9),
+    );
+
+    test('come nearest first, up to 10 km, without those that cover it', () {
+      final around = cutsAround([
+        breakdown([from(0, 11)]),
+        breakdown([from(-6, 0)]),
+        breakdown([from(0, 0)]),
+        breakdown([from(0, 3)]),
+        breakdown([from(3, -3)]),
+      ], gampahaHome);
+
+      expect(
+        [for (final near in around) near.km.toStringAsFixed(1)],
+        ['3.0', '4.2', '6.0'],
+      );
+      // East, north-west and south, as parts of a turn from north.
+      expect(
+        [for (final near in around) near.turn.toStringAsFixed(3)],
+        ['0.250', '0.875', '0.500'],
+      );
+      expect(around.first.cut.shapes, isEmpty);
+    });
+
+    test('are where the middle of their nearest line is', () {
+      final near = cutsAround([
+        Outage(
+          kind: OutageKind.maintenance,
+          customers: 200,
+          shapes: [
+            [from(8, 0), from(9, 0)],
+            [from(1, 1), from(1, 3)],
+          ],
+        ),
+      ], gampahaHome).single;
+
+      expect(near.km, closeTo(math.sqrt(1 + 4), 0.01));
+      expect(near.turn, closeTo(math.atan2(2, 1) / (2 * math.pi), 0.001));
+    });
+
+    test('are the same from an answer thinned to its middles, with one '
+        'listed by two areas kept once', () {
+      final answer = fixture('edlcare_outages_49.json');
+      final entries = jsonDecode(answer) as List<Object?>;
+      final thinned = thinnedOutages(entries);
+      final point = from(1.5, 2);
+
+      expect(jsonEncode(thinned).length, lessThan(answer.length / 5));
+      final whole = cutsAround(outagesFrom(entries), point);
+      expect(whole, hasLength(greaterThan(5)));
+      final around = cutsAround([
+        ...outagesFrom(thinned),
+        ...outagesFrom(thinned),
+      ], point);
+      expect(
+        [for (final near in around) near.km.toStringAsFixed(3)],
+        [for (final near in whole) near.km.toStringAsFixed(3)],
+      );
+      expect(
+        [for (final near in around) near.cut.customers],
+        [for (final near in whole) near.cut.customers],
+      );
+    });
+  });
+
+  test('the power is back when the last cut ends, if each has an end', () {
+    Outage work(DateTime? end) => Outage(
+      kind: OutageKind.maintenance,
+      customers: 1,
+      shapes: const [],
+      time: end,
+    );
+    final noon = DateTime(2026, 10, 20, 12);
+    final five = DateTime(2026, 10, 20, 17);
+    DateTime? until(List<Outage> outages) =>
+        PlaceCuts(place: home, outages: outages).until;
+
+    expect(until([work(five), work(noon)]), five);
+    expect(until([work(five), work(null)]), isNull);
+    expect(until([work(five), outages.first]), isNull);
+    expect(until(const []), isNull);
   });
 
   test('provinces and areas are read with their names trimmed', () {

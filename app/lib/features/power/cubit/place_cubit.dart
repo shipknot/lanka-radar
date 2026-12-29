@@ -62,8 +62,6 @@ final class PlaceState extends Equatable {
       ? 'Set its location'
       : null;
 
-  bool get canSave => missing == null && changed;
-
   /// The areas of the draft's province; null while unknown.
   List<CebRegion>? get provinceAreas =>
       draft.province == null ? null : areas[draft.province!.id];

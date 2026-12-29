@@ -6,7 +6,7 @@ enum AlertSwitch {
   prices('Prices', on: true),
   exams('Exams', on: true),
   jobs('Jobs', on: true),
-  rates('USD/LKR moves', on: true),
+  rates('US dollar', on: true),
   holidays('Holiday reminders', on: true),
   power('Power cuts', on: true),
   taxes('Taxes and imports', on: true),

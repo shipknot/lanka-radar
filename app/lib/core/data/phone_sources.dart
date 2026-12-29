@@ -328,23 +328,22 @@ class EdlCare {
   }
 }
 
-/// The Public Service Commission's homepage, with its latest announcements
-/// ([parsePscAnnouncements] reads them).
+/// The Public Service Commission's list of announcements
+/// ([parsePscCalls] reads it).
 class Psc {
   Psc({http.Client? client}) : _client = client ?? http.Client();
 
   final http.Client _client;
 
-  Future<List<PscAnnouncement>> announcements() async {
+  /// The feed items of the calls for applications on the list.
+  Future<List<Map<String, Object?>>> calls() async {
     final response = await _client
         .get(pscPage, headers: {'User-Agent': userAgent})
         .timeout(_timeout);
     if (response.statusCode != 200) {
       throw SourceException('PSC', response.statusCode);
     }
-    return parsePscAnnouncements(
-      utf8.decode(response.bodyBytes, allowMalformed: true),
-    );
+    return parsePscCalls(utf8.decode(response.bodyBytes, allowMalformed: true));
   }
 }
 

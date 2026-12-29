@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The home-screen widget (RadarWidget.kt): a line for a power cut at a place
-     when there is one, then Petrol 92, Diesel, USD/LKR and the next holiday
-     two by two, and how old the numbers are when they are old. The texts here
-     are what the widget picker shows; the widget sets each one as it draws. -->
+     when there is one, then Petrol 92, Diesel, the US dollar and the next
+     holiday two by two, and how old the numbers are when they are old. The
+     texts here are what the widget picker shows; the widget sets each one as
+     it draws. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_background"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:paddingStart="14dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="12dp">
 
     <LinearLayout
         android:id="@+id/cut"
@@ -101,7 +105,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:drawableStart="@drawable/widget_rise"
-                    android:drawablePadding="1dp"
+                    android:drawablePadding="4dp"
                     android:fontFamily="sans-serif-medium"
                     android:gravity="center_vertical"
                     android:maxLines="1"
@@ -115,7 +119,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:drawableStart="@drawable/widget_fall"
-                    android:drawablePadding="1dp"
+                    android:drawablePadding="4dp"
                     android:fontFamily="sans-serif-medium"
                     android:gravity="center_vertical"
                     android:maxLines="1"
@@ -178,7 +182,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:drawableStart="@drawable/widget_rise"
-                    android:drawablePadding="1dp"
+                    android:drawablePadding="4dp"
                     android:fontFamily="sans-serif-medium"
                     android:gravity="center_vertical"
                     android:maxLines="1"
@@ -192,7 +196,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:drawableStart="@drawable/widget_fall"
-                    android:drawablePadding="1dp"
+                    android:drawablePadding="4dp"
                     android:fontFamily="sans-serif-medium"
                     android:gravity="center_vertical"
                     android:maxLines="1"
@@ -262,7 +266,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:drawableStart="@drawable/widget_rise"
-                    android:drawablePadding="1dp"
+                    android:drawablePadding="4dp"
                     android:fontFamily="sans-serif-medium"
                     android:gravity="center_vertical"
                     android:maxLines="1"
@@ -276,7 +280,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:drawableStart="@drawable/widget_fall"
-                    android:drawablePadding="1dp"
+                    android:drawablePadding="4dp"
                     android:fontFamily="sans-serif-medium"
                     android:gravity="center_vertical"
                     android:maxLines="1"

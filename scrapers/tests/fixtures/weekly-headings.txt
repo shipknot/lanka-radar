@@ -1,0 +1,229 @@
+# Lines of the weekly gazettes as the reader takes them from the pages, around some of their
+# headings: page, column, top, middle, size, b for bold, text.
+# 2026-09-11
+  4 0  119.2  293.6  14.0 b Post - Vacant
+  4 0  146.2  293.8  11.0 b PUBLIC SERVICE COMMISSION
+  4 0  168.2  293.8  11.0 b MINISTRY OF PORTS AND CIVIL AVIATION
+  4 0  189.2  293.8  11.0 b Merchant Shipping Secretariat
+  4 0  210.7  293.9  10.0 - APPLICATIONS are invited from Sri Lankan citizens who fulfill the qualifications for the following vacancies at the
+  4 0  222.7  203.2  10.0 - Merchant Shipping Secretariat under the Ministry of Ports and Civil Aviation.
+  4 0  320.8  293.8  10.0 b RECRUITMENT FOR THE POSTS OF EXAMINER (ENGINEERING) AND PORT STATE
+  4 0  332.8  294.0  10.0 b CONTROLLER (ENGINEERING) IN THE MERCHANT SHIPPING SECRETARIAT OF THE MINISTRY
+  4 0  344.8  293.9  10.0 b OF PORTS AND CIVIL AVIATION - 2026
+  4 0  368.6  293.9  10.0 - APPLICATIONS are hereby invited from Sri Lankan citizens who possess the qualifications specified in Section 02 hereof
+  4 0  380.6  293.8  10.0 - to fill the vacancies in the posts of Examiner (Engineering) and Port State Controller (Engineering) of the Merchant Shipping
+  4 0  392.6  187.8  10.0 - Secretariat functioning under the Ministry of Ports and Civil Aviation.
+  4 0  473.9  135.5  10.0 - Closing Date for Applications: - 12.10.2026
+  9 0  481.5  301.3  11.0 b RECRUITMENT FOR THE POST OF LEGAL OFFICER OF THE MERCHANT SHIPPING
+  9 0  493.5  301.4  11.0 b SECRETARIAT OF THE MINISTRY OF PORTS AND CIVIL AVIATION - 2026
+  9 0  518.0  301.4  10.0 - APPLICATIONS are invited from Sri Lankan citizens who fulfill the qualifications specified in Section 02 of this notice for
+  9 0  530.0  273.8  10.0 - the post of Legal Officer of the Merchant Shipping Secretariat under the Ministry of Ports and Civil Aviation.
+  9 0  596.4  143.2  10.0 - Closing Date for Applications: - 12.10.2026
+# 2026-09-18
+  4 0  119.2  293.8  14.0 b Examinations, Results of Examinations & c.
+ 10 0  223.2  293.8  11.0 b MINISTRY OF EDUCATION, HIGHER EDUCATION AND VOCATIONAL EDUCATION
+ 10 0  247.2  293.8  11.0 b Vocational Education Division
+ 10 0  271.6  293.9  10.0 - NATIONAL APPRENTICE & INDUSTRIAL TRAINING AUTHORITY (NAITA)
+ 10 0  295.6  293.8  10.0 - Industrial Engineering Training Institute (IETI) - Moratuwa
+ 10 0  319.6  293.8  10.0 - recruiting apprentices for full-time courses - january 2027 batch
+ 10 0  343.6  293.9  10.0 - APPLICATIONS are invited from eligible candidates to enroll in the following courses conducted at the Industrial
+ 10 0  355.6  243.2  10.0 - Engineering Training Institute (IETI), Moratuwa, a joint project between Sri Lanka and Germany.
+ 13 0  748.5  262.0  10.0 - • Deadline : Applications must be received before 15.10.2026.
+ 14 0  236.5  257.8  12.0 b Industrial Engineering Training Institute - Moratuwa
+ 14 0  250.3  257.8  12.0 b Apprentice Recruitment Application
+ 14 0  277.9  257.8  12.0 b January 2027
+# 2026-09-25
+  4 0  119.2  293.6  14.0 b Post - Vacant
+ 22 0  394.3  294.0  11.0 b PUBLIC SERVICE COMMISSION
+ 22 0  418.3  294.0  11.0 b Ministry of Trade, Commerce, Food Security and Cooperative Development
+ 22 0  442.8  294.0  10.0 - RECRUITMENT TO THE POST OF LEGAL OFFICER (GRADE III OF THE EXECUTIVE SERVICE
+ 22 0  454.8  294.0  10.0 - CATEGORY) ON OPEN BASIS OF THE DEPARTMENT OF MEASUREMENT UNITS, STANDARDS AND
+ 22 0  466.8  294.1  10.0 - SERVICES - 2026
+ 22 0  490.8  294.0  10.0 - I hereby kindly notify on the order of the Public Service Commission that it has ordered to extend the closing date for calling
+ 22 0  502.8  294.0  10.0 - applications on Recruitment to the Post of Legal Officer (Grade III of the Executive Service Category) on Open Basis of the
+ 22 0  514.8  294.0  10.0 - Department of Measurement Units, Standards and Services given under Section 8(i) of the Gazette Notification published in
+ 22 0  526.8  264.1  10.0 - the Gazette No. 2477 dated 20.02.2026 of the Democratic Socialist Republic of Sri Lanka up to 09.10.2026.
+ 37 0  119.2  301.1  14.0 b Examinations, Results of Examinations & c.
+ 37 0  146.1  174.3  10.0 b PUBLIC SERVICE COMMISSION
+ 37 0  168.5  174.3  11.0 b Ministry of Labour
+ 37 0  192.0  174.3  10.0 - DEPARTMENT OF LABOUR
+ 37 0  215.0  174.3  10.0 - Limited Competitive Examination For Recruitment
+ 37 0  226.5  174.3  10.0 - To The Post of Assistant Commissioner of Labour
+ 37 0  238.0  174.3  10.0 - (Departmental) Executive Service Category (Grade
+ 37 0  249.5  174.3  10.0 - III) of The Department of Labour- 2026
+ 37 0  272.5  174.4  10.0 - APPLICATIONS are invited, under the derection of the
+ 37 0  284.0  174.3  10.0 - Public Service Commission, from Labour Officers (Grade
+ 37 0  295.5  174.3  10.0 - I) in active service in this Department as on 23.10.2026
+ 37 0  307.0  174.3  10.0 - and possessing the bellow qualifications in order to fill 09
+ 37 0  318.5  174.3  10.0 - vacancies under limited stream in the posts of Assistant
+ 37 0  410.5  174.3  10.0 - will open on 28th September, 2026 at 9.00 am and will close
+ 37 0  422.0  174.3  10.0 - on 23rd October 2026 at 9.00 pm. This Examination will
+ 37 1  146.1  427.8  10.0 - 02. Conditions of Employment and Service Conditions:
+ 37 1  157.6  442.7  10.0 - i. This post is permanent and pensionable. You
+ 37 1  168.5  450.8  10.0 - should contribute to Widow/Widower and
+ 37 1  180.6  450.8  10.0 - orphans' pension scheme and should pay
+ 37 1  192.0  450.8  10.0 - contributions as may be prescribed by the
+ 37 1  203.6  415.9  10.0 - government from time to time.
+# 2026-10-16
+  4 0  117.2  293.6  14.0 b Post - Vacant
+ 13 0  533.2  301.1  10.0 b SRI LANKA AIR FORCE
+ 13 0  557.2  301.1  10.0 b Sri Lanka Regular / Volunteer Air Force Airwomen Vacancies
+ 13 0  581.0  301.6  10.0 - 1. Vacancies exist in the Regular / Volunteer Force of the Sri Lanka Air Force for Airwomen in the Trades given below and
+ 13 0  593.0  200.9  10.0 - the required minimum and specific qualifications are stated below.
+ 14 0  428.1  293.6  10.0 b DIRECT ENTRY AIRMEN/AIRWOMEN VACANCIES EXISTING IN THE SRI LANKA VOLUNTEER AIR
+ 14 0  440.1  293.6  10.0 b FORCE
+ 14 0  463.9  164.7  10.0 - 4. Educational and Professional Qualifications Required:
+ 18 0  311.3  301.8  10.0 - a. Applicants should complete all the sections of the application form correctly and in order as per the format below
+ 18 0  323.3  311.3  10.0 - and should be forwarded under registered post cover to: "CHIEF RECRUITING OFFICER, SRI LANKA AIR
+ 18 0  335.3  311.3  10.0 - FORCE TRADE TRAINING SCHOOL, EKALA, KOTUGODA" so as to reach not later than 12.00 noon on
+ 18 0  347.0  311.3  10.0 - 31 st October, 2026. The envelope enclosing the application should be marked "APPLICATION FOR REGULAR
+ 24 0  119.2  294.2  11.0 b Extension of The Closing Date For Applications
+ 24 0  142.9  294.2  10.0 b JUDICIAL SERVICE COMMISSION
+ 24 0  165.2  294.2  11.0 b Appointment of members to the Boards of Review (Panel) required to establish Agrarian Boards of
+ 24 0  176.7  294.2  11.0 b Review
+ 24 0  200.2  294.3  10.0 - THE clause relating to the closing date for applications stated in the notification for "Appointment of members to the Boards
+ 24 0  211.7  294.3  10.0 - of Review (Panel) required to established Agrarian Boards of Review" published in Section (IIA) of Part I of the Gazette of
+ 24 0  223.2  260.2  10.0 - the Democratic Socialist Republic of Sri Lanka No. 2497 dated 10.07.2026 is hereby amended as follows:
+ 24 0  246.2  294.3  10.0 - "All applications should be sent to the, Judicial Service Commission Secretariat on or before the 10th of November, 2026"
+ 33 0  415.5  301.5  14.0 b Examinations, Results of Examinations & c.
+ 37 0  584.1  174.7  11.0 b DEPARTMENT OF CENSUS AND
+ 37 0  595.7  174.7  11.0 b STATISTICS
+ 37 0  618.4  179.3  10.0 b Second Efficiency Bar Examination for Grade I
+ 37 0  629.4  174.8  10.0 b Statistical Officers in the Department of Census and
+ 37 0  640.4  174.8  10.0 b Statistics - 2017 (2026)
+ 37 0  663.2  174.8  10.0 - 01. It is hereby announced that the second Efficiency
+ 37 0  675.2  184.3  10.0 - Bar Examination for Grade I Statistical Officer will
+ 37 0  687.2  184.3  10.0 - be conducted in January 2027 by the Department
+ 37 1  632.1  437.3  10.0 - Acceptance of online applications will open at 09.00
+ 37 1  643.7  437.3  10.0 - a.m. on 19 th October 2026 and close at 09.00 p.m. on
+ 37 1  655.7  437.3  10.0 - 13 th November 2026. Once the application is published
+ 37 1  668.1  437.3  10.0 - online, download it and fill in the relevant sections of
+# 2026-10-23
+  4 0  119.2  293.6  14.0 b Post - Vacant
+  4 0  146.2  167.1  11.0 b MINISTRY OF JUS TICE AND NATIONAL
+  4 0  158.2  167.0  11.0 b INTEGRATION
+  4 0  181.2  167.0  11.0 b Recruitment to the Post of Labour Tribunal
+  4 0  193.2  167.0  11.0 b Assistant Secretary
+  4 0  216.7  167.1  10.0 - APPLICATIONS are invited from the Management Service
+  4 0  228.7  167.0  10.0 - Officers - Grade I in the Combined Services to recruit
+  4 0  240.7  167.0  10.0 - suitable officers to fill Thirteen (13) posts of Labour Tribunal
+  4 0  300.7  167.0  10.0 - Integration should be sent by registered post to reach the
+  4 0  312.9  167.0  10.0 b "Secretary, Office of the Secretary Labour Tribunals,
+  4 0  322.8  167.0  10.0 - No.19, Sri Sangaraja Mawatha, Colombo 10" on or
+  4 0  335.3  167.0  10.0 - before the closing date of application as mentioned below.
+  4 0  347.8  167.0  10.0 - The words "Recruitment to the Post of Labour Tribunal
+  4 0  360.3  167.0  10.0 b Assistant Secretary in the Labour Tribunal Secretariat"
+  4 0  372.7  167.0  10.0 - should be written on the top left-hand corner of the envelope
+  4 0  384.7  111.7  10.0 - containing the application form.
+  4 0  407.9  143.4  10.0 b Closing date of application will be 23.11.2026
+  5 0  226.7  301.3  11.0 b MINISTRY OF JUSTICE AND NATIONAL INTEGRATION
+  5 0  251.4  301.3  10.0 b Specimen Application Form
+  5 0  274.7  301.3  11.0 b For the Post of Labour Tribunal Assistant Secretary
+# 2026-10-30
+  4 0  116.0  293.2  14.0 b Posts - Vacant
+  8 0  389.1  167.1  11.0 b REGISTRAR GENERAL'S DEPARTMENT
+  8 0  412.3  167.0  11.0 b Recruitment to Grade III of the Office Employees'
+  8 0  424.4  167.0  11.0 b Service of the Combined Service
+  8 0  653.1  176.5  10.0 - Service" clearly marked on the top left corner of the
+  8 0  666.4  176.5  10.0 - envelope, to reach the address given below on or before
+  8 0  677.1  176.5  10.0 - 20 th November 2026 Applications received after the
+ 11 0  338.1  301.3  11.0 b Recruitment for vacancies in the Office Employees' Service
+ 11 0  590.3  301.5  11.0 b DEPARTMENT OF THE REGISTRAR GENERAL
+ 11 0  608.2  301.5  11.0 b Recruitment To Posts In Grade III Of The Office Employees' Service of The Combined Service
+ 14 0  119.2  293.2  11.0 b PARLIAMENT OF SRI LANKA
+ 14 0  141.2  293.2  11.0 b Vacancies
+ 14 0  163.7  293.3  10.0 - APPLICATIONS are invited from the citizens of Sri Lanka who are physically sound and of excellent moral character for
+ 14 0  175.7  214.8  10.0 - the following vacant posts on the staff of Secretary-General of Parliament as below.
+ 14 0  199.7  293.2  10.0 - Applications prepared in accordance with the specimen given below should be sent only under registered post along
+ 14 0  211.7  293.2  10.0 - with the copies of certificates of educational/professional, and service experience, to reach the "Secretary-General of
+ 14 0  223.7  293.2  10.0 - Parliament, Parliament of Sri Lanka, Sri Jayewardenepura Kotte" on or before 16.11.2026 indicating the post applied
+ 18 0  394.5  293.6  11.0 b PARLIAMENT OF SRI LANKA
+ 18 0  417.2  293.6  10.0 b Specimen Application Form
+ 30 0  131.1  167.0  11.0 b MINISTRY OF EDUCATION, HIGHER
+ 30 0  143.1  167.3  11.0 b EDUCATION AND VOCATIONAL
+ 30 0  155.1  167.0  11.0 b EDUCATION
+ 30 0  177.2  167.0  11.0 b Department of Technical Education and Training
+ 30 0  199.7  167.0  10.0 - REGISTRATION OF EXTERNAL RESOURCE
+ 30 0  211.7  166.9  10.0 - PERSONS AS VISITING INSTRUCTORS FOR
+ 30 0  223.7  167.1  10.0 - ACADEMIC YEAR 2027
+ 30 0  247.7  167.1  10.0 - APPLICATIONS are invited from suitably qualified
+ 30 0  259.7  167.0  10.0 - persons for recruitment as visiting staff at Technical
+ 30 0  271.7  167.0  10.0 - Colleges and Colleges of Technology under the Department
+ 30 0  283.7  167.0  10.0 - of Technical Education and Training for the academic year
+ 30 0  295.7  167.0  10.0 - 2027. Applications shall be submitted online through the
+ 30 0  307.7  167.0  10.0 - official website of Department of Technical Education and
+ 30 0  319.1  217.1   5.8 - th
+ 30 0  319.7  167.0  10.0 - Training, www.dtet.gov.lk on or before 07 December 2026.
+ 34 0  119.2  293.8  14.0 b Examinations, Results of Examinations & c.
+ 34 0  153.6  293.6  11.0 b MINISTRY OF EDUCATION, HIGHER EDUCATION AND VOCATIONAL EDUCATION
+ 34 0  177.8  293.6  11.0 b DEPARTMENT OF TECHNICAL EDUCATION AND TRAINING
+ 34 0  201.4  293.6  10.0 - ADMISSION OF STUDENTS TO COURSES CONDUCTED
+ 34 0  223.4  293.7  10.0 - AT COLLEGES OF TECHNOLOGY/ TECHNICAL COLLEGES - 2027
+ 34 0  243.1  293.3  10.0 - 01. Applications are invited from eligible candidates for courses offered at Colleges of Technology and Technical Colleges,
+ 34 0  254.1  301.8  10.0 - as listed in this notification. Students will be selected for admission based on their qualifications, merit order, and the
+ 34 0  265.1  131.6  10.0 - capacity available in each course.
+ 34 0  331.1  301.8  10.0 - Prepare an application on an A4 sheet following the "Specimen Application Form" in this notification. Send your
+ 34 0  342.1  301.8  10.0 - completed application in Registered Cover to the Director or Principal of the respective College of Technology/
+ 34 0  353.1  239.2  10.0 - Technical College by 04.12.2026 or hand it over to the college's Career Guidance Unit.
+ 41 0  119.2  301.3  11.0 b Details of courses to be conducted in Colleges of Technology/ Technical Colleges
+ 41 0  132.4  301.3  11.0 b NVQ Level 3/4 courses in the Academic Year 2027
+ 41 0  157.7  301.3  11.0 b Agriculture and Livestock Sector -Full-Time Courses
+# 2026-11-06
+  4 0  116.0  293.2  14.0 b Posts - Vacant
+  4 0  137.2  293.9  11.0 b MINISTRY OF RURAL DEVELOPMENT, SOCIAL SECURITY AND COMMUNITY
+  4 0  149.2  293.7  11.0 b EMPOWERMENT
+  4 0  173.2  293.7  11.0 b Department of Social Services Vocational Instructor (Grade III)
+  4 0  197.7  293.8  10.0 - APPLICATIONS are hereby invited from citizens of Sri Lanka for the recruitment of 15 Vocational Instructors to fill the
+  4 0  209.7  293.7  10.0 - vacancies in the posts of Vocational Instructor at the Vocational Training Centers operated under the Department of Social
+  4 0  221.7  293.7  10.0 - Services. Applications prepared in accordance with the specimen format given below should be sent by post or delivered by
+  4 0  233.7  293.7  10.0 - hand to the Director, Department of Social Services, 2nd Floor,, Sethsiripaya Stage II, Battaramulla, to reach on or before
+  4 0  245.3  293.7  10.0 - 30 th November 2026. The words "Recruitment to the Post of Vocational Instructor" should be indicated on the top left-hand
+# 2026-12-04
+  4 0  116.0  293.2  14.0 b Posts - Vacant
+  4 0  145.5  293.6  11.0 b SRI LANKA ARMY REGULAR FORCE
+  4 0  171.2  293.6  10.0 b Calling For Applications for The Enlistment Officer Cadets to The Regular Force of The Sri Lanka Army
+  4 0  197.0  293.7  10.0 - APPLICATIONS are invited for the post of Officer Cadet in the Regular Force of the Sri Lanka Army. The selected candidates
+  4 0  210.0  293.6  10.0 - will be trained at Sri Lanka Military Academy. After successful completion of the said Military training, Officer Cadets will
+  4 0  223.0  293.6  10.0 - be Commissioned as Officers in the Regular Force of the Army in the Commencing Rank of Second Lieutenant with a
+  4 0  236.0  265.6  10.0 - Bachelor of Science (Bsc) Degree in Military Studies and will be posted to an Arm or Service of the Army.
+  7 0  651.6  311.6  10.0 - to the Directorate of Personnel Administration. Sri Lanka Army Headquarters, Defence Headquarters Complex,
+  7 0  664.1  311.5  10.0 - Akuregoda Road, Battaramulla, to reach there not later than 12.00 hrs on 31 December 2026 by the registered post .
+  9 0  118.5  178.5  10.0 b MINISTRY OF FISHERIES, AQUATIC AND
+  9 0  131.2  174.9  10.0 b OCEAN RESOURCES DEPARTMENT OF
+  9 0  143.2  174.7  10.0 b FISHERIES AND AQUATIC RESOURCES
+  9 0  166.5  174.9  11.0 b Recruitment to the post of Marine Engineer
+  9 0  178.5  174.8  11.0 b (Fisheries and Aquatic Resources) Grade III (in
+  9 0  190.5  174.8  11.0 b the Departmental Executive Category) of the
+  9 0  202.5  174.8  11.0 b Department of Fisheries and
+  9 0  214.5  174.8  11.0 b Aquatic Resources - 2026
+  9 0  239.0  174.8  10.0 - APPLICATIONS are invited from the citizens of Sri
+  9 0  251.0  174.7  10.0 - Lanka who have fulfilled the qualifications mentioned in
+  9 0  263.0  174.7  10.0 - the advertisement for recruitment to the post of Marine
+ 12 0  142.0  180.4  10.0 - i. Applications should be sent by registered post
+ 12 0  153.5  187.0  10.0 - on or before 01.01.2027 to reach the "Director
+ 15 0  119.2  301.5  14.0 b Examinations, Results of Examinations & c.
+ 18 0  503.2  293.6  11.0 b Ministry of Housing, Construction and Water Supply
+ 18 0  525.2  293.6  11.0 b Department of Government Factory
+ 18 0  547.7  293.7  10.0 - OPEN COMPETITIVE EXAMINATION FOR RECRUITMENT TO POSTS IN THE SUPERVISORY
+ 18 0  559.7  293.5  10.0 - MANAGEMENT ASSISTANT - TECHNOLOGICAL SERVICES CATEGORY OF THE DEPARTMENT OF
+ 18 0  571.7  293.7  10.0 - GOVERNMENT FACTORY - 2026
+ 18 0  595.7  293.7  10.0 - APPLICATIONS are invited from Sri Lankan citizens for the open competitive examination to be held in Colombo in
+ 18 0  607.7  293.6  10.0 - March 2027 by the Commissioner General of Examinations to fill the following vacancies in the Department of Government
+ 18 0  619.7  212.4  10.0 - Factory. Applicants who meet the relevant qualifications may apply for both posts.
+ 18 0  720.4  322.1  10.0 - online only. Online applications will open at 9.00 a.m. on 04 th of December 2026 and close at 9.00 p.m. on
+ 18 0  732.4  146.2  10.0 - 01 st of January 2027.
+ 23 0  119.2  301.5  10.0 b PUBLIC SERVICE COMMISSION
+ 23 0  143.2  301.6  10.0 b Competitive Examination For Recruitment To The Post of Labour Officer (Special Grade) In The Management
+ 23 0  155.2  301.5  10.0 b Assistant Supra Grade Service Category of The Department of Labour on Merit Basis 2026
+ 23 0  179.0  301.6  10.0 - APPLICATIONS are invited from qualified Labour Officers in Grade 1 of the Department of Labour to fill, on merit basis,
+ 23 0  191.0  301.5  10.0 - 34 vacancies exist in the post of Labour Officer (Special Grade) in the Management Assistant Supra Grade Service Category
+ 23 0  203.0  148.1  10.0 - of the Department of Labour as at 31.12.2024.
+ 25 1  281.5  457.9  10.0 - Exams/ E.B Exams" and applications can be
+ 25 1  293.5  457.9  10.0 - submitted online only. The receipt of online
+ 25 1  305.5  457.9  10.0 - applications will open on 07.12.2026 at 9.00
+ 25 1  317.5  457.3  10.0 - am and will close on 04.01.2027 at 9.00 pm.
+ 28 0  118.5  293.8  10.0 - Specimen Application Form
+ 28 0  183.6  293.8  10.0 b COMPETITIVE EXAMINATION FOR RECRUITMENT TO THE POST OF
+ 28 0  195.6  293.8  10.0 b LABOUR OFFICER (SPECIAL GRADE) IN THE MANAGEMENT ASSISTANT SUPRA GRADE
+ 28 0  207.6  293.8  10.0 b SERVICE CATEGORY OF THE DEPARTMENT OF LABOUR ON MERIT BASIS 2026
+ 28 0  231.5  127.3  10.0 - 01. Language medium of Examination :

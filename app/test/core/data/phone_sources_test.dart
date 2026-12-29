@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lanka_radar/core/data/phone_sources.dart';
+import 'package:lanka_radar/core/data/psc_jobs.dart';
 
 import '../../helpers/fake_sources.dart';
 
@@ -69,17 +70,17 @@ void main() {
     );
   });
 
-  test("PSC: the homepage's announcements, asked for by name", () async {
+  test('PSC: the calls on its list, asked for by name', () async {
     final asked = <http.Request>[];
     final psc = Psc(
       client: MockClient((request) async {
         asked.add(request);
-        return http.Response.bytes(fixtureBytes('psc_home.html'), 200);
+        return http.Response.bytes(fixtureBytes('psc_calls.html'), 200);
       }),
     );
 
-    expect(await psc.announcements(), hasLength(7));
-    expect(asked.single.url.toString(), 'https://psc.gov.lk/index.php?lang=en');
+    expect(await psc.calls(), hasLength(10));
+    expect(asked.single.url, pscPage);
     expect(asked.single.headers['User-Agent'], userAgent);
   });
 
@@ -89,7 +90,7 @@ void main() {
     );
 
     await expectLater(
-      psc.announcements(),
+      psc.calls(),
       throwsA(
         isA<SourceException>().having((e) => e.statusCode, 'status', 403),
       ),

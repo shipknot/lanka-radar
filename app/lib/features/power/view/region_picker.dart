@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:lanka_radar/app/icons.dart';
+import 'package:lanka_radar/app/kit.dart';
 import 'package:lanka_radar/core/data/power_cuts.dart';
+import 'package:lanka_radar/features/prices/widgets/place_picker.dart';
 
-/// A row that shows the province or area picked and opens [pickRegion].
-class RegionTile extends StatelessWidget {
-  const RegionTile({
+/// The province or area picked; a tap picks another from a sheet.
+class RegionRow extends StatelessWidget {
+  const RegionRow({
+    required this.icon,
     required this.label,
     required this.picked,
     required this.options,
@@ -12,6 +16,7 @@ class RegionTile extends StatelessWidget {
     super.key,
   });
 
+  final TwoTone icon;
   final String label;
   final CebRegion? picked;
 
@@ -22,87 +27,37 @@ class RegionTile extends StatelessWidget {
   /// The options are on their way.
   final bool loading;
 
+  Future<void> _pick(BuildContext context, List<CebRegion> options) async {
+    final name = await pickPlace(
+      context,
+      title: label,
+      places: [for (final option in options) option.name],
+      chosen: picked?.name ?? '',
+    );
+    if (name != null) {
+      onPicked(options.firstWhere((option) => option.name == name));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final options = this.options;
-    final enabled = options != null && options.isNotEmpty;
-    return ListTile(
-      enabled: enabled,
-      title: Text(label),
-      subtitle: Text(
-        picked?.name ?? 'Not picked',
-        style: theme.textTheme.bodyMedium?.copyWith(
-          color: picked == null
-              ? theme.colorScheme.onSurfaceVariant
-              : theme.colorScheme.onSurface,
-        ),
-      ),
-      trailing: loading
+    final ready = options != null && options.isNotEmpty;
+    final colors = Theme.of(context).colorScheme;
+    return EntryRow(
+      icon: icon,
+      iconColor: ready || picked != null ? null : colors.onSurfaceVariant,
+      title: picked?.name ?? label,
+      detail: picked == null ? 'Not picked' : label,
+      end: loading
           ? const SizedBox.square(
-              dimension: 20,
+              dimension: 18,
               child: CircularProgressIndicator(strokeWidth: 2),
             )
-          : const Icon(Icons.chevron_right),
-      onTap: !enabled
-          ? null
-          : () async {
-              final chosen = await pickRegion(
-                context,
-                title: label,
-                options: options,
-                picked: picked,
-              );
-              if (chosen != null) {
-                onPicked(chosen);
-              }
-            },
+          : ready
+          ? Icon(AppIcons.next, size: 16, color: colors.onSurfaceVariant)
+          : null,
+      onTap: ready ? () => _pick(context, options) : null,
     );
   }
 }
-
-/// A sheet listing [options], the [picked] one ticked; gives the one tapped.
-Future<CebRegion?> pickRegion(
-  BuildContext context, {
-  required String title,
-  required List<CebRegion> options,
-  CebRegion? picked,
-}) => showModalBottomSheet<CebRegion>(
-  context: context,
-  showDragHandle: true,
-  isScrollControlled: true,
-  builder: (context) {
-    final theme = Theme.of(context);
-    return ConstrainedBox(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(context).height * 0.7,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
-            child: Text(title, style: theme.textTheme.titleMedium),
-          ),
-          Flexible(
-            child: ListView(
-              shrinkWrap: true,
-              padding: const EdgeInsets.only(bottom: 16),
-              children: [
-                for (final option in options)
-                  ListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 24),
-                    title: Text(option.name),
-                    selected: option == picked,
-                    trailing: option == picked ? const Icon(Icons.check) : null,
-                    onTap: () => Navigator.of(context).pop(option),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  },
-);

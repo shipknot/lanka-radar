@@ -19,6 +19,11 @@ abstract final class AppIcons {
   static const newspaperFilled = IconData(0xe344, fontFamily: _filled);
   static const calendarFilled = IconData(0xe10a, fontFamily: _filled);
   static const lightningFilled = IconData(0xe2de, fontFamily: _filled);
+  static const homePlace = IconData(0xe2c2, fontFamily: _filled);
+  static const workPlace = IconData(0xe0ee, fontFamily: _filled);
+  static const schoolPlace = IconData(0xe62c, fontFamily: _filled);
+  static const familyPlace = IconData(0xe68e, fontFamily: _filled);
+  static const otherPlace = IconData(0xe316, fontFamily: _filled);
 
   static const search = IconData(0xe30c, fontFamily: _outline);
   static const more = IconData(0xe208, fontFamily: _outline);
@@ -37,6 +42,29 @@ abstract final class AppIcons {
   static const check = IconData(0xe182, fontFamily: _outline);
   static const leave = IconData(0xe092, fontFamily: _outline);
   static const phone = IconData(0xe3b8, fontFamily: _outline);
+  static const previous = IconData(
+    0xe138,
+    fontFamily: _outline,
+    matchTextDirection: true,
+  );
+  static const add = IconData(0xe3d4, fontFamily: _outline);
+  static const close = IconData(0xe4f6, fontFamily: _outline);
+  static const share = IconData(0xe408, fontFamily: _outline);
+  static const remove = IconData(0xe4a6, fontFamily: _outline);
+  static const edit = IconData(0xe3b4, fontFamily: _outline);
+  static const locate = IconData(0xe1d8, fontFamily: _outline);
+  static const map = IconData(0xe31a, fontFamily: _outline);
+  static const info = IconData(0xe2ce, fontFamily: _outline);
+  static const recent = IconData(0xe1a0, fontFamily: _outline);
+  static const addToCalendar = IconData(0xe714, fontFamily: _outline);
+  static const clock = IconData(0xe19a, fontFamily: _outline);
+  static const keyboard = IconData(0xe2d8, fontFamily: _outline);
+  static const save = IconData(0xe0ea, fontFamily: _outline);
+  static const saved = IconData(0xe0ea, fontFamily: _filled);
+  static const sliders = IconData(0xe434, fontFamily: _outline);
+  static const bell = IconData(0xe0ce, fontFamily: _outline);
+  static const pdfFile = IconData(0xe702, fontFamily: _outline);
+  static const broadcast = IconData(0xe0f2, fontFamily: _outline);
 
   static const fuel = TwoTone(
     IconData(0xe768, fontFamily: _twoTone),
@@ -101,6 +129,138 @@ abstract final class AppIcons {
   static const scroll = TwoTone(
     IconData(0xeb7a, fontFamily: _twoTone),
     IconData(0xeb7b, fontFamily: _twoTone),
+  );
+  static const jobs = TwoTone(
+    IconData(0xe0ee, fontFamily: _twoTone),
+    IconData(0xe0ef, fontFamily: _twoTone),
+  );
+  static const exams = TwoTone(
+    IconData(0xe62c, fontFamily: _twoTone),
+    IconData(0xe62d, fontFamily: _twoTone),
+  );
+  static const sun = TwoTone(
+    IconData(0xe472, fontFamily: _twoTone),
+    IconData(0xe473, fontFamily: _twoTone),
+  );
+  static const moon = TwoTone(
+    IconData(0xe330, fontFamily: _twoTone),
+    IconData(0xe331, fontFamily: _twoTone),
+  );
+  static const receipt = TwoTone(
+    IconData(0xe3ec, fontFamily: _twoTone),
+    IconData(0xe3f1, fontFamily: _twoTone),
+  );
+  static const scales = TwoTone(
+    IconData(0xe750, fontFamily: _twoTone),
+    IconData(0xe751, fontFamily: _twoTone),
+  );
+  static const bank = TwoTone(
+    IconData(0xe0b4, fontFamily: _twoTone),
+    IconData(0xe0b5, fontFamily: _twoTone),
+  );
+  static const priceTag = TwoTone(
+    IconData(0xe478, fontFamily: _twoTone),
+    IconData(0xe479, fontFamily: _twoTone),
+  );
+  static const power = TwoTone(
+    IconData(0xe2de, fontFamily: _twoTone),
+    IconData(0xe2df, fontFamily: _twoTone),
+  );
+  static const powerOff = TwoTone(
+    IconData(0xe2e0, fontFamily: _twoTone),
+    IconData(0xe2e1, fontFamily: _twoTone),
+  );
+  static const trees = TwoTone(
+    IconData(0xe6da, fontFamily: _twoTone),
+    IconData(0xe6db, fontFamily: _twoTone),
+  );
+  static const repairs = TwoTone(
+    IconData(0xe5d4, fontFamily: _twoTone),
+    IconData(0xe5d5, fontFamily: _twoTone),
+  );
+  static const home = TwoTone(
+    IconData(0xe2c2, fontFamily: _twoTone),
+    IconData(0xe2c3, fontFamily: _twoTone),
+  );
+  static const family = TwoTone(
+    IconData(0xe68e, fontFamily: _twoTone),
+    IconData(0xe68f, fontFamily: _twoTone),
+  );
+  static const myLocation = TwoTone(
+    IconData(0xe1d8, fontFamily: _twoTone),
+    IconData(0xe1d9, fontFamily: _twoTone),
+  );
+  static const mapSheet = TwoTone(
+    IconData(0xe31a, fontFamily: _twoTone),
+    IconData(0xe31b, fontFamily: _twoTone),
+  );
+  static const mapPin = TwoTone(
+    IconData(0xe316, fontFamily: _twoTone),
+    IconData(0xe317, fontFamily: _twoTone),
+  );
+  static const alerts = TwoTone(
+    IconData(0xe0ce, fontFamily: _twoTone),
+    IconData(0xe0cf, fontFamily: _twoTone),
+  );
+  static const pdf = TwoTone(
+    IconData(0xe702, fontFamily: _twoTone),
+    IconData(0xe703, fontFamily: _twoTone),
+  );
+  static const days = TwoTone(
+    IconData(0xe10a, fontFamily: _twoTone),
+    IconData(0xe10b, fontFamily: _twoTone),
+  );
+  static const hours = TwoTone(
+    IconData(0xe19a, fontFamily: _twoTone),
+    IconData(0xe19b, fontFamily: _twoTone),
+  );
+  static const site = TwoTone(
+    IconData(0xe288, fontFamily: _twoTone),
+    IconData(0xe289, fontFamily: _twoTone),
+  );
+  static const warning = TwoTone(
+    IconData(0xe4e0, fontFamily: _twoTone),
+    IconData(0xe4e1, fontFamily: _twoTone),
+  );
+  static const news = TwoTone(
+    IconData(0xe344, fontFamily: _twoTone),
+    IconData(0xe345, fontFamily: _twoTone),
+  );
+  static const nothingFound = TwoTone(
+    IconData(0xe30c, fontFamily: _twoTone),
+    IconData(0xe30d, fontFamily: _twoTone),
+  );
+  static const alertsOff = TwoTone(
+    IconData(0xe0d4, fontFamily: _twoTone),
+    IconData(0xe0d5, fontFamily: _twoTone),
+  );
+  static const reminders = TwoTone(
+    IconData(0xe006, fontFamily: _twoTone),
+    IconData(0xe007, fontFamily: _twoTone),
+  );
+  static const night = TwoTone(
+    IconData(0xe58e, fontFamily: _twoTone),
+    IconData(0xe58f, fontFamily: _twoTone),
+  );
+  static const battery = TwoTone(
+    IconData(0xe0c2, fontFamily: _twoTone),
+    IconData(0xe0c3, fontFamily: _twoTone),
+  );
+  static const paused = TwoTone(
+    IconData(0xe39e, fontFamily: _twoTone),
+    IconData(0xe39f, fontFamily: _twoTone),
+  );
+  static const code = TwoTone(
+    IconData(0xe1bc, fontFamily: _twoTone),
+    IconData(0xe1bd, fontFamily: _twoTone),
+  );
+  static const privacy = TwoTone(
+    IconData(0xe40c, fontFamily: _twoTone),
+    IconData(0xe40f, fontFamily: _twoTone),
+  );
+  static const licenses = TwoTone(
+    IconData(0xe23a, fontFamily: _twoTone),
+    IconData(0xe23b, fontFamily: _twoTone),
   );
 }
 

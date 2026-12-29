@@ -33,44 +33,44 @@
     <td align="center" width="33%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/readme/today-dark.png">
-        <img src="docs/readme/today-light.png" alt="Today: the next power cut, fuel, USD/LKR, the next holiday and the week ahead" width="230">
+        <img src="docs/readme/today-light.png" alt="Today: petrol, diesel, the dollar and the next holiday, a job closing in two days, then the latest notices" width="230">
       </picture>
       <br><b>Today</b>
-      <br><sub>The next power cut, the numbers that matter and the week ahead</sub>
+      <br><sub>What matters most first, then only what is new or coming</sub>
     </td>
     <td align="center" width="33%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/readme/prices-dark.png">
-        <img src="docs/readme/prices-light.png" alt="Prices: fuel with step sparklines and USD/LKR over 30 days" width="230">
+        <img src="docs/readme/prices-light.png" alt="Prices: petrol over a year on one large graph, then the foods moving fastest" width="230">
       </picture>
       <br><b>Prices</b>
-      <br><sub>Fuel, USD/LKR, LP gas, market and wholesale, each with its history</sub>
+      <br><sub>Fuel, food, gas and the dollar, with a graph to slide along</sub>
     </td>
     <td align="center" width="33%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/readme/notices-dark.png">
-        <img src="docs/readme/notices-light.png" alt="Notices: gazettes, exams and jobs on a timeline by day" width="230">
+        <img src="docs/readme/notices-light.png" alt="Notices: the job that closes first on a card, then the latest in plain titles" width="230">
       </picture>
       <br><b>Notices</b>
-      <br><sub>Gazettes, exams and jobs on a timeline, each weekly gazette folded</sub>
+      <br><sub>Jobs and exams before they close, gazettes in plain titles</sub>
     </td>
   </tr>
   <tr>
     <td align="center">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/readme/dates-dark.png">
-        <img src="docs/readme/dates-light.png" alt="Dates: a month calendar with holidays, exams, closing dates and power cuts" width="230">
+        <img src="docs/readme/dates-light.png" alt="Dates: a whole year on one screen, its holidays and long weekends marked" width="230">
       </picture>
       <br><b>Dates</b>
-      <br><sub>Holidays, exams, closing dates and power cuts on one calendar</sub>
+      <br><sub>The whole year at a glance; tap a month for all there is in it</sub>
     </td>
     <td align="center">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/readme/power-dark.png">
-        <img src="docs/readme/power-light.png" alt="Power: load shedding at a place, today and tomorrow as 24 hours" width="230">
+        <img src="docs/readme/power-light.png" alt="Power: a radar of the cuts around a place, why its power is off and when it should be back" width="230">
       </picture>
       <br><b>Power</b>
-      <br><sub>Outages and load shedding at up to three of your places</sub>
+      <br><sub>The cuts around you, why they happen and when the power is due back</sub>
     </td>
     <td align="center">
       <picture>
@@ -83,34 +83,29 @@
   </tr>
 </table>
 
-<p align="center"><sub>Real prices and notices from 9 November 2026. The place and its load shedding are samples. The app follows your phone's light or dark theme, as these pictures follow yours.</sub></p>
+<p align="center"><sub>Real prices, notices and power cuts from 28 December 2026; the place and its past cuts are samples. The app follows your phone's light or dark theme, as these pictures follow yours.</sub></p>
 
 ## In motion
-
-<p align="center">
-  <img src="docs/readme/cut.gif" alt="The next power cut on Today: a lit bulb in a ring that counts down" width="560">
-  <br><sub>The next power cut counts down on Today, its bulb lit until the power goes.</sub>
-</p>
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/readme/radar.gif" alt="The Sources radar sweeping, each source a blip" width="340">
-      <br><sub>The sweep: each blip is a source, lit as the sweep passes</sub>
+      <img src="docs/readme/power.gif" alt="The Power radar sweeping over the cuts around a place" width="340">
+      <br><sub>Power: the sweep passes each cut around your place, planned work in orange</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/readme/chart.gif" alt="A finger sliding along the USD/LKR chart, reading each day" width="340">
-      <br><sub>Slide along any chart to read a day, with a light tick on each point</sub>
+      <img src="docs/readme/prices.gif" alt="A finger sliding along the petrol graph, then diesel taking its place" width="340">
+      <br><sub>Prices: slide along the graph to read a day, tap a price to see its own</sub>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="docs/readme/calendar.gif" alt="Picking a day on the calendar and swiping to the next month" width="340">
-      <br><sub>Tap a day, swipe the months; long weekends show as a band</sub>
+      <img src="docs/readme/dates.gif" alt="A month growing out of the year, then the next month" width="340">
+      <br><sub>Dates: a month grows out of the year and back into it</sub>
     </td>
     <td align="center">
-      <img src="docs/readme/prices.gif" alt="The section names on Prices jumping to Wholesale and back to Fuel" width="340">
-      <br><sub>Section names that jump to a section and follow the scroll</sub>
+      <img src="docs/readme/sources.gif" alt="The Sources radar turning once, each source a dot" width="340">
+      <br><sub>Sources: each dot is a source, nearer the centre the fresher</sub>
     </td>
   </tr>
 </table>
@@ -120,16 +115,16 @@
 | What | From | In the app |
 | --- | --- | --- |
 | Fuel prices | CEYPETCO | Every product and its history; an alert when one changes |
-| USD/LKR | Central Bank of Sri Lanka | The day's rate and its last 30 days; an alert when it moves 2% in a week |
+| US dollar | Central Bank of Sri Lanka | The day's rate and its history; an alert when it moves 2% in a week |
 | LP gas | Litro and Laugfs | Your district's prices from both, side by side; an alert on a new list |
-| Market prices | Central Bank's Daily Price Report | Everyday food at Pettah, Dambulla, Narahenpita and Negombo |
+| Market prices | Central Bank's Daily Price Report | Everyday food at Pettah, Dambulla, Narahenpita and Negombo, and what moved most in a week |
 | Wholesale prices | HARTI | Vegetables at ten economic centres, rice and dried foods at Pettah |
 | Gazettes | Department of Government Printing | Price orders and daily-life gazettes in English and Tamil, searchable inside |
 | Vacancies and exams | The weekly gazette | Each notice with its closing date, one alert a week |
 | School exams | Department of Examinations | Notices, timetables and exam days on the calendar |
-| Jobs | Public Service Commission | New recruitments |
+| Jobs | Public Service Commission | Calls for applications |
 | Holidays | Public holiday calendar | Long weekends, and a reminder the evening before |
-| Power cuts | CEB (EDLCare) | Outages and load shedding at your places, with 30 minutes' notice |
+| Power cuts | CEB (EDLCare) | Cuts at your places and around them, your hours without power, and load shedding with 30 minutes' notice |
 
 ## How it works
 
@@ -176,7 +171,7 @@ The scrapers, the data branch, tests and releases are in [docs/DEVELOPMENT.md](d
 
 ## Credits
 
-Gazettes from the Department of Government Printing, fuel prices from CEYPETCO, LP gas prices from Litro and Laugfs, exchange rates and market prices from the Central Bank of Sri Lanka, wholesale prices from HARTI, exam notices from the Department of Examinations, recruitments from the Public Service Commission, power cuts from the CEB's EDLCare, and holidays from Google's public Sri Lanka holiday calendar. Lanka Radar is not affiliated with any of them, and every item links to its official source.
+Gazettes from the Department of Government Printing, fuel prices from CEYPETCO, LP gas prices from Litro and Laugfs, exchange rates and market prices from the Central Bank of Sri Lanka, wholesale prices from HARTI, exam notices from the Department of Examinations, calls for applications from the Public Service Commission, power cuts from the CEB's EDLCare, and holidays from Google's public Sri Lanka holiday calendar. Lanka Radar is not affiliated with any of them, and every item links to its official source.
 
 ## License
 

@@ -5,8 +5,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lanka_radar/app/app_info.dart';
 import 'package:lanka_radar/app/theme.dart';
+import 'package:lanka_radar/app/viz/radar.dart';
 import 'package:lanka_radar/core/data/database.dart';
 import 'package:lanka_radar/core/data/now_repository.dart';
+import 'package:lanka_radar/core/format/dates.dart';
 import 'package:lanka_radar/features/about/view/about_page.dart';
 import 'package:lanka_radar/features/sources/view/sources_page.dart';
 
@@ -31,6 +33,18 @@ void main() {
       await tester.runAsync(() => Future<void>.delayed(Duration.zero));
       await tester.pumpAndSettle();
     }
+  }
+
+  Future<void> openSources(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1200, 4800);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      RepositoryProvider.value(
+        value: phone,
+        child: MaterialApp(theme: AppTheme.light, home: const SourcesPage()),
+      ),
+    );
+    await settle(tester);
   }
 
   testWidgets('Sources lists what GitHub and the phone read, with failures and '
@@ -67,17 +81,7 @@ void main() {
       await phone.refresh();
     });
 
-    // As with Android's "Remove animations": the radar stands still.
-    tester.platformDispatcher.accessibilityFeaturesTestValue =
-        const FakeAccessibilityFeatures(disableAnimations: true);
-    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    await tester.pumpWidget(
-      RepositoryProvider.value(
-        value: phone,
-        child: MaterialApp(theme: AppTheme.light, home: const SourcesPage()),
-      ),
-    );
-    await settle(tester);
+    await openSources(tester);
 
     expect(find.text('Read by GitHub'), findsOneWidget);
     expect(find.text('Gazettes'), findsOneWidget);
@@ -88,10 +92,100 @@ void main() {
     expect(find.text('Wholesale prices'), findsOneWidget);
     expect(find.text('Jobs (PSC)'), findsOneWidget);
     // Out of reach of a test, as of a phone abroad: not reached, not quiet.
-    expect(find.textContaining('Not reached yet'), findsNWidgets(4));
-    expect(find.textContaining('Never answered'), findsNothing);
-    expect(find.textContaining('Last try failed'), findsNWidgets(4));
-    expect(find.text('Paused'), findsOneWidget);
+    expect(find.text('Not reached yet'), findsNWidgets(4));
+    expect(find.text('Never answered'), findsNothing);
+    expect(find.text('Paused for now'), findsOneWidget);
+  });
+
+  group('a source that needs a look', () {
+    Future<void> ran(String source, {Duration? ago, String? error}) {
+      final now = DateTime.now();
+      return database.saveSetting(
+        'source.$source',
+        jsonEncode({
+          'lastRun': now.toIso8601String(),
+          if (ago != null) 'lastSuccess': now.subtract(ago).toIso8601String(),
+          'lastError': error,
+        }),
+      );
+    }
+
+    testWidgets('comes before those that are fine, and says what is wrong in '
+        'plain words', (tester) async {
+      await tester.runAsync(() async {
+        await ran('ceypetco', ago: const Duration(minutes: 5));
+        await ran('cbsl', ago: const Duration(hours: 5), error: 'HTTP 403');
+        await ran('harti', ago: const Duration(days: 3), error: 'HTTP 503');
+      });
+      await openSources(tester);
+
+      final quiet = tester.getTopLeft(find.text('Wholesale prices')).dy;
+      final failed = tester.getTopLeft(find.text('US dollar')).dy;
+      final fine = tester.getTopLeft(find.text('Fuel prices')).dy;
+      expect(quiet, lessThan(failed));
+      expect(failed, lessThan(fine));
+
+      final since = DateTime.now().subtract(const Duration(days: 3));
+      expect(
+        find.text('No answer since ${longDate(since, today: DateTime.now())}'),
+        findsOneWidget,
+      );
+      expect(find.text('The last try failed'), findsOneWidget);
+    });
+
+    testWidgets('says why once tapped, and rings on the radar', (tester) async {
+      await tester.runAsync(
+        () => ran('harti', ago: const Duration(days: 3), error: 'HTTP 503'),
+      );
+      await openSources(tester);
+      RadarScope radar() => tester.widget(find.byType(RadarScope));
+      expect(find.text('HTTP 503'), findsNothing);
+      expect(radar().picked, isNull);
+
+      await tester.tap(find.text('Wholesale prices'));
+      await tester.pumpAndSettle();
+      expect(find.text('HTTP 503'), findsOneWidget);
+      expect(radar().blips[radar().picked!].distance, 1);
+
+      await tester.tap(find.text('Wholesale prices'));
+      await tester.pumpAndSettle();
+      expect(find.text('HTTP 503'), findsNothing);
+      expect(radar().picked, isNull);
+    });
+  });
+
+  testWidgets('a source not read yet is a grey blip at the edge', (
+    tester,
+  ) async {
+    await openSources(tester);
+    expect(find.text('Not checked yet'), findsWidgets);
+
+    final radar = tester.widget<RadarScope>(find.byType(RadarScope));
+    expect(
+      {for (final blip in radar.blips) (blip.distance, blip.color)},
+      {(1.0, AppTheme.light.colorScheme.outline)},
+    );
+  });
+
+  testWidgets('a source read ahead of a slow clock sits by the centre', (
+    tester,
+  ) async {
+    final ahead = DateTime.now().add(const Duration(hours: 2));
+    await tester.runAsync(
+      () => database.saveSetting(
+        'source.harti',
+        jsonEncode({
+          'lastRun': ahead.toIso8601String(),
+          'lastSuccess': ahead.toIso8601String(),
+        }),
+      ),
+    );
+    await openSources(tester);
+    await tester.tap(find.text('Wholesale prices'));
+    await tester.pumpAndSettle();
+
+    final radar = tester.widget<RadarScope>(find.byType(RadarScope));
+    expect(radar.blips[radar.picked!].distance, 0.2);
   });
 
   testWidgets('About says who makes the app, and opens its code and privacy '

@@ -8,10 +8,12 @@ import 'package:lanka_radar/core/data/feed_item.dart';
 import 'package:lanka_radar/core/data/fuel_archive.dart';
 import 'package:lanka_radar/core/data/gas_prices.dart';
 import 'package:lanka_radar/core/data/health.dart';
+import 'package:lanka_radar/core/data/job_gazettes.dart';
 import 'package:lanka_radar/core/data/market_prices.dart';
 import 'package:lanka_radar/core/data/now_data.dart';
 import 'package:lanka_radar/core/data/phone_sources.dart';
 import 'package:lanka_radar/core/data/power_cuts.dart';
+import 'package:lanka_radar/core/data/power_log.dart';
 import 'package:lanka_radar/core/data/psc_jobs.dart';
 import 'package:lanka_radar/core/data/switches.dart';
 import 'package:lanka_radar/core/data/wholesale_prices.dart';
@@ -39,12 +41,15 @@ final class SourceStatus extends Equatable {
     'lastError': lastError,
   };
 
-  static DateTime? _time(Object? value) =>
-      value is String ? DateTime.parse(value) : null;
-
   @override
   List<Object?> get props => [lastRun, lastSuccess, lastError];
 }
+
+DateTime? _time(Object? value) =>
+    value is String ? DateTime.parse(value) : null;
+
+/// What EDLCare listed for an area, and when, unless an older version kept it.
+typedef _Listing = ({List<Outage> outages, DateTime? read});
 
 /// The Now card's sources: CEYPETCO's fuel prices, CBSL's USD/LKR and its
 /// market prices, and HARTI's wholesale prices, which the phone reads itself
@@ -78,14 +83,42 @@ class NowRepository {
   static const powerSource = 'edlcare';
   static const pscSource = 'psc';
 
-  /// Each place's area's outages as EDLCare last listed them.
+  /// EDLCare's other areas, read only while Power is open. A pause of
+  /// [powerSource] stops it too; its failures are its own.
+  static const aroundSource = 'edlcare-around';
+
+  /// Each place's area's outages as EDLCare last listed them, and when.
   static const powerPath = 'phone/power-cuts.json';
+
+  /// The outages of the areas around, thinned, and when each was read.
+  static const aroundPath = 'phone/power-around.json';
+
+  /// The cuts each place has had ([PowerLog]).
+  static const powerLogPath = 'phone/power-log.json';
+
+  /// How long an area around is left alone after it was read, and all of them
+  /// after one refused.
+  static const aroundRecheck = Duration(minutes: 15);
+
+  /// How long an area's cuts are shown around a place.
+  static const aroundFresh = Duration(hours: 2);
+
+  /// How long a province's list of areas is trusted.
+  static const regionRecheck = Duration(days: 7);
 
   /// The load shedding schedule as EDLCare last listed it.
   static const schedulePath = 'phone/load-shedding.json';
 
+  /// How many days that listing covers: today and tomorrow. It is asked for
+  /// from yesterday on, for a slot over midnight.
+  static const _scheduleDays = 2;
+
   /// Each place's load shedding group, as last found from its point.
   static const groupsPath = 'phone/power-groups.json';
+
+  /// How long the log of a place that was removed is kept, as it can be put
+  /// back.
+  static const _removedKept = Duration(days: 1);
 
   /// How long a place's group is trusted before it is looked up again, as
   /// CEB can move feeders between groups; longer for a place in none, which
@@ -120,8 +153,8 @@ class NowRepository {
   /// first read takes only the newest: the history starts there.
   static const bulletinsPerRead = 3;
 
-  /// How long the PSC's homepage (about 130 KB) is left alone after a read
-  /// that worked: it puts up a few announcements a week.
+  /// How long the PSC's list (about 80 KB) is left alone after a read that
+  /// worked: it gains a few announcements a week.
   static const pscRecheck = Duration(hours: 6);
 
   /// How far back each CBSL read goes: enough for the 30-day sheet.
@@ -140,6 +173,10 @@ class NowRepository {
   final Future<Map<String, String>> Function() _tamilNames;
   Map<String, String>? _names;
   (DateTime?, MarketPrices)? _parsedMarket;
+  (String?, Map<String, _Listing>)? _parsedListings;
+
+  /// The phone's time, or a test's.
+  DateTime Function() get clock => _now;
 
   /// Reads the sources when the last try is older than [maxAge].
   Future<void> refreshIfStale(
@@ -246,105 +283,409 @@ class NowRepository {
       return null;
     }
     final now = _now();
-    final areas = await _stored(powerPath, 'areas');
+    final listings = await _listings();
     final groups = await _stored(groupsPath, 'places');
     final schedule = await _schedule();
+    final logs = await powerLogs();
+    final checked = (await status(powerSource)).lastSuccess;
     PlaceCuts cutsAt(Place place) {
-      final point = place.point!;
-      // A group found for where the place was before it moved doesn't count.
-      final group = switch (groups[place.id]) {
-        {'point': final String at, 'group': final String group}
-            when at == _pointKey(point) =>
-          group,
-        _ => null,
-      };
+      final listing = listings[place.area!.id];
+      final (:found, :group) = _groupOf(place, groups);
       final cuts = [
-        for (final cut in schedule)
+        for (final cut in schedule.slots)
           if (group != null && cut.group == group) cut,
       ];
       final onNow = [
         for (final cut in cuts)
           if (cut.onAt(now)) cut.asOutage,
       ];
+      final outages = onNow.isNotEmpty
+          ? onNow
+          : outagesAt(listing?.outages ?? const [], place.point!);
+      // Older versions kept a listing without the time it was read.
+      final readAt = listing == null ? null : listing.read ?? checked;
       return PlaceCuts(
         place: place,
         group: group,
-        outages: onNow.isNotEmpty
-            ? onNow
-            : outagesAt(
-                outagesFrom(
-                  areas[place.area!.id] as List<Object?>? ?? const [],
-                ),
-                point,
-              ),
+        checked: readAt,
+        outages: outages,
+        off: switch (outages.firstOrNull) {
+          null => null,
+          // A slot's own start, unless the power was off until then.
+          Outage(from: final start?) =>
+            logs[place.id]?.offAt(start) ?? (at: start, exact: true),
+          Outage(:final start) =>
+            logs[place.id]?.off ??
+                (at: start ?? readAt ?? now, exact: start != null),
+        },
         ahead: [
           for (final cut in cuts)
             if (cut.start.isAfter(now)) cut,
         ],
+        gap: !(schedule.until?.isAfter(now) ?? false)
+            ? SheddingGap.schedule
+            : !found && schedule.slots.any((cut) => cut.onAt(now))
+            ? SheddingGap.group
+            : null,
       );
     }
 
     return PowerNow(
       places: [for (final place in places) cutsAt(place)],
-      checked: (await status(powerSource)).lastSuccess,
+      checked: checked,
       paused: (await paused()).contains(powerSource),
     );
   }
 
-  /// Every group's load shedding slots as last listed; none on most days.
-  Future<List<PlannedCut>> _schedule() async {
-    final listed = (await _db.file(schedulePath))?.body;
-    return listed == null ? const [] : parseSchedule(listed);
+  /// What EDLCare last listed for each area a place is in, by its ID, parsed
+  /// again only when it changes: an area's outlines can be 120 KB.
+  Future<Map<String, _Listing>> _listings() async {
+    final body = (await _db.file(powerPath))?.body;
+    if (_parsedListings case (final known, final listings) when known == body) {
+      return listings;
+    }
+    final read = await _stored(powerPath, 'read');
+    final listings = {
+      for (final MapEntry(key: area, value: entries) in (await _stored(
+        powerPath,
+        'areas',
+      )).entries)
+        if (entries is List<Object?>)
+          area: (outages: outagesFrom(entries), read: _time(read[area])),
+    };
+    _parsedListings = (body, listings);
+    return listings;
   }
 
+  /// The load shedding group [place] was [found] in, null for one in none. What
+  /// was found for where it was before it moved doesn't count.
+  static ({bool found, String? group}) _groupOf(
+    Place place,
+    Map<String, Object?> groups,
+  ) => switch (groups[place.id]) {
+    {'point': final String at, 'group': final String? group}
+        when at == _pointKey(place.point!) =>
+      (found: true, group: group),
+    _ => (found: false, group: null),
+  };
+
+  /// Every group's load shedding slots as last listed, none on most days, and
+  /// until when that listing goes.
+  Future<({List<PlannedCut> slots, DateTime? until})> _schedule() async =>
+      switch (await _db.file(schedulePath)) {
+        FileRow(:final body?, :final fetchedAt) => (
+          slots: parseSchedule(body),
+          until: DateTime(
+            fetchedAt.year,
+            fetchedAt.month,
+            fetchedAt.day + _scheduleDays,
+          ),
+        ),
+        _ => (slots: const <PlannedCut>[], until: null),
+      };
+
+  /// Whether load shedding is on somewhere, or still to come.
+  Future<bool> _isSheddingDue() async {
+    final now = _now();
+    return (await _schedule()).slots.any((slot) => slot.end.isAfter(now));
+  }
+
+  /// The cuts each place has had, by its ID, for as long as it hasn't moved.
+  Future<Map<String, PowerLog>> powerLogs() async {
+    final held = await _stored(powerLogPath, 'places');
+    return {
+      for (final place in (await powerSetup()).ready)
+        if (PowerLog.fromJson(held[place.id]) case final log?
+            when log.spot == PowerLog.spotOf(place))
+          place.id: log,
+    };
+  }
+
+  /// Notes in each place's log what its area, one of [read], just listed, and
+  /// the load shedding [slots] of its group that have started. From [slotsFrom]
+  /// on these are all there are.
+  Future<void> _logCuts(
+    Set<String> read,
+    Iterable<PlannedCut> slots, {
+    DateTime? slotsFrom,
+  }) async {
+    final now = _now();
+    final listings = await _listings();
+    final groups = await _stored(groupsPath, 'places');
+    final setup = await powerSetup();
+    final held = await powerLogs();
+    final logs = <String, Object?>{
+      for (final MapEntry(key: id, :value) in (await _stored(
+        powerLogPath,
+        'places',
+      )).entries)
+        if (setup.place(id) == null)
+          if (PowerLog.fromJson(value) case PowerLog(
+            :final looked,
+          ) when now.difference(looked) < _removedKept)
+            id: value,
+    };
+    for (final place in setup.ready) {
+      final area = place.area!.id;
+      final group = _groupOf(place, groups).group;
+      final log = !read.contains(area)
+          ? held[place.id]
+          : PowerLog.after(
+              held[place.id],
+              place,
+              now: now,
+              outages: outagesAt(
+                listings[area]?.outages ?? const [],
+                place.point!,
+              ),
+              slots: [
+                for (final slot in slots)
+                  if (group != null && slot.group == group) slot,
+              ],
+              slotsFrom: group == null ? null : slotsFrom,
+            );
+      if (log != null) {
+        logs[place.id] = log.toJson();
+      }
+    }
+    await _db.saveFile(
+      FileRow(
+        path: powerLogPath,
+        body: jsonEncode({'places': logs}),
+        fetchedAt: now,
+      ),
+    );
+  }
+
+  /// The look for cuts under way, and the areas it asks about.
+  ({Set<String> areas, Future<void> done})? _looking;
+
   /// Reads the outages of each area a place is in, and the load shedding
-  /// schedule (today and tomorrow, all groups). An area that fails keeps its
-  /// last listing and is recorded as a failure; the schedule keeps its last
-  /// listing quietly, so the map's check stands on its own.
+  /// schedule (all groups). An area that fails keeps its last listing and is
+  /// recorded as a failure; the schedule keeps its last listing quietly, so the
+  /// map's check stands on its own. The app's refresh and the Power tab can
+  /// both want this at once: EDLCare is asked for them together.
   Future<void> refreshPower() async {
-    final ids = (await powerSetup()).areaIds;
-    if (ids.isEmpty) {
+    final areas = (await powerSetup()).areaIds;
+    if (areas.isEmpty) {
       return;
     }
+    if (_looking case (
+      areas: final asked,
+      :final done,
+    ) when asked.containsAll(areas)) {
+      return done;
+    }
+    final done = _lookForCuts(areas);
+    _looking = (areas: areas, done: done);
+    try {
+      await done;
+    } finally {
+      if (identical(_looking?.done, done)) {
+        _looking = null;
+      }
+    }
+  }
+
+  Future<void> _lookForCuts(Set<String> ids) => _read(powerSource, () async {
     final today = _today();
-    await _read(powerSource, () async {
-      final held = await _stored(powerPath, 'areas');
-      final areas = <String, Object?>{};
-      Exception? failed;
-      for (final id in ids) {
-        try {
-          final listed = jsonDecode(await _edl.outages(id)) as List<Object?>;
-          outagesFrom(listed);
-          areas[id] = listed;
-        } on Exception catch (error) {
-          failed = error;
-          areas[id] = held[id];
-        }
-      }
-      await _db.saveFile(
-        FileRow(
-          path: powerPath,
-          body: jsonEncode({'areas': areas}),
-          fetchedAt: _now(),
-        ),
-      );
+    final areas = <String, Object?>{};
+    final read = <String, Object?>{};
+    Exception? failed;
+    for (final id in ids) {
       try {
-        final body = await _edl.schedule(
-          from: today,
-          to: today.add(const Duration(days: 2)),
-        );
-        parseSchedule(body);
-        await _db.saveFile(
-          FileRow(path: schedulePath, body: body, fetchedAt: _now()),
-        );
-      } on Exception {
-        // The last schedule stays; the next sync tries again.
+        final listed = jsonDecode(await _edl.outages(id)) as List<Object?>;
+        outagesFrom(listed);
+        areas[id] = listed;
+        read[id] = _now().toIso8601String();
+      } on Exception catch (error) {
+        failed = error;
       }
-      if (failed case final failed?) {
-        throw failed;
+    }
+    // What is kept now, as another look may have ended while this one ran.
+    final held = await _stored(powerPath, 'areas');
+    final heldRead = await _stored(powerPath, 'read');
+    final watched = (await powerSetup()).areaIds;
+    await _db.saveFile(
+      FileRow(
+        path: powerPath,
+        body: jsonEncode({
+          'areas': {for (final id in watched) id: areas[id] ?? held[id]},
+          'read': {for (final id in watched) id: read[id] ?? heldRead[id]},
+        }),
+        fetchedAt: _now(),
+      ),
+    );
+    final before = (await _schedule()).slots;
+    final from = DateTime(today.year, today.month, today.day - 1);
+    DateTime? listedFrom;
+    try {
+      final body = await _edl.schedule(
+        from: from,
+        to: DateTime(today.year, today.month, today.day + _scheduleDays),
+      );
+      parseSchedule(body);
+      await _db.saveFile(
+        FileRow(path: schedulePath, body: body, fetchedAt: _now()),
+      );
+      listedFrom = from;
+    } on Exception {
+      // The last schedule stays; the next sync tries again.
+    }
+    if (read.isNotEmpty) {
+      await _logCuts(read.keys.toSet(), {
+        // Days ago the phone may have been off when these came.
+        for (final slot in before)
+          if (slot.start.isBefore(from)) slot,
+        ...(await _schedule()).slots,
+      }, slotsFrom: listedFrom);
+    }
+    if (failed case final failed?) {
+      throw failed;
+    }
+  });
+
+  /// The cuts around [place]: its own area's, and those of the province's other
+  /// areas as [refreshAround] last read them.
+  Future<PowerAround> powerAround(Place place) async {
+    final now = _now();
+    final around = await _around();
+    final listed = <String, _Listing>{
+      for (final MapEntry(key: area, value: held) in around.areas.entries)
+        if (held case {
+          'read': final String read,
+          'cuts': final List<Object?> cuts,
+        })
+          area: (outages: outagesFrom(cuts), read: DateTime.parse(read)),
+      ...await _listings(),
+    }..removeWhere((_, listing) => !_within(aroundFresh, listing.read));
+    return PowerAround(
+      cuts: cutsAround([
+        for (final (:outages, :read) in listed.values)
+          for (final outage in outages)
+            // Work due to end since then has: when it hasn't, the next look
+            // still lists it.
+            if (outage.end case final end?
+                when end.isBefore(now) && !end.isBefore(read!))
+              ...const []
+            else
+              outage,
+      ], place.point!),
+      whole: switch (around.provinces[place.province?.id]) {
+        {'areas': final List<Object?> areas} => areas.every(listed.containsKey),
+        _ => false,
+      },
+    );
+  }
+
+  /// Reads what EDLCare lists for the other areas of [place]'s province, as
+  /// the cuts near a place are often another area's: one after another, since
+  /// it refuses four at once, the one read longest ago first, and each at most
+  /// every [aroundRecheck]. It stops as soon as nobody is [looking], and at
+  /// the first refusal, to leave EDLCare alone for as long. [onRead] is called
+  /// after each.
+  Future<void> refreshAround(
+    Place place, {
+    required bool Function() looking,
+    void Function()? onRead,
+  }) async {
+    final province = place.province;
+    final last = await status(aroundSource);
+    if (province == null ||
+        (last.lastError != null && _within(aroundRecheck, last.lastRun))) {
+      return;
+    }
+    final own = (await powerSetup()).areaIds;
+    await _read(aroundSource, pausedWith: powerSource, () async {
+      final areas = await _provinceAreas(province.id);
+      final held = (await _around()).areas;
+      final read = {
+        for (final area in areas)
+          area: switch (held[area]) {
+            {'read': final String read} => DateTime.parse(read),
+            _ => DateTime(0),
+          },
+      };
+      final due = [
+        for (final area in areas)
+          if (!own.contains(area) && !_within(aroundRecheck, read[area])) area,
+      ]..sort((a, b) => read[a]!.compareTo(read[b]!));
+      for (final area in due) {
+        if (!looking()) {
+          return;
+        }
+        final listed = jsonDecode(await _edl.outages(area)) as List<Object?>;
+        final cuts = thinnedOutages(listed);
+        outagesFrom(cuts);
+        await _saveAround(
+          area: (area, {'read': _now().toIso8601String(), 'cuts': cuts}),
+        );
+        onRead?.call();
       }
     });
   }
+
+  /// The IDs of a province's areas, asked for again after [regionRecheck].
+  Future<List<String>> _provinceAreas(String province) async {
+    final held = (await _around()).provinces[province];
+    if (held case {
+      'read': final String read,
+      'areas': final List<Object?> areas,
+    } when _within(regionRecheck, DateTime.parse(read))) {
+      return areas.cast();
+    }
+    final areas = [for (final area in await _edl.areas(province)) area.id];
+    await _saveAround(
+      province: (province, {'read': _now().toIso8601String(), 'areas': areas}),
+    );
+    return areas;
+  }
+
+  /// What is kept of the areas around, by area ID, and of the provinces'
+  /// lists of areas, by province ID.
+  Future<({Map<String, Object?> areas, Map<String, Object?> provinces})>
+  _around() async {
+    final body = (await _db.file(aroundPath))?.body;
+    return switch (body == null ? null : jsonDecode(body)) {
+      {
+        'areas': final Map<String, Object?> areas,
+        'provinces': final Map<String, Object?> provinces,
+      } =>
+        (areas: areas, provinces: provinces),
+      _ => const (areas: <String, Object?>{}, provinces: <String, Object?>{}),
+    };
+  }
+
+  /// Adds to what is kept of the areas around, without those too old to show.
+  Future<void> _saveAround({
+    (String, Object)? area,
+    (String, Object)? province,
+  }) async {
+    final (:areas, :provinces) = await _around();
+    await _db.saveFile(
+      FileRow(
+        path: aroundPath,
+        body: jsonEncode({
+          'areas': {
+            for (final MapEntry(:key, :value) in areas.entries)
+              if (value case {
+                'read': final String read,
+              } when _within(aroundFresh, DateTime.parse(read)))
+                key: value,
+            if (area case (final id, final listed)) id: listed,
+          },
+          'provinces': {
+            ...provinces,
+            if (province case (final id, final listed)) id: listed,
+          },
+        }),
+        fetchedAt: _now(),
+      ),
+    );
+  }
+
+  bool _within(Duration span, DateTime? time) =>
+      time != null && _now().difference(time) < span;
 
   /// Finds each place's load shedding group from its point, on the phone:
   /// first the group it was in, then the groups of the other places, then
@@ -357,7 +698,7 @@ class NowRepository {
     final places = (await powerSetup()).ready;
     if (places.isEmpty ||
         (await paused()).contains(powerSource) ||
-        (await _schedule()).isEmpty) {
+        !await _isSheddingDue()) {
       return;
     }
     final held = await _stored(groupsPath, 'places');
@@ -398,7 +739,7 @@ class NowRepository {
 
   /// Whether any place's group is due to be looked up ([refreshGroups]).
   Future<bool> groupsDue() async {
-    if ((await paused()).contains(powerSource) || (await _schedule()).isEmpty) {
+    if ((await paused()).contains(powerSource) || !await _isSheddingDue()) {
       return false;
     }
     final held = await _stored(groupsPath, 'places');
@@ -550,21 +891,16 @@ class NowRepository {
     });
   }
 
-  /// The PSC's latest announcements, kept for the feed to make its job items
-  /// from.
+  /// The PSC's calls for applications, kept for the feed.
   Future<void> _readPsc() async {
     final last = (await status(pscSource)).lastSuccess;
     if (last != null && _now().difference(last) < pscRecheck) {
       return;
     }
     await _read(pscSource, () async {
-      final announcements = await _psc.announcements();
+      final calls = await _psc.calls();
       await _db.saveFile(
-        FileRow(
-          path: pscAnnouncementsPath,
-          body: jsonEncode([for (final one in announcements) one.toJson()]),
-          fetchedAt: _now(),
-        ),
+        FileRow(path: pscCallsPath, body: jsonEncode(calls), fetchedAt: _now()),
       );
     });
   }
@@ -601,6 +937,7 @@ class NowRepository {
       wholesale: await wholesalePrices(),
       power: await powerNow(),
       laugfs: (await _db.file(laugfsPath))?.body,
+      jobGazettes: (await _db.file(jobGazettesPath))?.body,
     );
   }
 
@@ -624,10 +961,12 @@ class NowRepository {
   Future<List<FuelPriceRow>> fuelRows() => _db.allFuelPrices();
 
   /// Every holiday from today on, for the reminders.
-  Future<List<HolidayNow>> upcomingHolidays() async => holidaysFrom(
-    (await _db.file('datasets/holidays.json'))?.body,
+  Future<List<HolidayNow>> upcomingHolidays() async => holidaysAhead(
+    holidaysFrom(
+      (await _db.file('datasets/holidays.json'))?.body,
+      _names ??= await _tamilNames(),
+    ),
     _today(),
-    _names ??= await _tamilNames(),
   );
 
   /// Every source's health: the workflow's, from its status.json, and the
@@ -653,7 +992,7 @@ class NowRepository {
       github: workflow.sources,
       phone: [
         await phone('Fuel prices', ceypetcoSource),
-        await phone('USD/LKR', cbslSource),
+        await phone('US dollar', cbslSource),
         await phone('Market prices', marketSource),
         await phone('Wholesale prices', wholesaleSource),
         await phone('Jobs (PSC)', pscSource),
@@ -691,10 +1030,15 @@ class NowRepository {
     }
   }
 
-  /// Reads [source] unless it is paused, recording how it went. A site that
-  /// answers in another shape than expected counts as a failure too.
-  Future<void> _read(String source, Future<void> Function() read) async {
-    if ((await paused()).contains(source)) {
+  /// Reads [source] unless it is paused, or [pausedWith] is, recording how it
+  /// went. A site that answers in another shape than expected counts as a
+  /// failure too.
+  Future<void> _read(
+    String source,
+    Future<void> Function() read, {
+    String? pausedWith,
+  }) async {
+    if ((await paused()).intersection({source, ?pausedWith}).isNotEmpty) {
       return;
     }
     final before = await status(source);

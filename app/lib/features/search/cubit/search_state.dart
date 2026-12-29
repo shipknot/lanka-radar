@@ -13,14 +13,15 @@ final class SearchState extends Equatable {
   /// Null while there is no query long enough to search.
   final SearchResults? results;
 
-  /// The one group shown, after its header was tapped; null for all.
+  /// The one group asked for; null for all.
   final SearchGroup? only;
 
   /// The last searches, newest first.
   final List<String> recent;
 
-  /// The query's words, for highlighting matches.
-  List<String> get words => searchWords(query);
+  /// [only], as long as something was found in it.
+  SearchGroup? get shown =>
+      (results?.groups.contains(only) ?? false) ? only : null;
 
   SearchState copyWith({
     String? query,

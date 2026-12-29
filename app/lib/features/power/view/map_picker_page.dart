@@ -2,7 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:lanka_radar/app/icons.dart';
+import 'package:lanka_radar/app/kit.dart';
 import 'package:lanka_radar/app/motion.dart';
+import 'package:lanka_radar/app/theme.dart';
 import 'package:lanka_radar/core/data/power_cuts.dart';
 import 'package:lanka_radar/core/location.dart';
 import 'package:lanka_radar/features/power/widgets/osm.dart';
@@ -146,6 +149,7 @@ class _MapPickerPageState extends State<MapPickerPage>
   Widget build(BuildContext context) {
     final close = _zoom >= MapPickerPage.pickZoom;
     final initial = widget.initial;
+    final button = roundButton(context);
     return Scaffold(
       body: Column(
         children: [
@@ -157,6 +161,9 @@ class _MapPickerPageState extends State<MapPickerPage>
                   options: MapOptions(
                     initialCenter: initial == null ? sriLanka : latLng(initial),
                     initialZoom: _zoom,
+                    backgroundColor: Theme.of(
+                      context,
+                    ).colorScheme.surfaceContainerHigh,
                     minZoom: 6,
                     maxZoom: 18,
                     interactionOptions: const InteractionOptions(
@@ -164,41 +171,48 @@ class _MapPickerPageState extends State<MapPickerPage>
                     ),
                     onMapEvent: _onMapEvent,
                   ),
-                  children: [const OsmTileLayer(), const OsmAttribution()],
+                  children: const [
+                    OsmTileLayer(),
+                    // Clear of the round button, however large the text.
+                    Padding(
+                      padding: EdgeInsets.only(right: 62),
+                      child: OsmAttribution(),
+                    ),
+                  ],
                 ),
                 IgnorePointer(
-                  child: Center(child: _Pin(lifted: _moving)),
+                  child: Center(child: PlacePin(lifted: _moving)),
                 ),
                 SafeArea(
                   child: Padding(
                     padding: const EdgeInsets.all(12),
-                    child: IconButton.filledTonal(
+                    child: IconButton(
+                      style: button,
                       tooltip: 'Back',
                       onPressed: () => Navigator.of(context).maybePop(),
-                      icon: const Icon(Icons.arrow_back),
+                      icon: const Icon(AppIcons.back),
                     ),
                   ),
                 ),
                 Positioned(
-                  right: 16,
-                  bottom: 16,
-                  child: FloatingActionButton.small(
-                    heroTag: null,
+                  right: 14,
+                  bottom: 14,
+                  child: IconButton(
+                    style: button.copyWith(
+                      fixedSize: const WidgetStatePropertyAll(Size.square(48)),
+                    ),
                     tooltip: 'My location',
                     onPressed: _locating ? null : () => unawaited(_locate()),
-                    child: AnimatedSwitcher(
-                      duration: Motion.of(context, Motion.short),
-                      child: _locating
-                          ? const SizedBox.square(
-                              key: ValueKey('locating'),
-                              dimension: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(
-                              Icons.my_location,
-                              key: ValueKey('icon'),
-                            ),
-                    ),
+                    icon: _locating
+                        ? const SizedBox.square(
+                            dimension: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : Icon(
+                            AppIcons.locate,
+                            size: 23,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
                   ),
                 ),
               ],
@@ -216,23 +230,23 @@ class _MapPickerPageState extends State<MapPickerPage>
   }
 }
 
-/// The pin marks the map's center. It lifts while you drag the map and drops
-/// back when you let go, with a shadow on the exact spot.
-class _Pin extends StatelessWidget {
-  const _Pin({required this.lifted});
+/// Marks the middle of a map. It lifts while the map is dragged under it and
+/// drops back after, with a shadow on the exact spot.
+class PlacePin extends StatelessWidget {
+  const PlacePin({this.size = 48, this.lifted = false, super.key});
 
+  final double size;
   final bool lifted;
 
-  static const _size = 48.0;
+  /// How far down its box the glyph's tip is.
+  static const _tip = 0.937;
   static const _lift = 14.0;
 
   @override
   Widget build(BuildContext context) {
     final duration = Motion.of(context, Motion.short);
-    // The pin's tip sits 22/24 down its icon box. Lift it onto the center.
-    final tipOffset = -_size * (22 / 24 - 0.5);
     return SizedBox.square(
-      dimension: _size * 2,
+      dimension: size * 2,
       child: Stack(
         alignment: Alignment.center,
         children: [
@@ -247,11 +261,11 @@ class _Pin extends StatelessWidget {
           ),
           AnimatedSlide(
             duration: duration,
-            curve: Curves.easeOutCubic,
-            offset: Offset(0, (tipOffset - (lifted ? _lift : 0)) / _size),
+            curve: Motion.enter,
+            offset: Offset(0, 0.5 - _tip - (lifted ? _lift / size : 0)),
             child: Icon(
-              Icons.location_on,
-              size: _size,
+              AppIcons.otherPlace,
+              size: size,
               color: Theme.of(context).colorScheme.primary,
             ),
           ),
@@ -275,50 +289,50 @@ class _BottomPanel extends StatelessWidget {
   final VoidCallback onDone;
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final medium = Motion.of(context, Motion.medium);
-    return Material(
-      color: theme.colorScheme.surfaceContainerLowest,
-      elevation: 3,
-      shadowColor: Colors.black,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text('Where is $name?', style: theme.textTheme.titleLarge),
-              const SizedBox(height: 4),
-              AnimatedSwitcher(
-                duration: medium,
-                transitionBuilder: fadeRise,
-                child: Text(
-                  close
-                      ? 'Put the pin on the building.'
-                      : 'Zoom in and move the map under the pin.',
-                  key: ValueKey(close),
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+  Widget build(BuildContext context) => Material(
+    color: Theme.of(context).colorScheme.surface,
+    child: SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: pageMargin - 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Where is $name?',
+                    style: AppText.heading(context).copyWith(fontSize: 20),
                   ),
-                ),
+                  const SizedBox(height: 3),
+                  AnimatedSwitcher(
+                    duration: Motion.of(context, Motion.medium),
+                    transitionBuilder: fadeRise,
+                    child: Text(
+                      close
+                          ? 'Put the pin on the building.'
+                          : 'Zoom in and move the map under the pin.',
+                      key: ValueKey(close),
+                      style: AppText.detail(context).copyWith(fontSize: 14.3),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 16),
-              FilledButton(
-                onPressed: close ? onDone : null,
-                child: const Text('Use this spot'),
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: close ? onDone : null,
+              child: const Text('Use this spot'),
+            ),
+          ],
         ),
       ),
-    );
-  }
+    ),
+  );
 }
 
 /// What to tell the user when the phone's location couldn't be read.

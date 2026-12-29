@@ -1,12 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The widget's colours in dark mode from Android 12: the wallpaper's
-     palette. -->
+<!-- The widget's card and text in dark mode from Android 12: the wallpaper's
+     neutrals. The rest comes from values-night. -->
 <resources>
     <color name="widget_surface">@android:color/system_neutral1_900</color>
     <color name="widget_on_surface">@android:color/system_neutral1_50</color>
     <color name="widget_muted">@android:color/system_neutral2_200</color>
-    <color name="widget_rise">@android:color/system_accent3_200</color>
-    <color name="widget_fall">@android:color/system_accent1_200</color>
-    <color name="widget_cut">@android:color/system_accent3_800</color>
-    <color name="widget_on_cut">@android:color/system_accent3_100</color>
 </resources>
