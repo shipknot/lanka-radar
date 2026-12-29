@@ -1,10 +1,10 @@
 {
-  "id": "weekly-2511-dd6d524b",
+  "id": "weekly-2511-02f4f6f2",
   "source": "weekly",
-  "topic": "jobs",
-  "issuer": "Constitutional Council",
+  "topic": "exams",
+  "issuer": "Department of Census and Statistics",
   "headline": {
-    "en": "Extension of The Closing Date For Applications",
+    "en": "Second Efficiency Bar Examination for Grade I Statistical Officers in the Department of Census and Statistics - 2017 (2026)",
     "ta": null
   },
   "keyNumbers": [],
@@ -18,10 +18,10 @@
   },
   "data": {
     "week": "2026-10-16",
-    "section": "vacancies",
-    "page": 24,
+    "section": "exams",
+    "page": 37,
     "number": "2511",
-    "closes": "2026-11-10"
+    "closes": "2026-11-13"
   },
   "alert": false
 }

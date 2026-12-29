@@ -5755,12 +5755,12 @@
       "alert": true
     },
     {
-      "id": "weekly-2511-dd6d524b",
+      "id": "weekly-2511-d17605c1",
       "source": "weekly",
       "topic": "jobs",
       "issuer": "Constitutional Council",
       "headline": {
-        "en": "Extension of The Closing Date For Applications",
+        "en": "Recommendation to the post of Members of the Adult Service Commission",
         "ta": null
       },
       "keyNumbers": [],
@@ -5775,9 +5775,9 @@
       "data": {
         "week": "2026-10-16",
         "section": "vacancies",
-        "page": 24,
+        "page": 23,
         "number": "2511",
-        "closes": "2026-11-10"
+        "closes": "2026-10-30"
       },
       "alert": false
     },
@@ -5863,6 +5863,33 @@
       "alert": false
     },
     {
+      "id": "weekly-2511-8bd34cb7",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": "Sri Lanka Air Force",
+      "headline": {
+        "en": "Sri Lanka Regular / Volunteer Air Force Airwomen Vacancies",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-10-16",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(16.10.2026)press%20new_1793965336.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.16%20Part%20I-II%20A%20(S)%20PRESS_1793599811.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2016.10.2026_1793254195.pdf"
+      },
+      "data": {
+        "week": "2026-10-16",
+        "section": "vacancies",
+        "page": 13,
+        "number": "2511",
+        "closes": "2026-10-31"
+      },
+      "alert": false
+    },
+    {
       "id": "weekly-2511-887b3310",
       "source": "weekly",
       "topic": "jobs",
@@ -5912,7 +5939,7 @@
         "section": "vacancies",
         "page": 24,
         "number": "2511",
-        "closes": "2026-11-10"
+        "closes": "2026-10-30"
       },
       "alert": false
     },
@@ -6025,6 +6052,33 @@
       "alert": false
     },
     {
+      "id": "weekly-2511-24b5cd65",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Public Service Commission",
+      "headline": {
+        "en": "Open Competitive Examination for Recruitment to Grade III of the Sri Lanka Inland Revenue Service - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-10-16",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(16.10.2026)press%20new_1793965336.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.16%20Part%20I-II%20A%20(S)%20PRESS_1793599811.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2016.10.2026_1793254195.pdf"
+      },
+      "data": {
+        "week": "2026-10-16",
+        "section": "exams",
+        "page": 52,
+        "number": "2511",
+        "closes": "2026-10-23"
+      },
+      "alert": false
+    },
+    {
       "id": "weekly-2511-0e50b913",
       "source": "weekly",
       "topic": "exams",
@@ -6046,8 +6100,7 @@
         "week": "2026-10-16",
         "section": "exams",
         "page": 33,
-        "number": "2511",
-        "closes": "2026-11-13"
+        "number": "2511"
       },
       "alert": false
     },
@@ -6075,6 +6128,33 @@
         "page": 26,
         "number": "2511",
         "closes": "2026-10-30"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2511-02f4f6f2",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Department of Census and Statistics",
+      "headline": {
+        "en": "Second Efficiency Bar Examination for Grade I Statistical Officers in the Department of Census and Statistics - 2017 (2026)",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-10-16",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(16.10.2026)press%20new_1793965336.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.16%20Part%20I-II%20A%20(S)%20PRESS_1793599811.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2016.10.2026_1793254195.pdf"
+      },
+      "data": {
+        "week": "2026-10-16",
+        "section": "exams",
+        "page": 37,
+        "number": "2511",
+        "closes": "2026-11-13"
       },
       "alert": false
     },
@@ -6375,96 +6455,6 @@
           "ta"
         ],
         "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MADURAWALA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
-      },
-      "alert": true
-    },
-    {
-      "id": "gazette-2510-45",
-      "source": "gazettes",
-      "topic": "gazettes",
-      "issuer": "Department of Labour",
-      "headline": {
-        "en": "SPECIAL ALLOWANCE PAYBLE TO WORKERS IN THE COCOA, CARDAMOM AND PEPPER GROWING AND MANUFACTURING TRADE",
-        "ta": "கொக்கோ, ஏலம், மிளகு பயிரிடுதலுக்கும் உற்பத்திக்குமான தொழிலின் வேலையாட்களுக்கு செலுத்தத்தக்க விசேட படி"
-      },
-      "keyNumbers": [],
-      "published": "2026-10-13",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48280(E)%20%5BI%20-%20I%5D_1792652962.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48280%20%5BS%5D%20%5B1-1%5D_1792652945.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G48280%20(T)%20I-I_1795691364.pdf"
-      },
-      "data": {
-        "number": "2510/45",
-        "group": "labour",
-        "languages": [
-          "en",
-          "si",
-          "ta"
-        ],
-        "title": "SPECIAL ALLOWANCE PAYBLE TO WORKERS IN THE COCOA, CARDAMOM AND PEPPER GROWING AND MANUFACTURING TRADE"
-      },
-      "alert": true
-    },
-    {
-      "id": "gazette-2510-44",
-      "source": "gazettes",
-      "topic": "gazettes",
-      "issuer": "Election Commission",
-      "headline": {
-        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE GALIGAMUWA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
-        "ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் கலிகமுவ பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
-      },
-      "keyNumbers": [],
-      "published": "2026-10-13",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208070%20(E)_1792575343.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208070%20(S)_1792575356.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208070%20(T)_1792146463.pdf"
-      },
-      "data": {
-        "number": "2510/44",
-        "group": "elections",
-        "languages": [
-          "en",
-          "si",
-          "ta"
-        ],
-        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE GALIGAMUWA PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
-      },
-      "alert": true
-    },
-    {
-      "id": "gazette-2510-43",
-      "source": "gazettes",
-      "topic": "gazettes",
-      "issuer": "Election Commission",
-      "headline": {
-        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MANNAR URBAN COUNCIL UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
-        "ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் மன்னார் நகர சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
-      },
-      "keyNumbers": [],
-      "published": "2026-10-13",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208069%20(E)_1792666222.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208069%20(S)_1792666214.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208069%20(T)_1792146427.pdf"
-      },
-      "data": {
-        "number": "2510/43",
-        "group": "elections",
-        "languages": [
-          "en",
-          "si",
-          "ta"
-        ],
-        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MANNAR URBAN COUNCIL UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
       },
       "alert": true
     }

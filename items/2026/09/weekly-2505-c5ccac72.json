@@ -19,8 +19,9 @@
   "data": {
     "week": "2026-09-04",
     "section": "vacancies",
-    "page": 6,
-    "number": "2505"
+    "page": 4,
+    "number": "2505",
+    "closes": "2026-10-05"
   },
   "alert": false
 }

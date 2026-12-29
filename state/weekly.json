@@ -3,7 +3,7 @@
   "weeks": {
     "2026-10-09": {
       "file": "gazette-content/I-II(A) - (09.10.2026) - Press (E)_1792148816.pdf",
-      "reader": 1,
+      "reader": 2,
       "number": "2510",
       "notices": [
         {
@@ -80,7 +80,8 @@
           "section": "exams",
           "title": "Applications are invited for the NVQ course for the employment of pharmaceutical Dispenser",
           "page": 44,
-          "issuer": "Homeopathic Medical Council"
+          "issuer": "Homeopathic Medical Council",
+          "closes": "2026-10-31"
         }
       ],
       "items": [
@@ -99,7 +100,7 @@
     },
     "2026-10-02": {
       "file": "gazette-content/I-II(A) - (02.10.2026) - (E) Press_1791541787.pdf",
-      "reader": 1,
+      "reader": 2,
       "number": "2509",
       "notices": [
         {
@@ -128,7 +129,7 @@
           "title": "Applications are called from Sri Lankan citizens to fill the following vacancies in the National Dangerous Drugs Control Board",
           "page": 9,
           "issuer": "National Dangerous Drugs Control Board",
-          "closes": "2026-10-16"
+          "closes": "2026-10-23"
         },
         {
           "section": "vacancies",
@@ -159,17 +160,24 @@
         },
         {
           "section": "exams",
+          "title": "Open Competitive Examination for Recruitment to Grade III of the Post of Colonization Officer in Supervisory Management Assistant Technical Service Category of Land Commissioner General's Department - 2026",
+          "page": 37,
+          "issuer": "Ministry of Agriculture, Livestock, Land and Irrigation Land Commissioner General's Department",
+          "closes": "2026-11-02"
+        },
+        {
+          "section": "exams",
           "title": "Open Competitive Examination for Recruitment to Posts of the Transport Costing Officer - Grade III in the Associate Officers Service Category of the Sri Lanka Railway Department - 2026",
           "page": 37,
           "issuer": "Sri Lanka Railway Department",
-          "closes": "2026-11-02"
+          "closes": "2026-10-10"
         },
         {
           "section": "exams",
           "title": "Open Competitive Examination for Recruitment of Audit Officers to Class III of Grade II in field/ office-based service category of Sri Lanka State Audit Service - 2026",
           "page": 38,
           "issuer": "Audit Service Commission",
-          "closes": "2026-10-12"
+          "closes": "2026-11-12"
         }
       ],
       "items": [
@@ -181,21 +189,21 @@
         "weekly-2509-81103432",
         "weekly-2509-e5375b13",
         "weekly-2509-791c45b6",
+        "weekly-2509-c405a894",
         "weekly-2509-aba3cdd5",
         "weekly-2509-637399d5"
       ]
     },
     "2026-09-25": {
       "file": "gazette-content/I-II(A) - (25.09.2026) - (E) Press_1791345164.pdf",
-      "reader": 1,
+      "reader": 2,
       "number": "2508",
       "notices": [
         {
           "section": "vacancies",
           "title": "Recruitment to the Post of Driver (Grade III) on Open Basis - 2026",
           "page": 4,
-          "issuer": "Commission to Investigate Allegations of Bribery or Corruption",
-          "closes": "2026-10-30"
+          "issuer": "Commission to Investigate Allegations of Bribery or Corruption"
         },
         {
           "section": "vacancies",
@@ -206,9 +214,36 @@
         },
         {
           "section": "vacancies",
+          "title": "Applications are invited for the post of Chief Editor of the Sinhala Dictionary Office and Chief Editor of the Sinhala Encyclopaedia Office (Contract Basis)",
+          "page": 17,
+          "issuer": "Department of Cultural Affairs",
+          "closes": "2026-10-16"
+        },
+        {
+          "section": "vacancies",
+          "title": "Vacancies in the National Dangerous Drugs Control Board",
+          "page": 19,
+          "closes": "2026-10-16"
+        },
+        {
+          "section": "vacancies",
+          "title": "Recruitment to the Post of Legal Officer (Grade III of the Executive Service Category) on Open Basis of the Department of Measurement Units, Standards and Services - 2026",
+          "page": 22,
+          "issuer": "Public Service Commission",
+          "closes": "2026-10-09"
+        },
+        {
+          "section": "vacancies",
           "title": "Recruitment to Posts in the Primary Skilled Service Category - 2026",
-          "page": 33,
+          "page": 23,
           "issuer": "Department of Government Factory",
+          "closes": "2026-10-23"
+        },
+        {
+          "section": "exams",
+          "title": "Limited Competitive Examination For Recruitment To The Post of Assistant Commissioner of Labour (Departmental) Executive Service Category (Grade III) of The Department of Labour- 2026",
+          "page": 37,
+          "issuer": "Department of Labour",
           "closes": "2026-10-23"
         },
         {
@@ -236,7 +271,11 @@
       "items": [
         "weekly-2508-5dea4425",
         "weekly-2508-e06af446",
+        "weekly-2508-df27c5c7",
+        "weekly-2508-471a1e03",
+        "weekly-2508-eb591175",
         "weekly-2508-376378c3",
+        "weekly-2508-c88c9a5e",
         "weekly-2508-f399b93c",
         "weekly-2508-2aaeaeea",
         "weekly-2508-dfd6a4a1"
@@ -244,7 +283,7 @@
     },
     "2026-09-18": {
       "file": "gazette-content/I-II(A) -(E) (18.09.2026) - Press_1790593994.pdf",
-      "reader": 1,
+      "reader": 2,
       "number": "2507",
       "notices": [
         {
@@ -264,13 +303,14 @@
         {
           "section": "exams",
           "title": "Industrial Engineering Training Institute - Moratuwa Apprentice Recruitment Application",
-          "page": 14,
-          "closes": "2026-10-16"
+          "page": 10,
+          "closes": "2026-10-15"
         },
         {
           "section": "exams",
           "title": "Limited Competitive Examination for Recruitment to the Grade III of the Sri Lanka Agricultural Service - 2024 (2026)",
-          "page": 22
+          "page": 17,
+          "closes": "2026-10-16"
         }
       ],
       "items": [
@@ -282,9 +322,21 @@
     },
     "2026-09-11": {
       "file": "gazette-content/I-II(A) - (E) (11.09.2026) - PRESS_1789552712.pdf",
-      "reader": 1,
+      "reader": 2,
       "number": "2506",
       "notices": [
+        {
+          "section": "vacancies",
+          "title": "Recruitment for the Posts of Examiner (Engineering) and Port State Controller (Engineering) in the Merchant Shipping Secretariat of the Ministry of Ports and Civil Aviation - 2026",
+          "page": 4,
+          "closes": "2026-10-12"
+        },
+        {
+          "section": "vacancies",
+          "title": "Recruitment for the Post of Legal Officer of the Merchant Shipping Secretariat of the Ministry of Ports and Civil Aviation - 2026",
+          "page": 9,
+          "closes": "2026-10-12"
+        },
         {
           "section": "vacancies",
           "title": "Recruitment to the Posts in the Supervisory Management Assistant (Technical) Officer Service Category of the Department of National Museums - 2026",
@@ -331,29 +383,40 @@
           "title": "Efficiency Bar Examination III for Pirivena Teachers, Approved Appointment-Holding Teachers in Government-Approved Private Schools, and Approved Appointment-Holding Teachers in Assisted Special Schools - 2026",
           "page": 69,
           "issuer": "Ministry of Education, Higher Education and Vocational Education",
+          "closes": "2026-09-30"
+        },
+        {
+          "section": "exams",
+          "title": "Open Competitive Examination for Recruitment to the Posts of Inspector of Customs, Grade II of the Department of Sri Lanka Customs - 2026",
+          "page": 72,
+          "issuer": "Ministry of Finance, Planning and Economic Development",
           "closes": "2026-10-12"
         }
       ],
       "items": [
+        "weekly-2506-65fd5600",
+        "weekly-2506-dac6db7a",
         "weekly-2506-932332c9",
         "weekly-2506-90a6913d",
         "weekly-2506-e766b368",
         "weekly-2506-228be823",
         "weekly-2506-9515da70",
         "weekly-2506-b8d5c5d8",
-        "weekly-2506-4386f6be"
+        "weekly-2506-4386f6be",
+        "weekly-2506-6a54fdb9"
       ]
     },
     "2026-09-04": {
       "file": "gazette-content/I-II(A) - (04.09.2026) -(E) Press_1788868148.pdf",
-      "reader": 1,
+      "reader": 2,
       "number": "2505",
       "notices": [
         {
           "section": "vacancies",
           "title": "Filling of vacancies for the Post of Field Assistant (Supervisory) in the Primary - Non-Technical Service Category of the Coast Conservation and Coastal Resources Management Department - 2026",
-          "page": 6,
-          "issuer": "Ministry of Environment"
+          "page": 4,
+          "issuer": "Ministry of Environment",
+          "closes": "2026-10-05"
         },
         {
           "section": "vacancies",
@@ -364,28 +427,35 @@
         },
         {
           "section": "exams",
+          "title": "Open Competitive Examination for Recruitment to Grade III of the Sri Lanka Foreign Service - (2026)",
+          "page": 10,
+          "issuer": "Public Service Commission",
+          "closes": "2026-10-06"
+        },
+        {
+          "section": "exams",
           "title": "Open Competitive Examination for Recruitment to Grade III of the Post of Superintendent of Works in Supervisory Management Assistant Technical Service Category of Land Commissioner General's Department - 2026",
-          "page": 25,
-          "closes": "2026-09-18"
+          "page": 20,
+          "closes": "2026-10-05"
         },
         {
           "section": "exams",
           "title": "Third Examination for the Registration of Homeopathic Medical Practitioners - 2026",
           "page": 28,
-          "issuer": "Homeopathic Medical Council",
-          "closes": "2026-09-18"
+          "issuer": "Homeopathic Medical Council"
         }
       ],
       "items": [
         "weekly-2505-c5ccac72",
         "weekly-2505-81a63185",
+        "weekly-2505-c5cf749e",
         "weekly-2505-b597135f",
         "weekly-2505-1b160f5b"
       ]
     },
     "2026-10-16": {
       "file": "gazette-content/I-II(A) - (16.10.2026)press new_1793965336.pdf",
-      "reader": 1,
+      "reader": 2,
       "number": "2511",
       "notices": [
         {
@@ -397,10 +467,17 @@
         },
         {
           "section": "vacancies",
-          "title": "Extension of The Closing Date For Applications",
-          "page": 24,
+          "title": "Sri Lanka Regular / Volunteer Air Force Airwomen Vacancies",
+          "page": 13,
+          "issuer": "Sri Lanka Air Force",
+          "closes": "2026-10-31"
+        },
+        {
+          "section": "vacancies",
+          "title": "Recommendation to the post of Members of the Adult Service Commission",
+          "page": 23,
           "issuer": "Constitutional Council",
-          "closes": "2026-11-10"
+          "closes": "2026-10-30"
         },
         {
           "section": "vacancies",
@@ -413,7 +490,7 @@
           "title": "Recruitment for Language Translator (Sinhala / Tamil - Tamil / Sinhala) Class 1",
           "page": 24,
           "issuer": "Excise Department of Sri Lanka",
-          "closes": "2026-11-10"
+          "closes": "2026-10-30"
         },
         {
           "section": "vacancies",
@@ -440,13 +517,19 @@
           "section": "exams",
           "title": "Diploma in Business and Marketing Strategy Consulting 2026/2027 (Main Intake)",
           "page": 33,
-          "issuer": "The Chiththa Advanced Psychological Studies Open Institute of Sri Lanka",
-          "closes": "2026-11-13"
+          "issuer": "The Chiththa Advanced Psychological Studies Open Institute of Sri Lanka"
         },
         {
           "section": "exams",
           "title": "First Efficiency Bar Examination for Grade II Statistical Officers in the Department of Census and Statistics - 2017 (2026)",
           "page": 34,
+          "issuer": "Department of Census and Statistics",
+          "closes": "2026-11-13"
+        },
+        {
+          "section": "exams",
+          "title": "Second Efficiency Bar Examination for Grade I Statistical Officers in the Department of Census and Statistics - 2017 (2026)",
+          "page": 37,
           "issuer": "Department of Census and Statistics",
           "closes": "2026-11-13"
         },
@@ -470,11 +553,19 @@
           "page": 52,
           "issuer": "Sri Lanka Foreign Service",
           "closes": "2026-10-30"
+        },
+        {
+          "section": "exams",
+          "title": "Open Competitive Examination for Recruitment to Grade III of the Sri Lanka Inland Revenue Service - 2026",
+          "page": 52,
+          "issuer": "Public Service Commission",
+          "closes": "2026-10-23"
         }
       ],
       "items": [
         "weekly-2511-43e2af27",
-        "weekly-2511-dd6d524b",
+        "weekly-2511-8bd34cb7",
+        "weekly-2511-d17605c1",
         "weekly-2511-45143a19",
         "weekly-2511-8157947e",
         "weekly-2511-6782115e",
@@ -482,9 +573,11 @@
         "weekly-2511-887b3310",
         "weekly-2511-0e50b913",
         "weekly-2511-35e0d1fa",
+        "weekly-2511-02f4f6f2",
         "weekly-2511-9d6a390c",
         "weekly-2511-ca81ee27",
-        "weekly-2511-c0fe990a"
+        "weekly-2511-c0fe990a",
+        "weekly-2511-24b5cd65"
       ]
     },
     "2026-10-23": {

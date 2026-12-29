@@ -1,0 +1,27 @@
+{
+  "id": "weekly-2511-8bd34cb7",
+  "source": "weekly",
+  "topic": "jobs",
+  "issuer": "Sri Lanka Air Force",
+  "headline": {
+    "en": "Sri Lanka Regular / Volunteer Air Force Airwomen Vacancies",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-10-16",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(16.10.2026)press%20new_1793965336.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.16%20Part%20I-II%20A%20(S)%20PRESS_1793599811.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2016.10.2026_1793254195.pdf"
+  },
+  "data": {
+    "week": "2026-10-16",
+    "section": "vacancies",
+    "page": 13,
+    "number": "2511",
+    "closes": "2026-10-31"
+  },
+  "alert": false
+}

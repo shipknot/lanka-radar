@@ -1238,12 +1238,12 @@
       "alert": true
     },
     {
-      "id": "weekly-2511-dd6d524b",
+      "id": "weekly-2511-d17605c1",
       "source": "weekly",
       "topic": "jobs",
       "issuer": "Constitutional Council",
       "headline": {
-        "en": "Extension of The Closing Date For Applications",
+        "en": "Recommendation to the post of Members of the Adult Service Commission",
         "ta": null
       },
       "keyNumbers": [],
@@ -1258,9 +1258,9 @@
       "data": {
         "week": "2026-10-16",
         "section": "vacancies",
-        "page": 24,
+        "page": 23,
         "number": "2511",
-        "closes": "2026-11-10"
+        "closes": "2026-10-30"
       },
       "alert": false
     },
@@ -1346,6 +1346,33 @@
       "alert": false
     },
     {
+      "id": "weekly-2511-8bd34cb7",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": "Sri Lanka Air Force",
+      "headline": {
+        "en": "Sri Lanka Regular / Volunteer Air Force Airwomen Vacancies",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-10-16",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(16.10.2026)press%20new_1793965336.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.16%20Part%20I-II%20A%20(S)%20PRESS_1793599811.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2016.10.2026_1793254195.pdf"
+      },
+      "data": {
+        "week": "2026-10-16",
+        "section": "vacancies",
+        "page": 13,
+        "number": "2511",
+        "closes": "2026-10-31"
+      },
+      "alert": false
+    },
+    {
       "id": "weekly-2511-887b3310",
       "source": "weekly",
       "topic": "jobs",
@@ -1395,7 +1422,7 @@
         "section": "vacancies",
         "page": 24,
         "number": "2511",
-        "closes": "2026-11-10"
+        "closes": "2026-10-30"
       },
       "alert": false
     },
@@ -1508,6 +1535,33 @@
       "alert": false
     },
     {
+      "id": "weekly-2511-24b5cd65",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Public Service Commission",
+      "headline": {
+        "en": "Open Competitive Examination for Recruitment to Grade III of the Sri Lanka Inland Revenue Service - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-10-16",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(16.10.2026)press%20new_1793965336.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.16%20Part%20I-II%20A%20(S)%20PRESS_1793599811.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2016.10.2026_1793254195.pdf"
+      },
+      "data": {
+        "week": "2026-10-16",
+        "section": "exams",
+        "page": 52,
+        "number": "2511",
+        "closes": "2026-10-23"
+      },
+      "alert": false
+    },
+    {
       "id": "weekly-2511-0e50b913",
       "source": "weekly",
       "topic": "exams",
@@ -1529,8 +1583,7 @@
         "week": "2026-10-16",
         "section": "exams",
         "page": 33,
-        "number": "2511",
-        "closes": "2026-11-13"
+        "number": "2511"
       },
       "alert": false
     },
@@ -1558,6 +1611,33 @@
         "page": 26,
         "number": "2511",
         "closes": "2026-10-30"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2511-02f4f6f2",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Department of Census and Statistics",
+      "headline": {
+        "en": "Second Efficiency Bar Examination for Grade I Statistical Officers in the Department of Census and Statistics - 2017 (2026)",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-10-16",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(16.10.2026)press%20new_1793965336.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.16%20Part%20I-II%20A%20(S)%20PRESS_1793599811.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2016.10.2026_1793254195.pdf"
+      },
+      "data": {
+        "week": "2026-10-16",
+        "section": "exams",
+        "page": 37,
+        "number": "2511",
+        "closes": "2026-11-13"
       },
       "alert": false
     },
@@ -2472,7 +2552,8 @@
         "week": "2026-10-09",
         "section": "exams",
         "page": 44,
-        "number": "2510"
+        "number": "2510",
+        "closes": "2026-10-31"
       },
       "alert": false
     },
@@ -3270,6 +3351,33 @@
       "alert": false
     },
     {
+      "id": "weekly-2509-c405a894",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Ministry of Agriculture, Livestock, Land and Irrigation Land Commissioner General's Department",
+      "headline": {
+        "en": "Open Competitive Examination for Recruitment to Grade III of the Post of Colonization Officer in Supervisory Management Assistant Technical Service Category of Land Commissioner General's Department - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-10-02",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(02.10.2026)%20-%20(E)%20Press_1791541787.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.10.02%20Part%20I-II%20A%20(S)%20Gazettes%20New%2013.10.2026_1791887273.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2002.10.2026%20PRESS%20PDF%20----_1792131944.pdf"
+      },
+      "data": {
+        "week": "2026-10-02",
+        "section": "exams",
+        "page": 37,
+        "number": "2509",
+        "closes": "2026-11-02"
+      },
+      "alert": false
+    },
+    {
       "id": "weekly-2509-aba3cdd5",
       "source": "weekly",
       "topic": "exams",
@@ -3292,7 +3400,7 @@
         "section": "exams",
         "page": 37,
         "number": "2509",
-        "closes": "2026-11-02"
+        "closes": "2026-10-10"
       },
       "alert": false
     },
@@ -3373,7 +3481,7 @@
         "section": "exams",
         "page": 38,
         "number": "2509",
-        "closes": "2026-10-12"
+        "closes": "2026-11-12"
       },
       "alert": false
     },
@@ -3427,7 +3535,7 @@
         "section": "vacancies",
         "page": 9,
         "number": "2509",
-        "closes": "2026-10-16"
+        "closes": "2026-10-23"
       },
       "alert": false
     },

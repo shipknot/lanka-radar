@@ -175,6 +175,33 @@
       "alert": false
     },
     {
+      "id": "weekly-2508-eb591175",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": "Public Service Commission",
+      "headline": {
+        "en": "Recruitment to the Post of Legal Officer (Grade III of the Executive Service Category) on Open Basis of the Department of Measurement Units, Standards and Services - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-09-25",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(25.09.2026)%20-%20(E)%20Press_1791345164.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.09.25%20Part%20I-II%20A%20(S)%20Gazettes%20------------_1791444008.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2025.09.2026_1791541764.pdf"
+      },
+      "data": {
+        "week": "2026-09-25",
+        "section": "vacancies",
+        "page": 22,
+        "number": "2508",
+        "closes": "2026-10-09"
+      },
+      "alert": false
+    },
+    {
       "id": "weekly-2508-e06af446",
       "source": "weekly",
       "topic": "jobs",
@@ -229,6 +256,60 @@
       "alert": false
     },
     {
+      "id": "weekly-2508-df27c5c7",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": "Department of Cultural Affairs",
+      "headline": {
+        "en": "Applications are invited for the post of Chief Editor of the Sinhala Dictionary Office and Chief Editor of the Sinhala Encyclopaedia Office (Contract Basis)",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-09-25",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(25.09.2026)%20-%20(E)%20Press_1791345164.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.09.25%20Part%20I-II%20A%20(S)%20Gazettes%20------------_1791444008.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2025.09.2026_1791541764.pdf"
+      },
+      "data": {
+        "week": "2026-09-25",
+        "section": "vacancies",
+        "page": 17,
+        "number": "2508",
+        "closes": "2026-10-16"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2508-c88c9a5e",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Department of Labour",
+      "headline": {
+        "en": "Limited Competitive Examination For Recruitment To The Post of Assistant Commissioner of Labour (Departmental) Executive Service Category (Grade III) of The Department of Labour- 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-09-25",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(25.09.2026)%20-%20(E)%20Press_1791345164.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.09.25%20Part%20I-II%20A%20(S)%20Gazettes%20------------_1791444008.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2025.09.2026_1791541764.pdf"
+      },
+      "data": {
+        "week": "2026-09-25",
+        "section": "exams",
+        "page": 37,
+        "number": "2508",
+        "closes": "2026-10-23"
+      },
+      "alert": false
+    },
+    {
       "id": "weekly-2508-5dea4425",
       "source": "weekly",
       "topic": "jobs",
@@ -250,8 +331,34 @@
         "week": "2026-09-25",
         "section": "vacancies",
         "page": 4,
+        "number": "2508"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2508-471a1e03",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": null,
+      "headline": {
+        "en": "Vacancies in the National Dangerous Drugs Control Board",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-09-25",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(25.09.2026)%20-%20(E)%20Press_1791345164.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.09.25%20Part%20I-II%20A%20(S)%20Gazettes%20------------_1791444008.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2025.09.2026_1791541764.pdf"
+      },
+      "data": {
+        "week": "2026-09-25",
+        "section": "vacancies",
+        "page": 19,
         "number": "2508",
-        "closes": "2026-10-30"
+        "closes": "2026-10-16"
       },
       "alert": false
     },
@@ -276,7 +383,7 @@
       "data": {
         "week": "2026-09-25",
         "section": "vacancies",
-        "page": 33,
+        "page": 23,
         "number": "2508",
         "closes": "2026-10-23"
       },
@@ -956,9 +1063,9 @@
       "data": {
         "week": "2026-09-18",
         "section": "exams",
-        "page": 14,
+        "page": 10,
         "number": "2507",
-        "closes": "2026-10-16"
+        "closes": "2026-10-15"
       },
       "alert": false
     },
@@ -1010,8 +1117,9 @@
       "data": {
         "week": "2026-09-18",
         "section": "exams",
-        "page": 22,
-        "number": "2507"
+        "page": 17,
+        "number": "2507",
+        "closes": "2026-10-16"
       },
       "alert": false
     },
@@ -1444,6 +1552,33 @@
       "alert": false
     },
     {
+      "id": "weekly-2506-dac6db7a",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": null,
+      "headline": {
+        "en": "Recruitment for the Post of Legal Officer of the Merchant Shipping Secretariat of the Ministry of Ports and Civil Aviation - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-09-11",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(11.09.2026)%20-%20PRESS_1789552712.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.09.11%20Part%20I-II%20A%20(S)%20press_1790337220.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2011.09.2026%20PRESS_1789365794.pdf"
+      },
+      "data": {
+        "week": "2026-09-11",
+        "section": "vacancies",
+        "page": 9,
+        "number": "2506",
+        "closes": "2026-10-12"
+      },
+      "alert": false
+    },
+    {
       "id": "weekly-2506-b8d5c5d8",
       "source": "weekly",
       "topic": "exams",
@@ -1552,6 +1687,60 @@
       "alert": false
     },
     {
+      "id": "weekly-2506-6a54fdb9",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Ministry of Finance, Planning and Economic Development",
+      "headline": {
+        "en": "Open Competitive Examination for Recruitment to the Posts of Inspector of Customs, Grade II of the Department of Sri Lanka Customs - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-09-11",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(11.09.2026)%20-%20PRESS_1789552712.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.09.11%20Part%20I-II%20A%20(S)%20press_1790337220.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2011.09.2026%20PRESS_1789365794.pdf"
+      },
+      "data": {
+        "week": "2026-09-11",
+        "section": "exams",
+        "page": 72,
+        "number": "2506",
+        "closes": "2026-10-12"
+      },
+      "alert": false
+    },
+    {
+      "id": "weekly-2506-65fd5600",
+      "source": "weekly",
+      "topic": "jobs",
+      "issuer": null,
+      "headline": {
+        "en": "Recruitment for the Posts of Examiner (Engineering) and Port State Controller (Engineering) in the Merchant Shipping Secretariat of the Ministry of Ports and Civil Aviation - 2026",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-09-11",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(11.09.2026)%20-%20PRESS_1789552712.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.09.11%20Part%20I-II%20A%20(S)%20press_1790337220.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2011.09.2026%20PRESS_1789365794.pdf"
+      },
+      "data": {
+        "week": "2026-09-11",
+        "section": "vacancies",
+        "page": 4,
+        "number": "2506",
+        "closes": "2026-10-12"
+      },
+      "alert": false
+    },
+    {
       "id": "weekly-2506-4386f6be",
       "source": "weekly",
       "topic": "exams",
@@ -1574,7 +1763,7 @@
         "section": "exams",
         "page": 69,
         "number": "2506",
-        "closes": "2026-10-12"
+        "closes": "2026-09-30"
       },
       "alert": false
     },
@@ -2250,6 +2439,33 @@
       "alert": true
     },
     {
+      "id": "weekly-2505-c5cf749e",
+      "source": "weekly",
+      "topic": "exams",
+      "issuer": "Public Service Commission",
+      "headline": {
+        "en": "Open Competitive Examination for Recruitment to Grade III of the Sri Lanka Foreign Service - (2026)",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-09-04",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(04.09.2026)%20-(E)%20Press_1788868148.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.09.04%20Part%20I-II%20A%20(S)%20press_1790337191.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2004.09.2026%20tem._1789115076.pdf"
+      },
+      "data": {
+        "week": "2026-09-04",
+        "section": "exams",
+        "page": 10,
+        "number": "2505",
+        "closes": "2026-10-06"
+      },
+      "alert": false
+    },
+    {
       "id": "weekly-2505-c5ccac72",
       "source": "weekly",
       "topic": "jobs",
@@ -2270,8 +2486,9 @@
       "data": {
         "week": "2026-09-04",
         "section": "vacancies",
-        "page": 6,
-        "number": "2505"
+        "page": 4,
+        "number": "2505",
+        "closes": "2026-10-05"
       },
       "alert": false
     },
@@ -2296,9 +2513,9 @@
       "data": {
         "week": "2026-09-04",
         "section": "exams",
-        "page": 25,
+        "page": 20,
         "number": "2505",
-        "closes": "2026-09-18"
+        "closes": "2026-10-05"
       },
       "alert": false
     },
@@ -2351,8 +2568,7 @@
         "week": "2026-09-04",
         "section": "exams",
         "page": 28,
-        "number": "2505",
-        "closes": "2026-09-18"
+        "number": "2505"
       },
       "alert": false
     },

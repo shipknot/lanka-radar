@@ -1,0 +1,27 @@
+{
+  "id": "weekly-2506-6a54fdb9",
+  "source": "weekly",
+  "topic": "exams",
+  "issuer": "Ministry of Finance, Planning and Economic Development",
+  "headline": {
+    "en": "Open Competitive Examination for Recruitment to the Posts of Inspector of Customs, Grade II of the Department of Sri Lanka Customs - 2026",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-09-11",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II(A)%20-%20(E)%20(11.09.2026)%20-%20PRESS_1789552712.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.09.11%20Part%20I-II%20A%20(S)%20press_1790337220.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%2011.09.2026%20PRESS_1789365794.pdf"
+  },
+  "data": {
+    "week": "2026-09-11",
+    "section": "exams",
+    "page": 72,
+    "number": "2506",
+    "closes": "2026-10-12"
+  },
+  "alert": false
+}
