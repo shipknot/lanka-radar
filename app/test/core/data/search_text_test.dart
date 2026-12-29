@@ -32,9 +32,33 @@ void main() {
       contains('job'),
     );
     expect(
-      searchText(headed('Filling of a Vacancy in Udapalatha Pradeshiya Sabha')),
+      searchText(
+        FeedItem(
+          id: 'gazette-2510-20',
+          source: 'gazettes',
+          topic: 'gazettes',
+          headlineEn: 'Filling of a Vacancy in Udapalatha Pradeshiya Sabha',
+          published: DateTime(2026, 10, 12),
+          data: const {'group': 'elections'},
+        ),
+      ),
       isNot(contains('job')),
     );
+  });
+
+  test("an item is found by its row's plain words too", () {
+    final surcharge = FeedItem(
+      id: 'gazette-2473-35',
+      source: 'gazettes',
+      topic: 'gazettes',
+      issuer: 'Department of Trade and Investment',
+      headlineEn: 'The Customs Ordinance (Chapter 235) Order under Section 10A',
+      published: DateTime(2026, 1, 31),
+      data: const {'group': 'prices-taxes'},
+    );
+
+    expect(searchText(surcharge), contains(' surcharge on customs import'));
+    expect(searchText(surcharge), contains(' chapter 235'));
   });
 
   test('an alias needs its whole word', () {

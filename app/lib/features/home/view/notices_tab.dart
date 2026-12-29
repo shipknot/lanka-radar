@@ -1,20 +1,30 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lanka_radar/app/icons.dart';
+import 'package:lanka_radar/app/kit.dart';
 import 'package:lanka_radar/app/motion.dart';
+import 'package:lanka_radar/app/share.dart';
 import 'package:lanka_radar/app/shown.dart';
-import 'package:lanka_radar/app/viz/underline_tabs.dart';
+import 'package:lanka_radar/app/viz/choice_pills.dart';
 import 'package:lanka_radar/core/data/feed_item.dart';
+import 'package:lanka_radar/core/data/job_gazettes.dart';
 import 'package:lanka_radar/core/format/dates.dart';
-import 'package:lanka_radar/core/format/topics.dart';
+import 'package:lanka_radar/core/format/share_texts.dart';
 import 'package:lanka_radar/features/home/cubit/home_cubit.dart';
 import 'package:lanka_radar/features/home/notice_rows.dart';
+import 'package:lanka_radar/features/home/widgets/each_minute.dart';
 import 'package:lanka_radar/features/item/view/item_page.dart';
+import 'package:lanka_radar/features/item/widgets/closing_ring.dart';
 import 'package:lanka_radar/features/item/widgets/item_card.dart';
-import 'package:lanka_radar/features/notices/view/week_page.dart';
+import 'package:lanka_radar/features/pdf/view/pdf_page.dart';
+import 'package:lanka_radar/features/prices/widgets/place_picker.dart';
 
-/// Notices: every item newest first on a timeline, a day at a time, filtered
-/// by topic; each week's election notices fold into one row and each weekly
-/// gazette's notices into another.
+/// Notices: the job or exam closing first on a card, those closing after it,
+/// then everything newest first, with each month's election and local council
+/// notices in one row.
 class NoticesTab extends StatefulWidget {
   const NoticesTab({super.key});
 
@@ -22,370 +32,289 @@ class NoticesTab extends StatefulWidget {
   State<NoticesTab> createState() => _NoticesTabState();
 }
 
-/// What the timeline lists: a month heading, or a day with its rows.
-typedef _Block = ({DateTime? month, DateTime? day, List<NoticeRow> rows});
+class _NoticesTabState extends State<NoticesTab>
+    with SingleTickerProviderStateMixin {
+  /// How many of those still open For you puts before the rest.
+  static const _openForYou = 4;
 
-class _NoticesTabState extends State<NoticesTab> {
-  /// The election weeks opened, by their Monday.
+  late final _arrival = AnimationController(
+    vsync: this,
+    duration: Motion.medium,
+    value: 1,
+  );
+
+  /// What the rows were worked out from, and the rows.
+  Object? _source;
+  late List<NoticeRow> _rows;
+
+  /// The months whose routine notices are open.
   final _open = <DateTime>{};
 
-  static final _topics = [null, ...topics.keys];
-
   @override
-  Widget build(BuildContext context) {
-    return WhileShown<HomeCubit, HomeState>(
-      builder: (context, state) {
-        final items = state.visibleItems;
-        if (items == null) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        final blocks = _blocks(noticeRows(items));
-        final cubit = context.read<HomeCubit>();
-        return Column(
-          children: [
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: UnderlineTabs(
-                labels: [for (final topic in _topics) _label(topic)],
-                selected: _topics.indexOf(state.topic),
-                onSelected: (index) => cubit.showTopic(_topics[index]),
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-              ),
-            ),
-            Expanded(
-              child: RefreshIndicator(
-                onRefresh: cubit.refresh,
-                child: blocks.isEmpty
-                    ? ListView(
-                        children: const [
-                          Padding(
-                            padding: EdgeInsets.all(24),
-                            child: Text('Nothing yet'),
-                          ),
-                        ],
-                      )
-                    : ListView.builder(
-                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-                        itemCount: blocks.length,
-                        itemBuilder: (context, index) {
-                          final block = blocks[index];
-                          final last = index == blocks.length - 1;
-                          if (block.month case final month?) {
-                            return _MonthMark(month: month, first: index == 0);
-                          }
-                          return _Day(
-                            day: block.day!,
-                            last: last,
-                            isNew: block.rows.any(
-                              (row) => _rowItems(row).any(state.isNew),
-                            ),
-                            rows: [
-                              for (final row in block.rows)
-                                ..._rowTiles(context, state, row),
-                            ],
-                          );
-                        },
-                      ),
-              ),
-            ),
-          ],
-        );
-      },
-    );
+  void dispose() {
+    _arrival.dispose();
+    super.dispose();
   }
 
-  static String _label(String? topic) => topic == null ? 'All' : topics[topic]!;
+  /// The parts of the home state shown here.
+  static bool _changed(HomeState before, HomeState now) =>
+      !identical(before.items, now.items) ||
+      before.notices != now.notices ||
+      before.picked != now.picked ||
+      before.newSince != now.newSince ||
+      !listEquals(before.nowCard?.jobGazettes, now.nowCard?.jobGazettes) ||
+      // Only the first sync's progress shows.
+      (now.items?.isEmpty ?? true) &&
+          (before.refreshing != now.refreshing || before.failed != now.failed);
 
-  static List<FeedItem> _rowItems(NoticeRow row) => switch (row) {
-    ItemRow(:final item) => [item],
-    ElectionWeek(:final items) || WeeklyGazette(:final items) => items,
-    MonthRow() || DayRow() => const [],
-  };
-
-  /// A row's tiles: an item, a weekly gazette, or a folded week of election
-  /// notices with its notices when open.
-  List<Widget> _rowTiles(BuildContext context, HomeState state, NoticeRow row) {
-    void open(FeedItem item) =>
-        Navigator.of(context).push(ItemPage.route(item));
-    return switch (row) {
-      ItemRow(:final item) => [
-        ItemTile(
-          item: item,
-          isNew: state.isNew(item),
-          showDate: false,
-          onTap: () => open(item),
-        ),
-      ],
-      WeeklyGazette(:final week, :final items) => [
-        _Fold(
-          title: 'Gazette of ${cardDate(week, today: DateTime.now())}',
-          note: _weeklyNote(items),
-          count: items.length,
-          isNew: items.any(state.isNew),
-          trailing: Icons.chevron_right,
-          onTap: () => Navigator.of(context).push(WeekPage.route(week)),
-        ),
-      ],
-      final ElectionWeek week => [
-        _Fold(
-          title: 'Election notices',
-          note: _span(week.items),
-          count: week.items.length,
-          isNew: week.items.any(state.isNew),
-          trailing: _open.contains(week.week)
-              ? Icons.expand_less
-              : Icons.expand_more,
-          onTap: () => setState(() {
-            if (!_open.remove(week.week)) {
-              _open.add(week.week);
-            }
-          }),
-        ),
-        if (_open.contains(week.week))
-          for (final item in week.items)
-            ItemTile(
-              item: item,
-              isNew: state.isNew(item),
-              onTap: () => open(item),
-            ),
-      ],
-      MonthRow() || DayRow() => const [],
+  List<NoticeRow> _rowsFor(HomeState state, DateTime today) {
+    final HomeState(:items, :notices, :picked, :nowCard) = state;
+    final gazettes = switch (notices) {
+      NoticeFilter.forYou when picked == null || picked.contains('jobs') =>
+        nowCard?.jobGazettes,
+      NoticeFilter.jobs => nowCard?.jobGazettes,
+      _ => null,
     };
-  }
-
-  /// "6 vacancies, 3 exams".
-  static String _weeklyNote(List<FeedItem> items) {
-    final jobs = items.where((item) => item.topic == 'jobs').length;
-    final exams = items.length - jobs;
-    return [
-      if (jobs > 0) '$jobs ${jobs == 1 ? 'vacancy' : 'vacancies'}',
-      if (exams > 0) '$exams ${exams == 1 ? 'exam' : 'exams'}',
-    ].join(', ');
-  }
-
-  /// The days a folded week's notices came out on.
-  static String _span(List<FeedItem> items) {
-    final today = DateTime.now();
-    final newest = items.first.published;
-    final oldest = items.last.published;
-    return newest == oldest
-        ? cardDate(newest, today: today)
-        : '${cardDate(oldest, today: today)} to '
-              '${cardDate(newest, today: today)}';
-  }
-
-  /// The rows as month headings and days.
-  static List<_Block> _blocks(List<NoticeRow> rows) {
-    final blocks = <_Block>[];
-    for (final row in rows) {
-      switch (row) {
-        case MonthRow(:final month):
-          blocks.add((month: month, day: null, rows: []));
-        case DayRow(:final day):
-          blocks.add((month: null, day: day, rows: []));
-        default:
-          blocks.last.rows.add(row);
-      }
+    final source = (items, notices, picked, gazettes, today);
+    if (source != _source) {
+      _source = source;
+      _rows = noticeRows(
+        state.visibleItems ?? const [],
+        today: today,
+        gazettes: gazettes ?? const [],
+        openAtMost: notices == NoticeFilter.forYou ? _openForYou : null,
+      );
     }
-    return blocks;
-  }
-}
-
-/// Where the timeline's rail runs, from the left.
-const _rail = 7.0;
-
-/// The rail's width with the room after it.
-const _gutter = 26.0;
-
-/// A month on the timeline: its name, large, on the rail.
-class _MonthMark extends StatelessWidget {
-  const _MonthMark({required this.month, required this.first});
-
-  final DateTime month;
-  final bool first;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Stack(
-      children: [
-        if (!first)
-          Positioned(
-            left: _rail,
-            top: 0,
-            bottom: 0,
-            child: Container(width: 2, color: theme.colorScheme.outlineVariant),
-          ),
-        Padding(
-          padding: EdgeInsets.fromLTRB(0, first ? 12 : 20, 0, 4),
-          child: Container(
-            color: theme.colorScheme.surface,
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            child: Text(
-              monthHeading(month),
-              style: theme.textTheme.titleMedium,
-            ),
-          ),
-        ),
+    if (_open.isEmpty) {
+      return _rows;
+    }
+    return [
+      for (final row in _rows) ...[
+        row,
+        if (row is RoutineRow && _open.contains(row.month))
+          for (final item in row.items) ItemRow(item),
       ],
-    );
+    ];
   }
-}
 
-/// A day on the timeline: a node on the rail with the day beside it, then
-/// the day's rows in one group.
-class _Day extends StatelessWidget {
-  const _Day({
-    required this.day,
-    required this.rows,
-    required this.isNew,
-    required this.last,
+  /// Another pill's list starts at its top.
+  void _turned(BuildContext context, HomeState state) {
+    final scroll = PrimaryScrollController.of(context);
+    if (scroll.hasClients) {
+      scroll.jumpTo(0);
+    }
+    _arrival
+      ..value = 0
+      ..run(context);
+  }
+
+  void _openItem(FeedItem item) =>
+      unawaited(Navigator.of(context).push(ItemPage.route(item)));
+
+  void _fold(DateTime month) => setState(() {
+    if (!_open.remove(month)) {
+      _open.add(month);
+    }
   });
 
-  final DateTime day;
-  final List<Widget> rows;
-
-  /// Something on the day arrived since the last visit.
-  final bool isNew;
-
-  /// The rail stops at the last day's node.
-  final bool last;
-
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final today = DateTime.now();
-    final date = DateTime(today.year, today.month, today.day);
-    final label = switch (date.difference(day).inDays) {
-      0 => 'Today',
-      1 => 'Yesterday',
-      _ => weekdayDate(day),
-    };
-    return Stack(
-      children: [
-        Positioned(
-          left: _rail,
-          top: 0,
-          bottom: last ? null : 0,
-          height: last ? 22 : null,
-          child: Container(width: 2, color: colors.outlineVariant),
-        ),
-        Positioned(
-          left: _rail - 4,
-          top: 17,
-          child: _Node(isNew: isNew),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(left: _gutter, bottom: 6),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
-                child: Text(
-                  label,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: isNew ? colors.primary : colors.onSurfaceVariant,
-                  ),
+  Widget build(BuildContext context) => BlocListener<HomeCubit, HomeState>(
+    listenWhen: (before, now) => before.notices != now.notices,
+    listener: _turned,
+    child: WhileShown<HomeCubit, HomeState>(
+      buildWhen: _changed,
+      builder: (context, state) => EachMinute(
+        builder: (context, minute) => _list(context, state, dayOf(minute)),
+      ),
+    ),
+  );
+
+  Widget _list(BuildContext context, HomeState state, DateTime today) {
+    final items = state.items;
+    if (items == null || items.isEmpty && state.refreshing) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    final rows = _rowsFor(state, today);
+    final cubit = context.read<HomeCubit>();
+    return RefreshIndicator(
+      onRefresh: cubit.refresh,
+      child: CustomScrollView(
+        primary: true,
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          // Gone while reading down the list, back on the way up.
+          SliverFloatingHeader(
+            child: ColoredBox(
+              color: Theme.of(context).colorScheme.surface,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: ChoicePills(
+                  labels: [
+                    for (final filter in NoticeFilter.values) filter.label,
+                  ],
+                  selected: state.notices.index,
+                  onSelected: (index) =>
+                      cubit.showNotices(NoticeFilter.values[index]),
                 ),
               ),
-              ItemGroup(children: rows),
-            ],
+            ),
           ),
-        ),
-      ],
-    );
-  }
-}
-
-/// A day's node on the rail: teal and ringed when the day has something new.
-class _Node extends StatelessWidget {
-  const _Node({required this.isNew});
-
-  final bool isNew;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return AnimatedContainer(
-      duration: Motion.of(context, Motion.medium),
-      width: 10,
-      height: 10,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: isNew ? colors.primary : colors.surface,
-        border: Border.all(
-          color: isNew ? colors.primary : colors.outline,
-          width: 2,
-        ),
-        boxShadow: isNew
-            ? [
-                BoxShadow(
-                  color: colors.primary.withValues(alpha: 0.35),
-                  blurRadius: 8,
-                  spreadRadius: 2,
-                ),
-              ]
-            : null,
+          SliverFadeTransition(
+            opacity: _arrival,
+            sliver: rows.isEmpty
+                ? SliverToBoxAdapter(child: _Nothing(state: state))
+                : SliverList.builder(
+                    itemCount: rows.length,
+                    itemBuilder: (context, index) =>
+                        _row(state, rows[index], today),
+                  ),
+          ),
+          const SliverPadding(padding: EdgeInsets.only(bottom: 28)),
+        ],
       ),
     );
   }
+
+  Widget _row(HomeState state, NoticeRow row, DateTime today) => switch (row) {
+    ClosingRow(:final item) => MergeSemantics(
+      child: Panel(
+        onTap: () => _openItem(item),
+        onLongPress: () => shareText(context, noticeShare(item)),
+        child: ClosingWords(item, today: today),
+      ),
+    ),
+    LatestRow() => const Heading('Latest'),
+    MonthRow(:final month) => Heading(
+      monthName(month, today: today),
+      quiet: true,
+    ),
+    ItemRow(:final item) => ItemTile(
+      item: item,
+      isNew: state.isNew(item),
+      onTap: () => _openItem(item),
+    ),
+    GazetteRow(:final gazette) => _GazetteTile(
+      gazette: gazette,
+      today: today,
+      isNew: state.newSince?.isBefore(gazette.out) ?? false,
+    ),
+    RoutineRow(:final month, :final items) => _RoutineTile(
+      count: items.length,
+      newCount: items.where(state.isNew).length,
+      open: _open.contains(month),
+      onTap: () => _fold(month),
+    ),
+  };
 }
 
-/// Notices folded into one row: a weekly gazette (opens its page) or a week
-/// of election notices (opens in place).
-class _Fold extends StatelessWidget {
-  const _Fold({
-    required this.title,
-    required this.note,
-    required this.count,
+/// A job gazette that is out before its English one. Its PDF opens in the app.
+class _GazetteTile extends StatelessWidget {
+  const _GazetteTile({
+    required this.gazette,
+    required this.today,
     required this.isNew,
-    required this.trailing,
+  });
+
+  final JobGazette gazette;
+  final DateTime today;
+  final bool isNew;
+
+  static const _languages = {'Sinhala': 'pdf_si', 'Tamil': 'pdf_ta'};
+
+  Future<void> _open(
+    BuildContext context,
+    String name,
+    List<String> languages,
+  ) async {
+    final navigator = Navigator.of(context);
+    final language = languages.length == 1
+        ? languages.single
+        : await pickPlace(context, places: languages, chosen: '', title: name);
+    final link = gazette.links[_languages[language]];
+    if (link != null) {
+      await navigator.push(PdfPage.route(link, title: '$name ($language PDF)'));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final name = '${longDate(gazette.week, today: today)} job gazette';
+    final languages = [
+      for (final MapEntry(:key, :value) in _languages.entries)
+        if (gazette.links.containsKey(value)) key,
+    ];
+    return EntryRow(
+      icon: AppIcons.jobs,
+      title: '$name is out',
+      detail: 'In ${languages.join(' and ')}, English comes later',
+      // Its date is in the title.
+      end: isNew
+          ? EndText('New', color: Theme.of(context).colorScheme.primary)
+          : null,
+      onTap: () => unawaited(_open(context, name, languages)),
+    );
+  }
+}
+
+/// A month's election and local council notices, which a tap opens in place.
+class _RoutineTile extends StatelessWidget {
+  const _RoutineTile({
+    required this.count,
+    required this.newCount,
+    required this.open,
     required this.onTap,
   });
 
-  final String title;
-  final String note;
   final int count;
-  final bool isNew;
-  final IconData trailing;
+  final int newCount;
+  final bool open;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final muted = theme.textTheme.labelMedium?.copyWith(
-      color: colors.onSurfaceVariant,
-    );
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 10, 12),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      fontWeight: isNew ? FontWeight.w700 : FontWeight.w500,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(note, style: muted),
-                ],
-              ),
+    final colors = Theme.of(context).colorScheme;
+    final title = count == 1
+        ? '1 routine official notice'
+        : '$count routine official notices';
+    const kind = 'Elections and local councils';
+    return MergeSemantics(
+      child: Semantics(
+        expanded: open,
+        child: EntryRow(
+          icon: AppIcons.gavel,
+          iconColor: colors.outline,
+          title: title,
+          span: TextSpan(
+            text: title,
+            style: TextStyle(color: colors.onSurfaceVariant),
+          ),
+          detail: newCount == 0 ? kind : '$kind, $newCount new',
+          mark: AnimatedRotation(
+            turns: open ? 0.5 : 0,
+            duration: Motion.of(context, Motion.short),
+            child: Icon(
+              AppIcons.down,
+              size: 16,
+              color: colors.onSurfaceVariant,
             ),
-            Text('$count', style: muted),
-            const SizedBox(width: 2),
-            Icon(trailing, color: colors.onSurfaceVariant),
-          ],
+          ),
+          onTap: onTap,
         ),
       ),
     );
   }
+}
+
+/// What the list says without a notice: what will come, or that nothing could.
+class _Nothing extends StatelessWidget {
+  const _Nothing({required this.state});
+
+  final HomeState state;
+
+  @override
+  Widget build(BuildContext context) => Note(
+    state.failed && (state.items?.isEmpty ?? true)
+        ? "Couldn't get the notices. Pull down to try again."
+        : state.notices.empty,
+  );
 }

@@ -61,7 +61,7 @@ void main() {
     await turn(tester);
 
     expect(ring(tester), .25);
-    expect(find.text('256 KB'), findsOneWidget);
+    expect(find.text('256 KB of 1.0 MB'), findsOneWidget);
 
     unawaited(downloads.single.close());
     await turn(tester);
@@ -73,13 +73,14 @@ void main() {
     unawaited(downloads.single.close());
     await turn(tester);
     expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.text("Couldn't download it"), findsOneWidget);
 
     await tester.tap(find.text('Try again'));
     await turn(tester);
 
     expect(downloads, hasLength(2));
     expect(ring(tester), isNull);
-    expect(find.text('256 KB'), findsNothing);
+    expect(find.textContaining('256 KB'), findsNothing);
 
     unawaited(downloads.last.close());
     await turn(tester);

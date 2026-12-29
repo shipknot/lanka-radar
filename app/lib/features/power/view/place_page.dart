@@ -5,8 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:lanka_radar/app/icons.dart';
+import 'package:lanka_radar/app/kit.dart';
 import 'package:lanka_radar/app/motion.dart';
-import 'package:lanka_radar/app/segments.dart';
+import 'package:lanka_radar/app/theme.dart';
+import 'package:lanka_radar/app/viz/choice_pills.dart';
 import 'package:lanka_radar/core/data/power_cuts.dart';
 import 'package:lanka_radar/core/location.dart';
 import 'package:lanka_radar/features/power/cubit/place_cubit.dart';
@@ -40,7 +43,7 @@ final class PlaceRemoved extends PlaceOutcome {
 class PlacePage extends StatelessWidget {
   const PlacePage({required this.locate, super.key});
 
-  /// The page with what it needs, for a route or an opening container.
+  /// The page with what it needs.
   static Widget editor(
     PowerCubit power,
     Place place, {
@@ -108,7 +111,7 @@ class _PlaceViewState extends State<_PlaceView> {
     final sure = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        icon: const Icon(Icons.wrong_location_outlined),
+        icon: const Icon(AppIcons.remove),
         title: Text('Remove ${place.name}?'),
         content: const Text("You'll stop seeing its power cuts."),
         actions: [
@@ -144,159 +147,79 @@ class _PlaceViewState extends State<_PlaceView> {
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<PlaceCubit, PlaceState>(
-      builder: (context, state) {
-        final cubit = context.read<PlaceCubit>();
-        final draft = state.draft;
-        final point = draft.point;
-        return PopScope(
-          canPop: !state.changed || _saving,
-          onPopInvokedWithResult: (didPop, _) async {
-            if (didPop) {
-              return;
-            }
-            final navigator = Navigator.of(context);
-            if (await _discard(context)) {
-              navigator.pop();
-            }
-          },
-          child: Scaffold(
-            appBar: AppBar(
-              leading: IconButton(
-                tooltip: 'Close',
-                icon: const Icon(Icons.close),
-                onPressed: () => Navigator.of(context).maybePop(),
-              ),
-              title: Text(state.isNew ? 'New place' : 'Edit place'),
-              actions: [
-                if (!state.isNew)
-                  IconButton(
-                    tooltip: 'Remove place',
-                    icon: const Icon(Icons.delete_outline),
-                    onPressed: () => unawaited(_remove()),
-                  ),
-              ],
-            ),
-            body: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-              children: [
-                _NameField(
-                  controller: _name,
-                  autofocus: state.isNew,
-                  error: state.nameError,
-                  attempts: state.attempts,
-                  onChanged: cubit.rename,
-                ),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: [
-                    for (final name in PlacePage.names)
-                      ChoiceChip(
-                        label: Text(name),
-                        selected: draft.name.trim() == name,
-                        onSelected: (_) {
-                          _name.text = name;
-                          cubit.rename(name);
-                        },
-                      ),
-                  ],
-                ),
-                const SectionTitle('Where it is'),
-                AnimatedSwitcher(
-                  duration: Motion.of(context, Motion.medium),
-                  child: point == null
-                      ? _NoLocation(
-                          key: const ValueKey('none'),
-                          error: state.pointError,
-                          locating: state.locating,
-                          onPick: () => unawaited(_pickOnMap()),
-                          onLocate: () => unawaited(cubit.locate()),
-                        )
-                      : _MapPreview(
-                          key: const ValueKey('map'),
-                          point: point,
-                          onChange: () => unawaited(_pickOnMap()),
-                        ),
-                ),
-                RevealSwitcher(
-                  child: state.failure == null
-                      ? const SizedBox(
-                          key: ValueKey('ok'),
-                          width: double.infinity,
-                        )
-                      : _Note(
-                          key: ValueKey(state.failure),
-                          text: locateMessage(state.failure!),
-                          error: true,
-                        ),
-                ),
-                GroupedSection(
-                  title: 'CEB area',
-                  children: [
-                    RegionTile(
-                      label: 'Province',
-                      picked: draft.province,
-                      options: state.provinces,
-                      loading: state.provinces == null && !state.regionsFailed,
-                      onPicked: (province) =>
-                          unawaited(cubit.pickProvince(province)),
-                    ),
-                    RegionTile(
-                      label: 'Area',
-                      picked: draft.area,
-                      options: state.provinceAreas,
-                      loading:
-                          draft.province != null &&
-                          state.provinceAreas == null &&
-                          !state.regionsFailed,
-                      onPicked: cubit.pickArea,
-                    ),
-                    if (context.read<PowerCubit>().state.groupAt(draft)
-                        case final group?)
-                      ListTile(
-                        title: const Text('Load shedding group'),
-                        trailing: Text(
-                          group,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                      ),
-                    if (state.regionsFailed)
-                      ListTile(
-                        leading: const Icon(Icons.refresh),
-                        title: const Text("EDLCare isn't answering"),
-                        subtitle: const Text('Tap to try again'),
-                        onTap: () => unawaited(cubit.loadRegions()),
-                      ),
-                  ],
-                ),
-                RevealSwitcher(
-                  child: state.areaError == null
-                      ? const SizedBox(
-                          key: ValueKey('ok'),
-                          width: double.infinity,
-                        )
-                      : _Note(
-                          key: const ValueKey('area'),
-                          text: state.areaError!,
-                          error: true,
-                        ),
-                ),
-              ],
-            ),
-            bottomNavigationBar: _SaveBar(
-              label: state.isNew ? 'Add place' : 'Save changes',
-              saving: _saving,
-              onSave: () => unawaited(_save()),
-            ),
-          ),
-        );
-      },
-    );
+  void _pickName(int index) {
+    final name = PlacePage.names[index];
+    _name.text = name;
+    context.read<PlaceCubit>().rename(name);
   }
+
+  @override
+  Widget build(BuildContext context) => BlocBuilder<PlaceCubit, PlaceState>(
+    builder: (context, state) => PopScope(
+      canPop: !state.changed || _saving,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) {
+          return;
+        }
+        final navigator = Navigator.of(context);
+        if (await _discard(context)) {
+          navigator.pop();
+        }
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            tooltip: 'Close',
+            icon: const Icon(AppIcons.close),
+            onPressed: () => Navigator.of(context).maybePop(),
+          ),
+          title: Text(state.isNew ? 'New place' : 'Edit place'),
+          actions: [
+            if (!state.isNew)
+              IconButton(
+                tooltip: 'Remove place',
+                icon: const Icon(AppIcons.remove),
+                onPressed: () => unawaited(_remove()),
+              ),
+          ],
+        ),
+        body: ListView(
+          padding: const EdgeInsets.only(top: 8, bottom: 24),
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: _NameField(
+                controller: _name,
+                autofocus: state.isNew,
+                error: state.nameError,
+                attempts: state.attempts,
+                onChanged: context.read<PlaceCubit>().rename,
+              ),
+            ),
+            const SizedBox(height: 6),
+            ChoicePills(
+              labels: PlacePage.names,
+              selected: PlacePage.names.indexOf(state.draft.name.trim()),
+              onSelected: _pickName,
+            ),
+            const SizedBox(height: 14),
+            _Location(
+              state: state,
+              onPick: () => unawaited(_pickOnMap()),
+              onLocate: () => unawaited(context.read<PlaceCubit>().locate()),
+            ),
+            const SizedBox(height: 14),
+            _Area(state: state),
+          ],
+        ),
+        bottomNavigationBar: _SaveBar(
+          label: state.isNew ? 'Add place' : 'Save changes',
+          saving: _saving,
+          onSave: () => unawaited(_save()),
+        ),
+      ),
+    ),
+  );
 
   static Future<bool> _discard(BuildContext context) async =>
       await showDialog<bool>(
@@ -341,10 +264,7 @@ class _NameField extends StatefulWidget {
 
 class _NameFieldState extends State<_NameField>
     with SingleTickerProviderStateMixin {
-  late final _shake = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 420),
-  );
+  late final _shake = AnimationController(vsync: this, duration: Motion.long);
 
   @override
   void didUpdateWidget(_NameField oldWidget) {
@@ -364,120 +284,88 @@ class _NameFieldState extends State<_NameField>
   }
 
   @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _shake,
-      // Three quick swings that settle, like a head shake.
-      builder: (context, child) => Transform.translate(
-        offset: Offset(
-          math.sin(_shake.value * math.pi * 6) * 10 * (1 - _shake.value),
-          0,
-        ),
-        child: child,
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _shake,
+    // Three quick swings that settle, like a head shake.
+    builder: (context, child) => Transform.translate(
+      offset: Offset(
+        math.sin(_shake.value * math.pi * 6) * 10 * (1 - _shake.value),
+        0,
       ),
-      child: TextField(
-        controller: widget.controller,
-        autofocus: widget.autofocus && widget.controller.text.isEmpty,
-        decoration: InputDecoration(
-          labelText: 'Name',
-          hintText: 'Home, office or school',
-          errorText: widget.error,
-          filled: true,
-          fillColor: Theme.of(context).colorScheme.surfaceContainerLowest,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
-            borderSide: BorderSide.none,
-          ),
+      child: child,
+    ),
+    child: TextField(
+      controller: widget.controller,
+      autofocus: widget.autofocus && widget.controller.text.isEmpty,
+      decoration: InputDecoration(
+        labelText: 'Name',
+        hintText: 'Home, office or school',
+        errorText: widget.error,
+        filled: true,
+        fillColor: Theme.of(context).colorScheme.surfaceContainerLowest,
+        // Not an outline, whose label would sit on the field's edge.
+        border: UnderlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+          borderSide: BorderSide.none,
         ),
-        style: Theme.of(context).textTheme.titleMedium,
-        textCapitalization: TextCapitalization.words,
-        textInputAction: TextInputAction.done,
-        inputFormatters: [LengthLimitingTextInputFormatter(30)],
-        onChanged: widget.onChanged,
       ),
-    );
-  }
+      style: AppText.row(context),
+      textCapitalization: TextCapitalization.words,
+      textInputAction: TextInputAction.done,
+      inputFormatters: [LengthLimitingTextInputFormatter(30)],
+      onChanged: widget.onChanged,
+    ),
+  );
 }
 
-/// A place without a point yet: the two ways to set one.
-class _NoLocation extends StatelessWidget {
-  const _NoLocation({
-    required this.error,
-    required this.locating,
+/// Where the place is: the two ways to set it, then a small map of it.
+class _Location extends StatelessWidget {
+  const _Location({
+    required this.state,
     required this.onPick,
     required this.onLocate,
-    super.key,
   });
 
-  final String? error;
-  final bool locating;
+  final PlaceState state;
   final VoidCallback onPick;
   final VoidCallback onLocate;
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return AnimatedContainer(
-      duration: Motion.of(context, Motion.medium),
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(
-          color: error == null ? Colors.transparent : colors.error,
-          width: 1.5,
-        ),
-      ),
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
-      child: Column(
-        children: [
-          Icon(Icons.map_outlined, size: 40, color: colors.primary),
-          const SizedBox(height: 10),
-          Text(
-            error ?? 'Put a pin where it is',
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: error == null ? null : colors.error,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            'Put the pin on the building.',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colors.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 8,
-            runSpacing: 8,
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const Heading('Where it is'),
+      AnimatedSwitcher(
+        duration: Motion.of(context, Motion.medium),
+        child: switch (state.draft.point) {
+          null => Column(
             children: [
-              FilledButton.tonalIcon(
-                onPressed: onPick,
-                icon: const Icon(Icons.map_outlined),
-                label: const Text('Pick on map'),
+              EntryRow(
+                icon: AppIcons.myLocation,
+                title: 'Use my location',
+                end: state.locating ? const _Busy() : null,
+                onTap: state.locating ? null : onLocate,
               ),
-              OutlinedButton.icon(
-                onPressed: locating ? null : onLocate,
-                icon: AnimatedSwitcher(
-                  duration: Motion.of(context, Motion.short),
-                  child: locating
-                      ? const SizedBox.square(
-                          key: ValueKey('locating'),
-                          dimension: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.my_location, key: ValueKey('icon')),
-                ),
-                label: const Text('Use my location'),
+              EntryRow(
+                icon: AppIcons.mapPin,
+                title: 'Pick on map',
+                onTap: onPick,
               ),
             ],
           ),
-        ],
+          final point => _MapPreview(
+            key: ValueKey(point),
+            point: point,
+            onChange: onPick,
+          ),
+        },
       ),
-    );
-  }
+      _Problem(switch (state.failure) {
+        null => state.pointError,
+        final failure => locateMessage(failure),
+      }),
+    ],
+  );
 }
 
 /// The place on a small map, and a button to move it.
@@ -489,99 +377,153 @@ class _MapPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final colors = Theme.of(context).colorScheme;
     final center = latLng(point);
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(28),
-      child: SizedBox(
-        height: 196,
-        child: Stack(
-          children: [
-            FlutterMap(
-              // Map options only apply to a new map, so a moved place gets one.
-              key: ValueKey(point),
-              options: MapOptions(
-                initialCenter: center,
-                initialZoom: MapPickerPage.closeZoom,
-                interactionOptions: const InteractionOptions(
-                  flags: InteractiveFlag.none,
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 2, 16, 4),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: SizedBox(
+          height: 190,
+          child: Stack(
+            children: [
+              FlutterMap(
+                options: MapOptions(
+                  initialCenter: center,
+                  initialZoom: MapPickerPage.closeZoom,
+                  backgroundColor: colors.surfaceContainerHigh,
+                  interactionOptions: const InteractionOptions(
+                    flags: InteractiveFlag.none,
+                  ),
+                ),
+                children: const [OsmTileLayer(), OsmAttribution()],
+              ),
+              const Center(child: PlacePin(size: 40)),
+              // Top right, so the map credit along the bottom stays readable.
+              Positioned(
+                right: 10,
+                top: 6,
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(0, 40),
+                    backgroundColor: colors.surface,
+                    foregroundColor: colors.onSurface,
+                  ),
+                  onPressed: onChange,
+                  icon: Icon(AppIcons.edit, size: 17, color: colors.primary),
+                  label: const Text('Change'),
                 ),
               ),
-              children: [
-                const OsmTileLayer(),
-                MarkerLayer(
-                  markers: [
-                    Marker(
-                      point: center,
-                      width: 40,
-                      height: 40,
-                      alignment: Alignment.topCenter,
-                      child: Icon(
-                        Icons.location_on,
-                        size: 40,
-                        color: theme.colorScheme.primary,
-                      ),
-                    ),
-                  ],
-                ),
-                const OsmAttribution(),
-              ],
-            ),
-            // Top right, so the map credit along the bottom stays readable.
-            Positioned(
-              right: 12,
-              top: 8,
-              child: FilledButton.tonalIcon(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size(0, 40),
-                  backgroundColor: theme.colorScheme.surfaceContainerLowest,
-                  foregroundColor: theme.colorScheme.onSurface,
-                ),
-                onPressed: onChange,
-                icon: const Icon(Icons.edit_location_alt_outlined, size: 18),
-                label: const Text('Change'),
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-/// A short line under a section, such as what Save found missing.
-class _Note extends StatelessWidget {
-  const _Note({required this.text, this.error = false, super.key});
+/// The electricity board's area the place is in, which decides whose cuts are
+/// read, and its load shedding group once that is known.
+class _Area extends StatelessWidget {
+  const _Area({required this.state});
 
-  final String text;
-  final bool error;
+  final PlaceState state;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final color = error
-        ? theme.colorScheme.error
-        : theme.colorScheme.onSurfaceVariant;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      child: Row(
-        children: [
-          Icon(
-            error ? Icons.error_outline : Icons.info_outline,
-            size: 18,
-            color: color,
+    final cubit = context.read<PlaceCubit>();
+    final PlaceState(:draft, :original, :provinces, :provinceAreas) = state;
+    final moved =
+        draft.point != original?.point || draft.area != original?.area;
+    final group = moved
+        ? null
+        : context.read<PowerCubit>().state.cutsAt(draft)?.group;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Heading('CEB area'),
+        RegionRow(
+          icon: AppIcons.mapSheet,
+          label: 'Province',
+          picked: draft.province,
+          options: provinces,
+          loading: provinces == null && !state.regionsFailed,
+          onPicked: (province) => unawaited(cubit.pickProvince(province)),
+        ),
+        RegionRow(
+          icon: AppIcons.power,
+          label: 'Area',
+          picked: draft.area,
+          options: provinceAreas,
+          loading:
+              draft.province != null &&
+              provinceAreas == null &&
+              !state.regionsFailed,
+          onPicked: cubit.pickArea,
+        ),
+        if (group != null)
+          EntryRow(
+            icon: AppIcons.hours,
+            title: 'Group $group',
+            detail: 'Load shedding',
           ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              text,
-              style: theme.textTheme.bodyMedium?.copyWith(color: color),
-            ),
+        if (state.regionsFailed)
+          EntryRow(
+            icon: AppIcons.warning,
+            title: "EDLCare isn't answering",
+            detail: 'Tap to try again',
+            onTap: () => unawaited(cubit.loadRegions()),
           ),
-        ],
-      ),
+        _Problem(state.areaError),
+      ],
     );
   }
+}
+
+/// What Save found missing, or why the phone couldn't be located; nothing
+/// without one.
+class _Problem extends StatelessWidget {
+  const _Problem(this.text);
+
+  final String? text;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.error;
+    return RevealSwitcher(
+      child: switch (text) {
+        null => const SizedBox(width: double.infinity),
+        final text => Padding(
+          key: ValueKey(text),
+          padding: const EdgeInsets.fromLTRB(pageMargin, 6, pageMargin, 4),
+          child: Row(
+            children: [
+              Icon(AppIcons.info, size: 18, color: color),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  text,
+                  style: AppText.detail(
+                    context,
+                  ).copyWith(fontSize: 14.3, color: color),
+                ),
+              ),
+            ],
+          ),
+        ),
+      },
+    );
+  }
+}
+
+class _Busy extends StatelessWidget {
+  const _Busy({super.key});
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.square(
+    dimension: 18,
+    child: CircularProgressIndicator(strokeWidth: 2),
+  );
 }
 
 /// The one primary action, always in reach of the thumb.
@@ -597,24 +539,18 @@ class _SaveBar extends StatelessWidget {
   final VoidCallback onSave;
 
   @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-        child: FilledButton(
-          onPressed: saving ? null : onSave,
-          child: AnimatedSwitcher(
-            duration: Motion.of(context, Motion.short),
-            child: saving
-                ? const SizedBox.square(
-                    key: ValueKey('saving'),
-                    dimension: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(label, key: const ValueKey('label')),
-          ),
+  Widget build(BuildContext context) => SafeArea(
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+      child: FilledButton(
+        onPressed: saving ? null : onSave,
+        child: AnimatedSwitcher(
+          duration: Motion.of(context, Motion.short),
+          child: saving
+              ? const _Busy(key: ValueKey('saving'))
+              : Text(label, key: const ValueKey('label')),
         ),
       ),
-    );
-  }
+    ),
+  );
 }

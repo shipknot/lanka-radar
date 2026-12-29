@@ -20,7 +20,7 @@ String noticeShare(FeedItem item) {
   final links = item.links;
   return _lines([
     cardTitle(item),
-    [?item.issuer, shortDate(item.published)].join(', '),
+    [?cardDetail(item), shortDate(item.published)].join(', '),
     links['pdf_en'] ??
         links['page'] ??
         links['pdf_ta'] ??
@@ -43,12 +43,12 @@ String fuelShare(
   Ceypetco.page,
 ]);
 
-/// "USD/LKR: 331.54, up 0.2% in a week", from the Central Bank's page.
+/// "US dollar: Rs 331.54, up 0.2% in a week", from the Central Bank's page.
 String rateShare(List<RateNow> rates, {required bool backup}) {
   final latest = rates.first;
   final move = weekMove(rates);
   return _lines([
-    'USD/LKR: ${amount(latest.rate)}'
+    'US dollar: Rs ${amount(latest.rate)}'
         '${move == null || move == 0 ? '' : ', ${move > 0 ? 'up' : 'down'} '
                   '${move.abs().toStringAsFixed(1)}% in a week'}',
     '${backup ? 'Backup copy' : 'Central Bank of Sri Lanka'}, '
@@ -89,13 +89,7 @@ String goodShare(String label, List<PricePoint> history, FeedItem order) {
 String cutShare(PlaceCuts cuts, {DateTime? checked}) {
   final outages = cuts.outages;
   final first = outages.first;
-  final what = [
-    switch (first.kind) {
-      OutageKind.breakdown => 'a breakdown',
-      OutageKind.maintenance => first.reason ?? 'maintenance',
-    },
-    ?outageWhen(first),
-  ].join(' ');
+  final what = [cutReason(first), ?outageWhen(first)].join(' ');
   final count = outages.length;
   return _lines([
     '${count == 1 ? 'Power cut' : '$count power cuts'} in '

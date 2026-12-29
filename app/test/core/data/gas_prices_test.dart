@@ -68,6 +68,11 @@ void main() {
     expect(forDistrict(october, [october], 'Kandy'), october);
   });
 
+  test('a list without the prices before it says of no district that it '
+      'changed', () {
+    expect(changedDistricts(october), 0);
+  });
+
   group('Laugfs', () {
     const dataset = '''{
       "schema": 1,
@@ -95,6 +100,15 @@ void main() {
     });
 
     test('a change alerts with the prices before it, from the item', () {
+      final colomboChange = GasPrices(
+        district: 'Colombo',
+        since: DateTime(2026, 11, 5),
+        prices: const [
+          GasPrice(size: '12.5 kg', price: 4765, before: 4965),
+          GasPrice(size: '5 kg', price: 1988, before: 1988),
+          GasPrice(size: '2 kg', price: 795, before: 795),
+        ],
+      );
       final change = FeedItem(
         id: 'gas-laugfs-2026-11-05',
         source: 'laugfs',
@@ -117,6 +131,8 @@ void main() {
       final item = forDistrict(change, [change], 'Jaffna');
 
       expect(isGasList(change), isTrue);
+      expect(changedDistricts(change), 2);
+      expect(GasTable.of(change).at('Colombo'), colomboChange);
       expect(
         notificationBody(item),
         'Jaffna: 12.5 kg 5,136 (was 5,336), 5 kg 2,210, 2 kg 888',

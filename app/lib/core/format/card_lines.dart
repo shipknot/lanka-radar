@@ -4,70 +4,67 @@ import 'package:lanka_radar/core/format/dates.dart';
 import 'package:lanka_radar/core/format/headlines.dart';
 import 'package:lanka_radar/core/format/labels.dart';
 import 'package:lanka_radar/core/format/numbers.dart';
+import 'package:lanka_radar/core/format/titles/councils.dart';
+import 'package:lanka_radar/core/format/titles/issuers.dart';
+import 'package:lanka_radar/core/format/titles/labour.dart';
+import 'package:lanka_radar/core/format/titles/orders.dart';
+import 'package:lanka_radar/core/format/titles/plain_words.dart';
+import 'package:lanka_radar/core/format/titles/posts.dart';
+import 'package:lanka_radar/core/format/topics.dart';
 
-/// Boilerplate that lengthens official titles without saying anything, taken
-/// out of card titles (the item page keeps the full title).
-final _boilerplate = [
-  RegExp(
-    r',? Chapter \d+ of the Legislative Enactments of Ceylon',
-    caseSensitive: false,
-  ),
-  RegExp(r' ?\(\d{4} Revised Edition\)', caseSensitive: false),
-  // The act an order is made under, when something follows it.
-  RegExp(
-    r'^[\w ,]*? Act,? No\.? ?\d+ of \d{4}( \(Amended\))?,? (?=\S)',
-    caseSensitive: false,
-  ),
-];
+/// What a notice is, in plain words: "Petrol 92 down to Rs 399", "Marine
+/// Engineer", "O/L 2026 timetable", "Wages board for the engineering trade". A
+/// title no rule knows stays the official one.
+String cardTitle(FeedItem item) => _linesOf(item).title;
 
-/// Long exam names and the short ones people use.
-final _examNames = [
-  (
-    RegExp(r'General Certificate of Education \(Ordinary Level\)'),
-    'G.C.E. O/L',
-  ),
-  (
-    RegExp(r'General Certificate of Education \(Advanced Level\)'),
-    'G.C.E. A/L',
-  ),
-  (RegExp('General Information Technology'), 'GIT'),
-];
+/// The quiet line under it: who it is from, or what kind it is.
+String? cardDetail(FeedItem item) => _linesOf(item).detail;
 
-/// School exams by their usual short names, matched in an exam's title.
-const _exams = [
-  ('ordinary level', 'O/L'),
-  ('advanced level', 'A/L'),
-  ('scholarship', 'Grade 5 Scholarship'),
-  ('information technology', 'GIT'),
-];
+/// The topic and who a notice is from, for its notification.
+String itemMeta(FeedItem item) => [
+  topicLabel(item.topic),
+  ?(isGasList(item) ? item.issuer : cardDetail(item)),
+].join(dot);
 
-final _year = RegExp(r'\b20\d\d\b');
+/// Worked out once per item: a list asks again for every row it builds.
+final _known = Expando<CardLines>();
 
-/// What a card says first: what changed, when the data says it ("Petrol 92
-/// down to Rs 399", "Tuna 155g fixed at Rs 220, and 5 more", "O/L 2026
-/// timetable"), otherwise the official title without its boilerplate.
-String cardTitle(FeedItem item) {
+CardLines _linesOf(FeedItem item) => _known[item] ??= _work(item);
+
+CardLines _work(FeedItem item) {
+  if (isGasList(item)) {
+    return _gasList(item);
+  }
   final numbers = item.keyNumbers;
-  // LP gas prices are by district: a list keeps its own title.
-  if (item.topic == 'prices' && numbers.isNotEmpty && !isGasList(item)) {
+  if (item.topic == 'prices' && numbers.isNotEmpty) {
     final more = numbers.length > 1 ? ', and ${numbers.length - 1} more' : '';
-    return '${priceChange(numbers.first)}$more';
+    // An order may list sizes without saying of what.
+    final (:name, :upTo) = orderedGood(numbers.first.label);
+    return (
+      title: upTo != null && numbers.length > 1
+          ? 'Maximum prices, $name to ${orderedGood(numbers.last.label).name}'
+          : '${priceChange(numbers.first)}$more',
+      detail: shortIssuer(item.issuer),
+    );
   }
-  if (item.topic == 'exams' && item.data['kind'] == 'timetable') {
-    final exam = shortExam(item.headlineEn);
-    if (exam != null) {
-      return '$exam timetable';
-    }
+  if (item.data['group'] == 'elections') {
+    return councilLines(item);
   }
-  var title = displayHeadline(item);
-  for (final pattern in _boilerplate) {
-    title = title.replaceAll(pattern, '');
+  if (item.headlineEn == item.issuer) {
+    return _untitled(item);
   }
-  for (final (pattern, short) in _examNames) {
-    title = title.replaceAll(pattern, short);
-  }
-  title = title.trim();
-  return title.isEmpty ? displayHeadline(item) : title;
+  return switch (item.topic) {
+    'jobs' => postLines(item),
+    'exams' =>
+      item.data['kind'] is String ? _examNotice(item) : postLines(item),
+    'rates' => (
+      title: item.headlineEn
+          .replaceFirst('USD/LKR', 'Dollar')
+          .replaceFirst(', to ', ', to Rs '),
+      detail: shortIssuer(item.issuer),
+    ),
+    _ => item.data['group'] == 'labour' ? labourLines(item) : orderLines(item),
+  };
 }
 
 /// A price as a change: "Petrol 92 down to Rs 399", or "Tuna 155g fixed at Rs
@@ -85,6 +82,57 @@ String priceChange(KeyNumber number) {
   return '$name ${number.value < previous ? 'down' : 'up'} to $value';
 }
 
+/// An LP gas list by what it changes in the district its numbers are for, and
+/// where else, when the list says what the prices were.
+CardLines _gasList(FeedItem item) {
+  final company = (item.issuer ?? item.headlineEn).split(' ').first;
+  final since = item.effective ?? item.published;
+  final from = '$company gas prices from ${longDate(since, today: since)}';
+  final numbers = item.keyNumbers;
+  if (numbers.isEmpty) {
+    return (title: from, detail: shortIssuer(item.issuer));
+  }
+  final district = switch (item.data['district']) {
+    final String name => name,
+    _ => defaultGasDistrict,
+  };
+  final moved = numbers
+      .where((it) => it.previous != null && it.previous != it.value)
+      .firstOrNull;
+  if (moved != null) {
+    return (
+      title: '$company gas prices changed',
+      detail: '${priceChange(moved)} in $district',
+    );
+  }
+  if (numbers.first.previous == null) {
+    final size = numbers.first;
+    return (
+      title: from,
+      detail: '${size.label} is Rs ${amount(size.value)} in $district',
+    );
+  }
+  final changed = changedDistricts(item);
+  final stays = '$district stays the same';
+  return changed == 0
+      ? (title: from, detail: stays)
+      : (
+          title: '$company gas prices changed',
+          detail: '$changed ${changed == 1 ? 'district' : 'districts'}, $stays',
+        );
+}
+
+/// School exams by their usual short names, matched in an exam's title.
+const _exams = [
+  ('ordinary level', 'O/L'),
+  ('(o/l)', 'O/L'),
+  ('advanced level', 'A/L'),
+  ('(a/l)', 'A/L'),
+  ('scholarship', 'Grade 5 Scholarship'),
+  ('information technology', 'GIT'),
+];
+final _year = RegExp(r'\b20\d\d\b');
+
 /// "O/L 2026" from an exam's title, if it names a school exam.
 String? shortExam(String title) {
   final lower = title.toLowerCase();
@@ -97,6 +145,63 @@ String? shortExam(String title) {
   return null;
 }
 
-/// The small line under a card's title: who published it and when.
-String cardMeta(FeedItem item, {required DateTime today}) =>
-    [?item.issuer, cardDate(item.published, today: today)].join(dot);
+/// What names a school exam, and what its timetable adds.
+final _examWords = RegExp(
+  r'\b(?:general certificate of education|g\.?c\.?e|(?:ordinary|advanced) level'
+  r'|[oa]/l|grade (?:5|five)|scholarship|general information technology'
+  r'|examinations?|time ?table|amended|for|of|the|and)\b',
+  caseSensitive: false,
+);
+final _letter = RegExp('[A-Za-z]');
+final _amended = RegExp(r'\bamended\b', caseSensitive: false);
+final _rescrutiny = RegExp(r'\bre-?scrutiny\b', caseSensitive: false);
+final _dated = RegExp(r' - [\d.]+$');
+
+/// A notice of the Department of Examinations.
+CardLines _examNotice(FeedItem item) {
+  final title = displayHeadline(item);
+  final detail = [
+    ?shortIssuer(item.issuer),
+    ?_someLanguages(item),
+  ].join(', in ');
+  // One notice may be about two exams: "... - 2025/General Information ...".
+  final exams = [for (final part in title.split('/General')) ?shortExam(part)];
+  if (exams.isEmpty) {
+    return (
+      title: capitalised(title.replaceFirst(_dated, '').toLowerCase()),
+      detail: detail,
+    );
+  }
+  final exam = exams.join(' and ');
+  final dated = item.data['kind'] == 'timetable' || item.data['days'] != null;
+  return (
+    title: switch (title) {
+      _ when _rescrutiny.hasMatch(title) => '$exam results re-scrutiny',
+      // What else it says, such as that the exam is postponed, matters most.
+      _ when _letter.hasMatch(title.replaceAll(_examWords, '')) => title,
+      _ when dated && _amended.hasMatch(title) => '$exam timetable changed',
+      _ when dated => '$exam timetable',
+      _ => '$exam exam${exams.length > 1 ? 's' : ''}',
+    },
+    detail: detail,
+  );
+}
+
+/// A gazette the list gives no title: its number, or its Tamil title.
+CardLines _untitled(FeedItem item) => (
+  title: displayHeadline(item),
+  detail: [?shortIssuer(item.issuer), ?_someLanguages(item)].join(', in '),
+);
+
+/// "Sinhala and Tamil", when the PDFs aren't in every language.
+String? _someLanguages(FeedItem item) {
+  final names = [
+    for (final (link, name) in const [
+      ('pdf_en', 'English'),
+      ('pdf_si', 'Sinhala'),
+      ('pdf_ta', 'Tamil'),
+    ])
+      if (item.links.containsKey(link)) name,
+  ];
+  return names.isEmpty || names.length == 3 ? null : names.join(' and ');
+}

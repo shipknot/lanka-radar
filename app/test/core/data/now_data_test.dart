@@ -81,6 +81,23 @@ void main() {
       );
     });
 
+    test('says the same of a price as its graph does', () {
+      final now = build(
+        fuelRows: [row('Lanka Petrol 92 Octane', '2026-09-30', 414)],
+        items: [
+          fuelGazette(DateTime(2026, 9, 28), 414, 424),
+          fuelGazette(DateTime(2026, 7, 31), 399, 434),
+        ],
+      );
+
+      final points = now.fuelHistories['Petrol 92']!;
+      final petrol = now.fuel.single;
+      expect(petrol.price, points.last.value);
+      expect(petrol.since, points.last.day);
+      expect(petrol.was, points[points.length - 2].value);
+      expect(petrol.was, 424);
+    });
+
     test('uses the latest fuel gazette until CEYPETCO first answers', () {
       final now = build(items: [fuelGazette(DateTime(2026, 8, 31), 399, 414)]);
 
@@ -153,6 +170,16 @@ void main() {
         tentative: true,
       ),
     ]);
+    expect(
+      [for (final holiday in now.allHolidays) holiday.day],
+      [
+        DateTime(2026, 10, 6),
+        DateTime(2026, 11, 8),
+        DateTime(2026, 12, 25),
+        DateTime(2027, 1, 14),
+      ],
+      reason: 'the calendar needs the past ones and next year too',
+    );
   });
 
   test('the latest LP gas list and exam timetable', () {

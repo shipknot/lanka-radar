@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lanka_radar/app/home_tabs.dart';
+import 'package:lanka_radar/app/kit.dart';
 import 'package:lanka_radar/app/theme.dart';
+import 'package:lanka_radar/app/viz/choice_pills.dart';
 import 'package:lanka_radar/app/viz/rolling_number.dart';
 import 'package:lanka_radar/core/data/database.dart';
 import 'package:lanka_radar/core/data/feed_repository.dart';
 import 'package:lanka_radar/features/home/cubit/home_cubit.dart';
 import 'package:lanka_radar/features/prices/view/prices_page.dart';
 import 'package:lanka_radar/features/search/view/search_page.dart';
+import 'package:lanka_radar/features/search/widgets/hit_rows.dart';
 
 import '../../helpers/fake_branch.dart';
 import '../../helpers/fake_home_widget.dart';
@@ -47,8 +50,8 @@ void main() {
     }
   }
 
-  Future<void> open(WidgetTester tester) async {
-    final phone = FakeSources().repository(database);
+  Future<void> open(WidgetTester tester, {FakeSources? sources}) async {
+    final phone = (sources ?? FakeSources()).repository(database);
     await tester.runAsync(() async {
       await feed.refresh();
       await phone.refresh();
@@ -91,6 +94,16 @@ void main() {
     await settle(tester);
   }
 
+  Finder heading(String name) => find.widgetWithText(Heading, name);
+
+  Finder pill(String name) =>
+      find.descendant(of: find.byType(ChoicePills), matching: find.text(name));
+
+  Finder results() => find.descendant(
+    of: find.byType(CustomScrollView),
+    matching: find.byType(Scrollable),
+  );
+
   testWidgets('offers common searches before typing', (tester) async {
     await open(tester);
 
@@ -98,7 +111,7 @@ void main() {
     expect(find.widgetWithText(ActionChip, 'Poya'), findsOneWidget);
   });
 
-  testWidgets('groups what it finds: the price, then the notice', (
+  testWidgets('groups what it finds, and shows one group alone', (
     tester,
   ) async {
     await open(tester);
@@ -106,15 +119,103 @@ void main() {
     await tester.enterText(find.byType(TextField), 'fuel');
     await settle(tester);
 
-    expect(find.text('Prices'), findsOneWidget);
-    expect(find.text('Notices'), findsOneWidget);
-    expect(find.text('Dates'), findsNothing);
-    expect(find.text('Diesel'), findsOneWidget);
+    expect(heading('Prices'), findsOneWidget);
+    expect(heading('Notices'), findsOneWidget);
+    expect(heading('Dates'), findsNothing);
+    expect(find.text('Diesel', findRichText: true), findsOneWidget);
 
-    await tester.tap(find.text('Only notices'));
+    await tester.tap(pill('Notices'));
     await settle(tester);
-    expect(find.text('Prices'), findsNothing);
-    expect(find.text('All results'), findsOneWidget);
+    expect(heading('Prices'), findsNothing);
+    expect(heading('Notices'), findsOneWidget);
+
+    await tester.tap(pill('All'));
+    await settle(tester);
+    expect(heading('Prices'), findsOneWidget);
+  });
+
+  testWidgets('a group left without results gives way to the others', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.enterText(find.byType(TextField), 'fuel');
+    await settle(tester);
+    await tester.tap(pill('Notices'));
+    await settle(tester);
+
+    await tester.enterText(find.byType(TextField), 'kerosene');
+    await settle(tester);
+
+    expect(heading('Prices'), findsOneWidget);
+    expect(find.text('Kerosene', findRichText: true), findsOneWidget);
+  });
+
+  testWidgets('a long group shows its first few, and all of it on request', (
+    tester,
+  ) async {
+    remote.putMonth('2026-10', [
+      item(
+        'gazette-2509-31',
+        '2026-10-07',
+        topic: 'prices',
+        headline: 'Revise the Fuel Price',
+        issuer: 'Ministry of Energy',
+      ),
+      for (var day = 10; day < 22; day++)
+        item('gazette-2510-$day', '2026-10-$day', headline: 'Fuel notice $day'),
+    ]);
+    await open(tester);
+    await tester.enterText(find.byType(TextField), 'fuel');
+    await settle(tester);
+
+    final last = find.text('Fuel notice 10', findRichText: true);
+    await tester.scrollUntilVisible(
+      find.text('Show all 13'),
+      200,
+      scrollable: results(),
+    );
+    expect(find.text('Fuel notice 21', findRichText: true), findsOneWidget);
+    expect(last, findsNothing);
+
+    await tester.tap(find.text('Show all 13'));
+    await settle(tester);
+    expect(heading('Prices'), findsNothing);
+    await tester.scrollUntilVisible(last, 200, scrollable: results());
+    expect(last, findsOneWidget);
+  });
+
+  testWidgets('a price has its value and how it moved', (tester) async {
+    await open(
+      tester,
+      sources: FakeSources()
+        ..ceypetcoPast = fixture('ceypetco_past_prices.json'),
+    );
+
+    await tester.enterText(find.byType(TextField), 'petrol 92');
+    await settle(tester);
+
+    final row = find.ancestor(
+      of: find.text('Petrol 92', findRichText: true),
+      matching: find.byType(PriceHitRow),
+    );
+    expect(
+      find.descendant(of: row, matching: find.text('414')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: row, matching: find.text('+15', findRichText: true)),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('says so when nothing matches', (tester) async {
+    await open(tester);
+
+    await tester.enterText(find.byType(TextField), 'zebra');
+    await settle(tester);
+
+    expect(find.text('No matches'), findsOneWidget);
+    expect(find.byType(ChoicePills), findsNothing);
   });
 
   testWidgets('a price opens its page of Prices with it on the graph, and back '

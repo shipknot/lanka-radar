@@ -2,6 +2,7 @@ import 'package:home_widget/home_widget.dart';
 import 'package:lanka_radar/core/data/now_data.dart';
 import 'package:lanka_radar/core/data/power_cuts.dart';
 import 'package:lanka_radar/core/format/dates.dart';
+import 'package:lanka_radar/core/format/holidays.dart';
 import 'package:lanka_radar/core/format/numbers.dart';
 import 'package:lanka_radar/core/format/outages.dart';
 
@@ -100,13 +101,13 @@ Map<String, String?> widgetData(NowData now, {required DateTime today}) {
       by: move == null ? null : '${move.abs().toStringAsFixed(1)}%',
       note: move == null ? null : 'in a week',
     ),
-    // One a line: the day, the name, the day as shown. A cell has one line
-    // for the name, so "Vap Full Moon Poya Day" says "Vap Poya".
+    // One a line: the day, its short name (a cell has one line for it), the
+    // day as shown.
     'holidays': [
       for (final holiday in now.holidays.take(5))
         [
           isoDay(holiday.day),
-          holiday.name.replaceFirst(' Full Moon Poya Day', ' Poya'),
+          shortHoliday(holiday.name),
           weekdayDate(holiday.day),
         ].join('\t'),
     ].join('\n'),

@@ -71,10 +71,19 @@ class FakeSources {
   /// The file names of the bulletins asked for.
   final bulletinRequests = <String>[];
 
-  /// The PSC's homepage, empty unless given (psc_home.html is the one saved on
-  /// 19 Oct 2026), so other tests' feeds have no job items from it.
+  /// The PSC's list, empty unless given (psc_announcements.html is the one
+  /// saved on 28 Dec 2026), so other tests' feeds have no job items from it.
   String psc = '<html></html>';
   String powerOutages = fixture('edlcare_outages_49.json');
+
+  /// What EDLCare lists for an area, by its ID, in place of [powerOutages].
+  final areaOutages = <String, String>{};
+
+  /// The areas EDLCare refuses, as it does when asked too much at once.
+  final refusedAreas = <String>{};
+
+  /// The area of each outage request, in order.
+  final areaQueries = <String>[];
   String powerSchedule = fixture('edlcare_load_shedding.json');
 
   /// The query of each schedule request.
@@ -107,6 +116,11 @@ class FakeSources {
     return powerSchedule;
   }
 
+  String _outages(String area) {
+    areaQueries.add(area);
+    return areaOutages[area] ?? powerOutages;
+  }
+
   String _outlines(String group) {
     groupQueries.add(group);
     return group == 'V' ? fixture('edlcare_group_v.json') : '[]';
@@ -131,6 +145,9 @@ class FakeSources {
     final path = request.url.path;
     if (request.url.host == 'edlcare.edl.lk') {
       edlPaths.add(path);
+      if (refusedAreas.contains(request.url.queryParameters['areaId'])) {
+        return http.Response('', 429);
+      }
     }
     if (request.url.host == 'www.cbsl.gov.lk' && path.contains('price')) {
       marketRequests.add(path.split('/').last);
@@ -157,7 +174,9 @@ class FakeSources {
       'edlcare.edl.lk' when path.endsWith('/areas') => fixture(
         'edlcare_areas_wpn.json',
       ),
-      'edlcare.edl.lk' when path.endsWith('/outage-locations') => powerOutages,
+      'edlcare.edl.lk' when path.endsWith('/outage-locations') => _outages(
+        request.url.queryParameters['areaId']!,
+      ),
       'edlcare.edl.lk' when path.endsWith('/load-shedding-events') => _schedule(
         request.url.queryParameters,
       ),

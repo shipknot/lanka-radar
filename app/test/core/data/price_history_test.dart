@@ -18,8 +18,8 @@ FeedItem order(
   keyNumbers: numbers,
 );
 
-KeyNumber price(String label, double value) =>
-    KeyNumber(label: label, value: value, unit: 'LKR');
+KeyNumber price(String label, double value, {double? previous}) =>
+    KeyNumber(label: label, value: value, unit: 'LKR', previous: previous);
 
 void main() {
   test("a fuel's history joins the gazettes and what CEYPETCO said", () {
@@ -47,6 +47,51 @@ void main() {
       PricePoint(DateTime(2026, 8, 31), 399),
       PricePoint(DateTime(2026, 9, 30), 414),
     ]);
+  });
+
+  group('without a record, the price before', () {
+    const rows = [
+      FuelPriceRow(
+        product: 'Lanka Petrol 92 Octane',
+        effective: '2026-11-30',
+        price: 394,
+      ),
+    ];
+    FeedItem revised(String published, double value, double previous) => order(
+      published,
+      [price('Lanka Petrol 92 Octane', value, previous: previous)],
+    );
+
+    test('is the one the gazette of this price names', () {
+      expect(
+        fuelHistory('Petrol 92', rows, [
+          revised('2026-11-30', 394, 424),
+          revised('2026-08-31', 399, 434),
+        ]),
+        [
+          PricePoint(DateTime(2026, 8, 31), 399),
+          PricePoint(DateTime(2026, 11, 29), 424),
+          PricePoint(DateTime(2026, 11, 30), 394),
+        ],
+        reason: 'the change from 399 to 424 was not gazetted',
+      );
+    });
+
+    test('is the last one known, when no gazette set this price', () {
+      expect(
+        fuelHistory('Petrol 92', rows, [revised('2026-08-31', 399, 434)]),
+        [
+          PricePoint(DateTime(2026, 8, 31), 399),
+          PricePoint(DateTime(2026, 11, 30), 394),
+        ],
+      );
+    });
+
+    test('is not known from the price alone', () {
+      expect(fuelHistory('Petrol 92', rows, const []), [
+        PricePoint(DateTime(2026, 11, 30), 394),
+      ]);
+    });
   });
 
   group("with CEYPETCO's own record", () {
@@ -101,6 +146,29 @@ void main() {
         PricePoint(DateTime(2026, 11, 30), 394),
       );
     });
+  });
+
+  test('a price listed anew long after, unchanged, keeps its first day', () {
+    final points = fuelHistory(
+      'Petrol 92',
+      const [
+        FuelPriceRow(
+          product: 'Lanka Petrol 92 Octane',
+          effective: '2026-12-31',
+          price: 394,
+        ),
+      ],
+      const [],
+      archive: [
+        PricePoint(DateTime(2026, 11, 2), 424),
+        PricePoint(DateTime(2026, 11, 30), 394),
+      ],
+    );
+
+    expect(points, [
+      PricePoint(DateTime(2026, 11, 2), 424),
+      PricePoint(DateTime(2026, 11, 30), 394),
+    ]);
   });
 
   test('changes leave out the days that repeat the price before', () {

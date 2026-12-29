@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:lanka_radar/core/data/feed_item.dart';
+import 'package:lanka_radar/core/format/card_lines.dart';
 import 'package:lanka_radar/core/format/labels.dart';
 import 'package:lanka_radar/core/format/topics.dart';
 
@@ -92,14 +93,17 @@ String? lineAround(
 }
 
 /// What search matches an item by, in lower case: its headlines, issuer and
-/// gazette number, what its card shows (the topic, price labels long and
-/// short, "gazette 2509/31"), and the other ways of writing common words.
+/// gazette number, what its row and page show (the plain title and the line
+/// under it, the topic, price labels long and short, "gazette 2509/31"), and
+/// the other ways of writing common words.
 String searchText(FeedItem item) {
   final number = item.data['number'];
   final text = [
     item.headlineEn,
     ?item.headlineTa,
     ?item.issuer,
+    cardTitle(item),
+    ?cardDetail(item),
     topicLabel(item.topic),
     if (number is String) 'gazette $number',
     for (final key in item.keyNumbers) ...[key.label, shortLabel(key.label)],

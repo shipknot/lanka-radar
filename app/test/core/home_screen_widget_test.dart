@@ -34,7 +34,7 @@ void main() {
       RateNow(day: DateTime(2026, 10, 13), rate: 300),
     ],
     holidays: [
-      HolidayNow(day: DateTime(2026, 10, 24), name: 'Deepavali'),
+      HolidayNow(day: DateTime(2026, 10, 24), name: 'Deepavali Festival Day'),
       HolidayNow(day: DateTime(2026, 11, 4), name: 'Il Full Moon Poya Day'),
     ],
     power: PowerNow(places: places, checked: read),
@@ -57,8 +57,8 @@ void main() {
     expect(data['asOf'], '${read.millisecondsSinceEpoch}');
   });
 
-  test('gives the holidays ahead, so the widget moves on by itself, with '
-      'short Poya names', () {
+  test('gives the holidays ahead, so the widget moves on by itself, by their '
+      'short names', () {
     final data = widgetData(now(), today: today);
 
     expect(

@@ -40,6 +40,9 @@ const _weekdayNames = [
   'Sunday',
 ];
 
+/// The day [time] is on, as its midnight.
+DateTime dayOf(DateTime time) => DateTime(time.year, time.month, time.day);
+
 /// 2026-10-12, as the data branch writes days.
 String isoDay(DateTime day) =>
     '${day.year.toString().padLeft(4, '0')}-'
@@ -51,8 +54,7 @@ String weekdayDate(DateTime day) =>
     '${_weekdays[day.weekday - 1]} ${day.day} ${_months[day.month - 1]}';
 
 /// Thursday 24 Dec, for a list of the last few days.
-String dayName(DateTime day) =>
-    '${_weekdayNames[day.weekday - 1]} ${day.day} ${_months[day.month - 1]}';
+String dayName(DateTime day) => '${dayInMonth(day)} ${shortMonth(day)}';
 
 /// 24 December in the current year, 24 December 2025 in any other.
 String longDate(DateTime day, {required DateTime today}) =>
@@ -86,20 +88,41 @@ String clock(int minutes) =>
     '${(minutes % 60).toString().padLeft(2, '0')}';
 
 /// October 2026, for the feed's month headings.
-String monthHeading(DateTime day) =>
-    '${_monthNames[day.month - 1]} ${day.year}';
+String monthHeading(DateTime day) => '${fullMonth(day)} ${day.year}';
 
-/// When applications close: "Closes today", "Closes 6 Nov", or "Closed 6 Oct"
-/// once [closes] has passed [today].
-String closingNote(DateTime closes, {required DateTime today}) {
-  final day = DateTime(today.year, today.month, today.day);
-  if (closes.isBefore(day)) {
-    return 'Closed ${cardDate(closes, today: today)}';
-  }
-  return closes == day
-      ? 'Closes today'
-      : 'Closes ${cardDate(closes, today: today)}';
-}
+/// October.
+String fullMonth(DateTime day) => _monthNames[day.month - 1];
+
+/// Oct.
+String shortMonth(DateTime day) => _months[day.month - 1];
+
+/// Friday.
+String fullWeekday(DateTime day) => _weekdayNames[day.weekday - 1];
+
+/// Friday 15, where the month is known.
+String dayInMonth(DateTime day) => '${fullWeekday(day)} ${day.day}';
+
+/// Friday 15 January, for a day not far off.
+String fullDay(DateTime day) => '${dayInMonth(day)} ${fullMonth(day)}';
+
+/// "Apply by Friday 1 January", "Apply by tomorrow", or "Apply today" on the
+/// last day.
+String applyBy(DateTime closes, {required DateTime today}) =>
+    switch (daysBetween(today, closes)) {
+      0 => 'Apply today',
+      1 => 'Apply by tomorrow',
+      _ => 'Apply by ${fullDay(closes)}',
+    };
+
+/// "Last day", "1 day left" or "4 days left" to do what ends on [day], and
+/// "Closed" after it.
+String daysLeft(DateTime day, {required DateTime today}) =>
+    switch (daysBetween(today, day)) {
+      < 0 => 'Closed',
+      0 => 'Last day',
+      1 => '1 day left',
+      final days => '$days days left',
+    };
 
 /// How many days [to] is after [from], whatever a clock change between them did.
 int daysBetween(DateTime from, DateTime to) => DateTime.utc(

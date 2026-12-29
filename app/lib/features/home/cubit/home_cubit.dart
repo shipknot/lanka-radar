@@ -48,9 +48,35 @@ class HomeCubit extends Cubit<HomeState> {
   bool? _exactAlarms;
   StreamSubscription<List<FeedItem>>? _items;
 
+  /// Whether the first open is asking what to follow; the notification
+  /// permission waits for the answer.
+  bool _asking = false;
+
   /// The numbers being read, and whether something changed since they began.
   Future<void>? _loading;
   bool _changed = false;
+
+  /// Whether this is the first open of a fresh install: nothing was read, left
+  /// or watched here yet. It asks what to follow, until [answered].
+  Future<bool> firstOpen() async => _asking =
+      await _feed.lastVisit() == null &&
+      await _feed.lastRefresh() == null &&
+      (await _phone.powerSetup()).places.isEmpty;
+
+  /// What to follow was picked on the first open, or that was skipped.
+  Future<void> answered() async {
+    _asking = false;
+    await _askPermission();
+  }
+
+  /// Takes what to follow and the district as they were just saved.
+  Future<void> choicesSaved() async {
+    final picked = await _feed.pickedTopics();
+    final district = await _feed.gasDistrict();
+    if (!isClosed) {
+      emit(state.copyWith(picked: () => picked, gasDistrict: district));
+    }
+  }
 
   /// Shows the stored items as they change, marks what arrived since the last
   /// visit, and refreshes if the feed is stale.
@@ -60,6 +86,7 @@ class HomeCubit extends Cubit<HomeState> {
     final district = await _feed.gasDistrict();
     final centre = await _feed.wholesaleCentre();
     final market = await _feed.foodMarket();
+    final picked = await _feed.pickedTopics();
     if (isClosed) {
       return;
     }
@@ -69,6 +96,7 @@ class HomeCubit extends Cubit<HomeState> {
         gasDistrict: district,
         wholesaleCentre: centre,
         foodMarket: market,
+        picked: () => picked,
       ),
     );
     _items = _feed.watchItems().listen((items) {
@@ -82,7 +110,8 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> refresh() =>
       _refresh(_feed.refresh, () => _phone.refresh(onRead: _numbersCame));
 
-  void showTopic(String? topic) => emit(state.copyWith(topic: () => topic));
+  void showNotices(NoticeFilter filter) =>
+      emit(state.copyWith(notices: filter));
 
   /// Shows wholesale vegetable prices at [centre].
   Future<void> setWholesaleCentre(String centre) async {
@@ -159,8 +188,16 @@ class HomeCubit extends Cubit<HomeState> {
     }
     emit(state.copyWith(refreshing: false, failed: failed));
     await reloadNow();
-    if (!failed && (state.items?.isNotEmpty ?? false)) {
-      // After the first sync that brings a feed, once.
+    await _askPermission();
+  }
+
+  /// Asks for the notification permission after the first sync that brings a
+  /// feed, once.
+  Future<void> _askPermission() async {
+    if (!_asking &&
+        !state.refreshing &&
+        !state.failed &&
+        (state.items?.isNotEmpty ?? false)) {
       await _alerts.askPermissionOnce();
     }
   }
@@ -190,7 +227,13 @@ class HomeCubit extends Cubit<HomeState> {
     try {
       do {
         _changed = false;
-        card = await _phone.load(state.items ?? const []);
+        try {
+          card = await _phone.load(state.items ?? const []);
+        } on Object {
+          // Something is written in a way the app can't read. The feed, and
+          // the numbers it had, still show.
+          card = state.nowCard ?? const NowData();
+        }
         final health = await _phone.health();
         if (isClosed) {
           return;

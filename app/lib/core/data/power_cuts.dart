@@ -215,6 +215,12 @@ final class Outage extends Equatable {
   /// When it began, for a planned cut on now.
   final DateTime? from;
 
+  /// When the power went, if EDLCare says: maintenance is listed without it.
+  DateTime? get start => from ?? (kind == OutageKind.breakdown ? time : null);
+
+  /// When it should be back, which nobody says of a breakdown.
+  DateTime? get end => kind == OutageKind.maintenance ? time : null;
+
   /// Whether [place] is among the customers cut off: inside an outline, or
   /// close enough to one to be on its lines.
   bool covers(GeoPoint place) => shapes.any(
@@ -234,18 +240,18 @@ const _offTheLine = 100.0;
 /// A cut of one customer is one house: only a pin on it counts.
 const _oneCustomer = 50.0;
 
+/// How far east and north of [place] a point is, in metres: flat, which is close
+/// enough over a few kilometres.
+(double, double) Function(GeoPoint) _metresFrom(GeoPoint place) {
+  const perDegree = 6371000.0 * math.pi / 180;
+  final across = perDegree * math.cos(place.lat * math.pi / 180);
+  return (point) =>
+      ((point.lon - place.lon) * across, (point.lat - place.lat) * perDegree);
+}
+
 /// How far [place] is outside [shape], in metres; 0 inside a ring.
 double _metresOutside(List<GeoPoint> shape, GeoPoint place) {
-  // Flat metres around the place, close enough over a few kilometres.
-  const metresPerDegree = 6371000.0 * math.pi / 180;
-  final across = metresPerDegree * math.cos(place.lat * math.pi / 180);
-  final points = [
-    for (final point in shape)
-      (
-        (point.lon - place.lon) * across,
-        (point.lat - place.lat) * metresPerDegree,
-      ),
-  ];
+  final points = shape.map(_metresFrom(place)).toList();
   var inside = false;
   var nearest = double.infinity;
   for (var i = 0; i < points.length; i++) {
@@ -286,11 +292,7 @@ List<Outage> outagesFrom(List<Object?> entries) {
     if (entry is! Map<String, Object?>) {
       continue;
     }
-    final points = [
-      for (final point in entry['points'] as List<Object?>? ?? const [])
-        if (point case {'lat': final num lat, 'lon': final num lon})
-          (lat: lat.toDouble(), lon: lon.toDouble()),
-    ];
+    final points = _points(entry);
     final customers = (entry['numberOfCustomers'] as num?)?.toInt() ?? 0;
     final time = _time(entry['timestamp']);
     if (entry['outageTypeId'] == 2) {
@@ -339,6 +341,12 @@ List<Outage> outagesFrom(List<Object?> entries) {
   return [...breakdowns, ...cuts.values];
 }
 
+/// The outline of an entry of EDLCare's.
+List<GeoPoint> _points(Map<String, Object?> entry) => [
+  for (final point in entry['points'] as List<Object?>? ?? const [])
+    ?_point(point),
+];
+
 /// EDLCare's provinces or areas: `[{"provinceId": ..., "provinceName": ...}]`
 /// or the same with `area`.
 List<CebRegion> parseRegions(String body, String kind) => [
@@ -372,18 +380,45 @@ DateTime? _time(Object? value) {
   );
 }
 
+/// Since when a place has been without power. [exact] is false for planned work
+/// that was already on when the phone first saw it: EDLCare doesn't say when it
+/// began.
+typedef OffSince = ({DateTime at, bool exact});
+
+/// What is missing to say whether there is load shedding at a place now.
+enum SheddingGap {
+  /// EDLCare's schedule for today hasn't been read.
+  schedule,
+
+  /// Some groups have a slot now, and the place's group hasn't been found.
+  group,
+}
+
 /// A place, the cuts at it now, its load shedding group and that group's
 /// cuts to come.
 final class PlaceCuts extends Equatable {
   const PlaceCuts({
     required this.place,
     this.outages = const [],
+    this.off,
+    this.checked,
     this.group,
     this.ahead = const [],
+    this.gap,
   });
+
+  /// How old an answer may be and still be told as it is now: the phone looks
+  /// about once an hour in the background.
+  static const current = Duration(hours: 2);
 
   final Place place;
   final List<Outage> outages;
+
+  /// Null while there is no cut at the place.
+  final OffSince? off;
+
+  /// When its CEB area was last read.
+  final DateTime? checked;
 
   /// The load shedding group the place is in, such as "V", if found.
   final String? group;
@@ -391,8 +426,36 @@ final class PlaceCuts extends Equatable {
   /// Soonest first.
   final List<PlannedCut> ahead;
 
+  /// Null while load shedding at the place is known, on or not.
+  final SheddingGap? gap;
+
+  /// Whether what is on now is load shedding, which goes by its schedule
+  /// whenever that was read.
+  bool get scheduled => outages.any((outage) => outage.from != null);
+
+  /// Whether the area was read lately enough to say how it is at [time].
+  bool isCurrentAt(DateTime time) => switch (checked) {
+    null => true,
+    final checked => time.difference(checked) < current,
+  };
+
+  /// When the power should be back: when the last of the cuts ends, or null
+  /// while one of them has no end, as a breakdown never does.
+  DateTime? get until {
+    DateTime? last;
+    for (final Outage(:end) in outages) {
+      if (end == null) {
+        return null;
+      }
+      if (last == null || end.isAfter(last)) {
+        last = end;
+      }
+    }
+    return last;
+  }
+
   @override
-  List<Object?> get props => [place, outages, group, ahead];
+  List<Object?> get props => [place, outages, off, checked, group, ahead, gap];
 }
 
 /// The power cuts at each place set up, from each area's last listing.
@@ -430,6 +493,106 @@ List<(Place, PlannedCut)> cutsAhead(PowerNow? power, {DateTime? before}) => [
 List<Outage> outagesAt(List<Outage> outages, GeoPoint point) => [
   for (final outage in outages)
     if (outage.covers(point)) outage,
+];
+
+/// How far around a place its cuts are looked for, in kilometres.
+const aroundKm = 10.0;
+
+/// A cut near a place: how far the middle of its nearest line is, and which way.
+final class NearbyCut extends Equatable {
+  const NearbyCut(this.cut, {required this.km, required this.turn});
+
+  /// Without its outline, which only says where it is.
+  final Outage cut;
+  final double km;
+
+  /// The part of a turn from north, clockwise: 0.25 is east.
+  final double turn;
+
+  @override
+  List<Object?> get props => [cut, km, turn];
+}
+
+/// What EDLCare lists around a place.
+final class PowerAround extends Equatable {
+  const PowerAround({this.cuts = const [], this.whole = false});
+
+  /// Nearest first.
+  final List<NearbyCut> cuts;
+
+  /// Every area of the place's province has answered lately, so what isn't here
+  /// isn't listed.
+  final bool whole;
+
+  @override
+  List<Object?> get props => [cuts, whole];
+}
+
+/// The cuts in [outages] within [aroundKm] of [place], nearest first, without
+/// those that cover it. One listed twice, as two areas may, is kept once.
+List<NearbyCut> cutsAround(Iterable<Outage> outages, GeoPoint place) {
+  final metres = _metresFrom(place);
+  final near = <NearbyCut>{};
+  for (final outage in outages) {
+    if (outage.covers(place)) {
+      continue;
+    }
+    (double, double)? nearest;
+    var distance = double.infinity;
+    for (final shape in outage.shapes) {
+      final (east, north) = metres(_middle(shape));
+      final away = math.sqrt(east * east + north * north);
+      if (away < distance) {
+        distance = away;
+        nearest = (east, north);
+      }
+    }
+    if (nearest case (
+      final east,
+      final north,
+    ) when distance <= aroundKm * 1000) {
+      near.add(
+        NearbyCut(
+          Outage(
+            kind: outage.kind,
+            customers: outage.customers,
+            shapes: const [],
+            time: outage.time,
+            reason: outage.reason,
+            id: outage.id,
+          ),
+          km: distance / 1000,
+          turn: math.atan2(east, north) / (2 * math.pi) % 1,
+        ),
+      );
+    }
+  }
+  return near.toList()..sort((a, b) => a.km.compareTo(b.km));
+}
+
+GeoPoint _middle(List<GeoPoint> shape) {
+  var lat = 0.0;
+  var lon = 0.0;
+  for (final point in shape) {
+    lat += point.lat;
+    lon += point.lon;
+  }
+  return (lat: lat / shape.length, lon: lon / shape.length);
+}
+
+/// EDLCare's answer for an area with each outline down to its middle, for cuts
+/// that are only shown around a place: an answer can be 120 KB.
+List<Object?> thinnedOutages(List<Object?> entries) => [
+  for (final entry in entries)
+    if (entry case final Map<String, Object?> entry)
+      if (_points(entry) case final points when points.isNotEmpty)
+        {
+          ...entry,
+          'points': [
+            if (_middle(points) case (:final lat, :final lon))
+              {'lat': lat, 'lon': lon},
+          ],
+        },
 ];
 
 /// A load shedding slot on EDLCare's public schedule, for one group.

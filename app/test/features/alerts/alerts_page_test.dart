@@ -37,7 +37,10 @@ void main() {
     }
   }
 
+  /// The page on a phone, long enough to show it all.
   Future<void> open(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1200, 3900);
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MultiRepositoryProvider(
         providers: [
@@ -113,41 +116,79 @@ void main() {
     tester,
   ) async {
     await open(tester);
-    await tester.scrollUntilVisible(find.text('End'), 100);
+    await tester.scrollUntilVisible(find.text('22:00 to 06:00'), 100);
     await tester.pumpAndSettle();
 
     expect(switchOn(tester, 'Hold alerts'), isTrue);
-    expect(find.text('22:00'), findsOneWidget);
-    expect(find.text('06:00'), findsOneWidget);
+    expect(
+      find.text('Notices come after 06:00, power cuts are left out'),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('Hold alerts'));
     await settle(tester);
 
     expect((await tester.runAsync(alerts.quietHours))!.on, isFalse);
     expect(
-      tester.widget<ListTile>(find.widgetWithText(ListTile, 'Start')).enabled,
-      isFalse,
+      find.text('Notices come after 06:00, power cuts are left out'),
+      findsNothing,
     );
+
+    await tester.tap(find.text('22:00 to 06:00'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TimePickerDialog), findsNothing);
   });
 
-  testWidgets('a time picked for the start of quiet hours is kept', (
-    tester,
-  ) async {
-    await open(tester);
+  group('picking the quiet hours', () {
+    Future<void> start(WidgetTester tester) async {
+      await open(tester);
+      await tester.scrollUntilVisible(find.text('22:00 to 06:00'), 100);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('22:00 to 06:00'));
+      await tester.pumpAndSettle();
+    }
 
-    await tester.scrollUntilVisible(find.text('Start'), 100);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Start'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Switch to text input mode'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).at(0), '23');
-    await tester.enterText(find.byType(TextField).at(1), '30');
-    await tester.tap(find.text('OK'));
-    await settle(tester);
+    Future<void> type(WidgetTester tester, String hour, String minute) async {
+      await tester.tap(find.byTooltip('Switch to text input mode'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).at(0), hour);
+      await tester.enterText(find.byType(TextField).at(1), minute);
+    }
 
-    expect(find.text('23:30'), findsOneWidget);
-    expect((await tester.runAsync(alerts.quietHours))!.start, 23 * 60 + 30);
+    testWidgets('asks for the start, then the end, and keeps both', (
+      tester,
+    ) async {
+      await start(tester);
+      expect(find.text('Quiet from'), findsOneWidget);
+      await type(tester, '23', '30');
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Quiet until'), findsOneWidget);
+      await type(tester, '05', '15');
+      await tester.tap(find.text('OK'));
+      await settle(tester);
+
+      expect(find.text('23:30 to 05:15'), findsOneWidget);
+      expect(
+        find.text('Notices come after 05:15, power cuts are left out'),
+        findsOneWidget,
+      );
+      final kept = (await tester.runAsync(alerts.quietHours))!;
+      expect((kept.start, kept.end), (23 * 60 + 30, 5 * 60 + 15));
+    });
+
+    testWidgets('leaving either picker changes nothing', (tester) async {
+      await start(tester);
+      await type(tester, '23', '30');
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancel'));
+      await settle(tester);
+
+      expect(find.text('22:00 to 06:00'), findsOneWidget);
+      expect((await tester.runAsync(alerts.quietHours))!.start, 22 * 60);
+    });
   });
 
   testWidgets('says when notifications are off, and opens their settings', (
@@ -204,13 +245,31 @@ void main() {
     );
     await open(tester);
 
-    await tester.scrollUntilVisible(find.text('Battery'), 100);
+    await tester.scrollUntilVisible(find.text('Battery settings'), 100);
     await tester.pumpAndSettle();
     expect(find.textContaining('Last sync'), findsOneWidget);
+    expect(find.textContaining('if alerts come late'), findsNothing);
 
-    await tester.tap(find.text('Battery'));
+    await tester.tap(find.text('Battery settings'));
 
     expect(settings.opened, ['app']);
+  });
+
+  testWidgets('a late background sync brings a word on what helps', (
+    tester,
+  ) async {
+    await tester.runAsync(
+      () => alerts.syncRan(DateTime.now().subtract(const Duration(hours: 7))),
+    );
+    await open(tester);
+
+    await tester.scrollUntilVisible(find.text('Battery settings'), 100);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.textContaining('Allow all battery use if alerts come late'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('before any background sync, the battery row says so', (
@@ -218,7 +277,7 @@ void main() {
   ) async {
     await open(tester);
 
-    await tester.scrollUntilVisible(find.text('Battery'), 100);
+    await tester.scrollUntilVisible(find.text('Battery settings'), 100);
     await tester.pumpAndSettle();
     expect(find.text('No background sync yet'), findsOneWidget);
   });

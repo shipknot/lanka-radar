@@ -10,7 +10,7 @@ const githubSources = {
   'gas': 'LP gas (Litro)',
   'laugfs': 'LP gas (Laugfs)',
   'holidays': 'Holidays',
-  'rates': 'USD/LKR backup',
+  'rates': 'US dollar backup',
 };
 
 /// A source that hasn't answered for this long has gone quiet.

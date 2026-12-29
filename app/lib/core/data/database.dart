@@ -127,7 +127,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _open());
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -139,14 +139,14 @@ class AppDatabase extends _$AppDatabase {
         await migrator.createTable(fuelPrices);
         await migrator.createTable(rates);
       }
-      if (from < 5) {
-        // Search learned the words on the cards (4), then to match words
-        // from their start (5).
-        await reindexSearch();
-      }
       if (from < 6) {
         await migrator.createTable(texts);
         await migrator.createTable(pdfs);
+      }
+      if (from < 7) {
+        // Search learned the words on the cards (4), to match words from
+        // their start (5), then the plain titles (7).
+        await reindexSearch();
       }
     },
   );
@@ -323,6 +323,10 @@ class AppDatabase extends _$AppDatabase {
             ..orderBy([(row) => OrderingTerm.desc(row.published)]))
           .get();
 
+  /// The items whose IDs start with [prefix].
+  Future<List<ItemRow>> itemsNamed(String prefix) =>
+      (select(items)..where((row) => row.id.like('$prefix%'))).get();
+
   /// Items first stored at or after [time], newest first.
   Future<List<ItemRow>> itemsSeenSince(DateTime time) =>
       (select(items)
@@ -372,10 +376,23 @@ class AppDatabase extends _$AppDatabase {
     await saveFile(file);
   });
 
-  /// Stores items the phone made, leaving any already stored as they are.
-  Future<void> addPhoneItems(List<ItemsCompanion> rows) => batch(
-    (batch) => batch.insertAll(items, rows, mode: InsertMode.insertOrIgnore),
-  );
+  /// Stores items the phone made. One already stored keeps the time it was
+  /// first seen, and the workflow's own stay as they are.
+  Future<void> addPhoneItems(List<ItemsCompanion> rows) => batch((batch) {
+    for (final row in rows) {
+      batch.insert(
+        items,
+        row,
+        onConflict: DoUpdate(
+          (_) => row.copyWith(firstSeen: const Value.absent()),
+          where: ($ItemsTable stored) => stored.month.equals(phoneMonth),
+        ),
+      );
+    }
+  });
+
+  Future<void> dropItems(List<String> ids) =>
+      (delete(items)..where((row) => row.id.isIn(ids))).go();
 
   /// Drops the rate items the phone made for days up to [day] (yyyy-MM-dd),
   /// which the workflow's copy of the rates covers now. Its job items stay:
@@ -405,8 +422,8 @@ class AppDatabase extends _$AppDatabase {
   static String monthPath(String month) => 'months/$month.json';
 
   /// Where the items the phone makes itself (USD/LKR moves from CBSL's rates,
-  /// the PSC's recruitments) are filed: no month file replaces them, and the workflow's copy of the
-  /// same ID takes over when it comes.
+  /// the PSC's calls for applications) are filed: no month file replaces them,
+  /// and the workflow's copy of the same ID takes over when it comes.
   static const phoneMonth = 'phone';
 
   static const _likeEscape = '!';

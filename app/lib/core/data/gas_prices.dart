@@ -92,6 +92,15 @@ final class GasTable extends Equatable {
     this.since,
   });
 
+  /// What [list] (Litro's or Laugfs's) says, against the prices before when it
+  /// carries them.
+  factory GasTable.of(FeedItem list) => GasTable(
+    sizes: _sizes(list),
+    prices: _byDistrict(list.data['districts']),
+    before: _byDistrict(list.data['before']),
+    since: _day(list),
+  );
+
   final List<String> sizes;
   final Map<String, List<double>> prices;
   final Map<String, List<double>> before;
@@ -221,6 +230,15 @@ FeedItem forDistrict(FeedItem list, List<FeedItem> items, String district) {
   );
 }
 
+/// In how many districts [list] changed a price, when it carries the prices
+/// before.
+int changedDistricts(FeedItem list) {
+  final GasTable(:prices, :before) = GasTable.of(list);
+  return prices.entries
+      .where((it) => !_same(it.value, before[it.key] ?? it.value))
+      .length;
+}
+
 /// [source]'s lists that have prices for [district], newest first.
 List<FeedItem> _lists(List<FeedItem> items, String source, String district) => [
   for (final item in items)
@@ -258,4 +276,4 @@ Map<String, List<double>> _byDistrict(Object? value) => {
     for (final district in value.keys) district: ?_pricesIn(value, district),
 };
 
-bool _same(List<String> a, List<String> b) => a.join('|') == b.join('|');
+bool _same(List<Object> a, List<Object> b) => a.join('|') == b.join('|');

@@ -15,17 +15,16 @@ import 'package:lanka_radar/core/data/database.dart';
 import 'package:lanka_radar/core/data/feed_repository.dart';
 import 'package:lanka_radar/core/data/harti_bulletin.dart';
 import 'package:lanka_radar/core/data/now_repository.dart';
-import 'package:lanka_radar/core/data/power_cuts.dart';
 import 'package:lanka_radar/core/data/wholesale_prices.dart';
 import 'package:lanka_radar/core/format/dates.dart';
 import 'package:lanka_radar/core/pdf_store.dart';
 import 'package:lanka_radar/features/alerts/view/alerts_page.dart';
-import 'package:lanka_radar/features/home/widgets/cut_tile.dart';
+import 'package:lanka_radar/features/dates/view/month_page.dart';
+import 'package:lanka_radar/features/dates/view/year_page.dart';
 import 'package:lanka_radar/features/item/view/item_page.dart';
 import 'package:lanka_radar/features/item/widgets/item_card.dart';
 import 'package:lanka_radar/features/notices/view/week_page.dart';
 import 'package:lanka_radar/features/power/widgets/osm.dart';
-import 'package:lanka_radar/features/power/widgets/place_row.dart';
 import 'package:lanka_radar/features/search/view/search_page.dart';
 
 import '../helpers/fake_branch.dart';
@@ -64,6 +63,7 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await usedBefore(database);
     final feed = FeedRepository(database: database, remote: remote.branch);
     final now = (FakeSources()..switches = switches).repository(
       database,
@@ -111,14 +111,6 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  /// The tab's list, not the row of names across its top.
-  Finder page() => find
-      .byWidgetPredicate(
-        (widget) =>
-            widget is Scrollable && widget.axisDirection == AxisDirection.down,
-      )
-      .first;
-
   /// A screen tall enough for the whole of Today or Dates.
   void tall(WidgetTester tester) {
     tester.view
@@ -146,6 +138,13 @@ void main() {
     remote.putMonth('2026-10', [
       item('gazette-2510-20', '2026-10-12', group: 'elections'),
       tuna(),
+      item(
+        'exam-2479',
+        '2026-10-01',
+        topic: 'exams',
+        headline: 'An exam',
+        issuer: 'Department of Examinations',
+      ),
     ]);
 
     await open(tester);
@@ -153,12 +152,13 @@ void main() {
     expect(find.text('Today'), findsWidgets);
     expect(find.text('Petrol 92'), findsOneWidget);
     expect(find.text('414'), findsOneWidget);
-    expect(find.text('Latest'), findsOneWidget);
     expect(find.text('Tuna 155g fixed at Rs 220'), findsOneWidget);
+    expect(find.text('Latest'), findsOneWidget);
+    expect(find.text('An exam'), findsOneWidget);
     expect(find.textContaining('Election'), findsNothing);
   });
 
-  testWidgets('Notices go under month headings, election notices folded', (
+  testWidgets('Notices go under their months, election notices folded', (
     tester,
   ) async {
     remote
@@ -194,23 +194,23 @@ void main() {
 
     await showTab(tester, HomeTab.notices);
 
-    expect(find.text('October 2026'), findsOneWidget);
-    expect(find.text('September 2026'), findsOneWidget);
+    expect(
+      find.text(monthName(DateTime(2026, 9), today: DateTime.now())),
+      findsOneWidget,
+    );
     expect(
       find.text('Filling of a Vacancy in the Office of Member'),
       findsOneWidget,
     );
-    expect(find.text('Election notices'), findsOneWidget);
-    expect(find.text('2'), findsOneWidget);
     expect(find.text('Vacancy in Aranayake'), findsNothing);
 
-    await tester.tap(find.text('Election notices'));
+    await tester.tap(find.text('2 routine official notices'));
     await tester.pumpAndSettle();
     expect(find.text('Vacancy in Aranayake'), findsOneWidget);
     expect(find.text('Vacancy in Udapalatha'), findsOneWidget);
   });
 
-  testWidgets('a topic filters the notices', (tester) async {
+  testWidgets('a pill picks what Notices lists', (tester) async {
     remote.putMonth('2026-10', [
       item('gazette-2510-20', '2026-10-12', headline: 'A gazette'),
       item('exam-2479', '2026-10-01', topic: 'exams', headline: 'An exam'),
@@ -218,22 +218,22 @@ void main() {
     await open(tester);
     await showTab(tester, HomeTab.notices);
 
-    await tester.tap(find.widgetWithText(Tab, 'Exams'));
+    await tester.tap(find.text('Exams'));
     await tester.pumpAndSettle();
 
     expect(find.text('An exam'), findsOneWidget);
     expect(find.text('A gazette'), findsNothing);
   });
 
-  testWidgets('Dates counts down to the exams, long weekends and holidays', (
-    tester,
-  ) async {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    DateTime inDays(int days) =>
-        DateTime(today.year, today.month, today.day + days);
+  testWidgets('Dates leads from the next holiday to its month, and from an '
+      'exam in it to the notice', (tester) async {
+    final today = DateTime.now();
     // A Friday at least a week away, which makes a long weekend.
-    final friday = inDays(7 + (DateTime.friday - today.weekday + 7) % 7);
+    final friday = DateTime(
+      today.year,
+      today.month,
+      today.day + 7 + (DateTime.friday - today.weekday + 7) % 7,
+    );
     remote
       ..files['datasets/holidays.json'] = jsonEncode({
         'schema': 1,
@@ -251,7 +251,7 @@ void main() {
           ),
           'data': {
             'kind': 'timetable',
-            'days': [isoDay(inDays(30)), isoDay(inDays(31))],
+            'days': [isoDay(friday)],
           },
         },
       ]);
@@ -259,22 +259,59 @@ void main() {
     await open(tester);
     await showTab(tester, HomeTab.dates);
 
-    expect(find.text('Exams'), findsOneWidget);
-    expect(find.text('O/L 2026'), findsOneWidget);
-    expect(find.text('in 30 days'), findsOneWidget);
-    expect(find.text('Long weekends'), findsOneWidget);
-    final sunday = DateTime(friday.year, friday.month, friday.day + 2);
-    expect(find.text('3 days, to ${weekdayDate(sunday)}'), findsOneWidget);
-    expect(find.text('A Friday holiday'), findsWidgets);
-    expect(find.byTooltip('Add to calendar'), findsNWidgets(3));
+    expect(find.text('${friday.year}'), findsOneWidget);
+    expect(find.text('1 holiday, 1 long weekend'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Add to calendar').first);
+    await tester.tap(find.text('A Friday holiday'));
+    await tester.pumpAndSettle();
+    expect(find.text('${dayInMonth(friday)}, 3 days off'), findsOneWidget);
+
+    await tester.tap(find.text('O/L 2026'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add to calendar'));
     await tester.pumpAndSettle();
     expect(find.text('No calendar app found'), findsNothing);
 
     await tester.tap(find.text('O/L 2026'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Open the notice'));
+    await tester.pumpAndSettle();
     expect(find.byType(ItemPage), findsOneWidget);
+  });
+
+  testWidgets('back in a month, or Dates tapped again, leads to its year', (
+    tester,
+  ) async {
+    tall(tester);
+    await open(tester);
+    await openPrices(tester, 'Gas');
+    await showTab(tester, HomeTab.dates);
+
+    Future<void> openMonth() async {
+      await tester.tap(find.widgetWithText(SmallMonth, 'May'));
+      await tester.pumpAndSettle();
+      expect(find.byType(MonthPage), findsOneWidget);
+    }
+
+    await openMonth();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(SmallMonth), findsNWidgets(12));
+
+    await openMonth();
+    await tester.tap(find.widgetWithText(NavigationDestination, 'Dates'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SmallMonth), findsNWidgets(12));
+
+    // Prices kept its page, and leads back from it with a month open in Dates.
+    await openMonth();
+    await showTab(tester, HomeTab.prices);
+    expect(find.widgetWithText(AppBar, 'Gas'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'Prices'), findsOneWidget);
+    await showTab(tester, HomeTab.dates);
+    expect(find.byType(MonthPage), findsOneWidget);
   });
 
   testWidgets('Today puts the power cuts at a place first, and opens Power', (
@@ -286,13 +323,13 @@ void main() {
     );
     await open(tester);
 
-    expect(find.text('Power cut at Home'), findsOneWidget);
-    expect(find.text('since 09:24'), findsOneWidget);
+    expect(find.text('No power at Home'), findsOneWidget);
+    expect(find.textContaining('Reported 09:24'), findsOneWidget);
 
-    await tester.tap(find.text('Power cut at Home'));
+    await tester.tap(find.text('No power at Home'));
     await settle(tester);
     expect(tabs.value, HomeTab.power);
-    expect(find.byType(PlaceRow), findsOneWidget);
+    expect(find.text('No power at Home'), findsOneWidget);
   });
 
   testWidgets('a long press shares a notice, a price or a cut as text', (
@@ -305,8 +342,7 @@ void main() {
     tall(tester);
     await open(tester);
 
-    // Top to bottom: the cut, a price, then a notice further down.
-    await tester.longPress(find.text('Power cut at Home'));
+    await tester.longPress(find.text('No power at Home'));
     await tester.longPress(find.text('Petrol 92'));
     await tester.ensureVisible(find.byType(ItemTile).first);
     await tester.pumpAndSettle();
@@ -327,29 +363,6 @@ void main() {
     );
   });
 
-  testWidgets('cuts to come show on Today and in Dates', (tester) async {
-    remote.putMonth('2026-10', [item('gazette-2510-20', '2026-10-12')]);
-    await tester.runAsync(
-      () => FakeSources()
-          .repository(database)
-          .savePowerSetup(const PowerSetup(places: [home])),
-    );
-    tall(tester);
-    await open(tester, clock: () => DateTime(2026, 10, 20, 12));
-
-    // One card on Today for the cut to come (the week's line names it too).
-    expect(
-      find.widgetWithText(CutTile, 'Load shedding at Home'),
-      findsOneWidget,
-    );
-
-    await showTab(tester, HomeTab.dates);
-    expect(find.text('Power cuts ahead'), findsOneWidget);
-    // A row each, and the calendar's line when its day is picked.
-    expect(find.text('Load shedding at Home'), findsAtLeastNWidgets(2));
-    expect(find.text('19:30 to 20:30, group V'), findsOneWidget);
-  });
-
   testWidgets('Power starts with adding a place', (tester) async {
     remote.putMonth('2026-10', [item('gazette-2510-20', '2026-10-12')]);
     await open(tester);
@@ -358,7 +371,7 @@ void main() {
     await settle(tester);
 
     expect(find.text('Watch for power cuts'), findsOneWidget);
-    expect(find.text('Add a place'), findsOneWidget);
+    expect(find.text('Add your home'), findsOneWidget);
   });
 
   testWidgets('the bottom bar switches tabs', (tester) async {
@@ -372,12 +385,7 @@ void main() {
 
     await tester.tap(find.widgetWithText(NavigationDestination, 'Dates'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.text('Holidays'),
-      200,
-      scrollable: page(),
-    );
-    expect(find.text('Holidays'), findsOneWidget);
+    expect(find.byType(YearPage), findsOneWidget);
   });
 
   testWidgets(
@@ -488,7 +496,7 @@ void main() {
     expect(shownPrice(tester), '392');
 
     await showTab(tester, HomeTab.today);
-    await tester.tap(find.text('USD/LKR'));
+    await tester.tap(find.text('Dollar'));
     await tester.pumpAndSettle();
     expect(find.text('Day by day'), findsOneWidget);
   });
@@ -566,6 +574,25 @@ void main() {
     expect(find.byType(ItemTile), findsNWidgets(2));
   });
 
+  testWidgets("a gazette's new notices are one row on Today, which opens it", (
+    tester,
+  ) async {
+    remote.putMonth('2026-10', [
+      notice('weekly-2510-a', '2026-10-09', headline: 'Post of Registrar'),
+      notice('weekly-2510-b', '2026-10-09', headline: 'Post of Clerk'),
+    ]);
+    await FeedRepository(
+      database: database,
+      remote: remote.branch,
+    ).saveVisit(DateTime(2026));
+    await open(tester);
+
+    await tester.tap(find.text('2 new jobs'));
+    await settle(tester);
+    expect(find.byType(WeekPage), findsOneWidget);
+    expect(find.text('Registrar'), findsOneWidget);
+  });
+
   testWidgets('a card opens its item', (tester) async {
     remote.putMonth('2026-10', [
       item('gazette-2510-20', '2026-10-12', headline: 'A gazette'),
@@ -621,7 +648,7 @@ void main() {
     await tester.runAsync(() => notifications.open(holidaysPayload));
     await tester.pumpAndSettle();
     expect(tabs.value, HomeTab.dates);
-    expect(find.text('Holidays'), findsOneWidget);
+    expect(find.byType(MonthPage), findsOneWidget);
 
     await tester.runAsync(() => notifications.open(powerPayload));
     await tester.pumpAndSettle();
@@ -699,30 +726,36 @@ void main() {
     await settle(tester);
 
     expect(find.byType(WeekPage), findsOneWidget);
-    expect(find.text('Gazette of 9 Oct 2026'), findsOneWidget);
+    expect(
+      find.text(
+        'Gazette of ${cardDate(DateTime(2026, 10, 9), today: DateTime.now())}',
+      ),
+      findsOneWidget,
+    );
     expect(find.text('Vacancies'), findsOneWidget);
     expect(find.text('Examinations'), findsOneWidget);
-    expect(find.text('Post of Registrar'), findsOneWidget);
+    expect(find.text('Registrar'), findsOneWidget);
   });
 
-  testWidgets('Dates lists the applications still open', (tester) async {
+  testWidgets('Dates has the applications still open', (tester) async {
+    final today = DateTime.now();
     remote.putMonth('2026-10', [
       notice(
         'weekly-2510-a',
         '2026-10-09',
-        headline: 'Post of Registrar',
-        closes: '2099-01-15',
+        headline: 'Marine Engineer',
+        closes: isoDay(today),
       ),
     ]);
     tall(tester);
     await open(tester);
-
     await showTab(tester, HomeTab.dates);
 
-    expect(find.text('Applications closing'), findsOneWidget);
-    expect(find.text('Post of Registrar'), findsOneWidget);
-    // The row leads with its date: the day large over the month.
-    expect(find.text('Jan'), findsOneWidget);
+    await tester.tap(find.widgetWithText(SmallMonth, shortMonth(today)));
+    await tester.pumpAndSettle();
+    expect(find.text('Closing date'), findsOneWidget);
+    expect(find.text('Marine Engineer closes'), findsOneWidget);
+    expect(find.text('Last day'), findsOneWidget);
   });
 
   testWidgets("Gas sets Litro's prices beside Laugfs's, in the district "

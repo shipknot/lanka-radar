@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:lanka_radar/app/kit.dart';
 import 'package:lanka_radar/app/motion.dart';
+import 'package:lanka_radar/app/theme.dart';
 
 /// Something on the radar: where (a fraction of a turn from twelve o'clock,
 /// and how far out, 0 at the centre to 1 at the edge) and its colour.
@@ -27,6 +28,8 @@ class RadarPainter extends CustomPainter {
     this.sweeping = true,
     this.stroke = 1,
     this.picked,
+    this.found = 1,
+    this.still = 0,
   });
 
   /// Where the sweep is, a fraction of a turn from twelve o'clock.
@@ -46,6 +49,14 @@ class RadarPainter extends CustomPainter {
   /// Draw the sweep; without it the radar is at rest.
   final bool sweeping;
   final double stroke;
+
+  /// How much of its first turn the sweep has made: a blip it hasn't passed
+  /// yet isn't there.
+  final double found;
+
+  /// How far the sweep has come to rest, 0 to 1: the blips all shine alike
+  /// then.
+  final double still;
 
   /// How much of a turn the trail behind the sweep covers.
   static const trail = 0.22;
@@ -93,6 +104,8 @@ class RadarPainter extends CustomPainter {
                 sweepColor.withValues(alpha: 0),
                 sweepColor.withValues(alpha: 0.32),
               ],
+              // Clamped, the faint end would have an edge in the strong colour.
+              tileMode: TileMode.decal,
             ).createShader(rect),
         )
         ..restore()
@@ -107,13 +120,18 @@ class RadarPainter extends CustomPainter {
     }
 
     for (final (index, blip) in blips.indexed) {
+      final since = (turn - blip.turn) % 1;
+      if (since > found) {
+        continue;
+      }
       final at =
           centre +
           Offset(math.cos(_angle(blip.turn)), math.sin(_angle(blip.turn))) *
               (radius * blip.distance);
       // Brightest just after the sweep passes, dimming over the trail.
-      final since = (turn - blip.turn) % 1;
-      final glow = sweeping ? (1 - since / (trail * 2)).clamp(0.0, 1.0) : 0.0;
+      final glow = sweeping
+          ? (1 - since / (trail * 2)).clamp(0.0, 1.0) * (1 - still)
+          : 0.0;
       final size = math.min(radius * 0.03 + 1.5, 5).toDouble();
       if (glow > 0) {
         canvas.drawCircle(
@@ -127,7 +145,7 @@ class RadarPainter extends CustomPainter {
         size,
         Paint()
           ..color = blip.color.withValues(
-            alpha: sweeping ? 0.55 + 0.45 * glow : 1,
+            alpha: sweeping ? 1 - 0.45 * (1 - glow) * (1 - still) : 1,
           ),
       );
       if (index == picked) {
@@ -149,6 +167,8 @@ class RadarPainter extends CustomPainter {
   @override
   bool shouldRepaint(RadarPainter old) =>
       old.turn != turn ||
+      old.found != found ||
+      old.still != still ||
       old.sweeping != sweeping ||
       old.blips != blips ||
       old.picked != picked ||
@@ -238,8 +258,110 @@ class _RadarState extends State<Radar> with SingleTickerProviderStateMixin {
             ringAt: widget.ringAt,
             picked: widget.picked,
             stroke: widget.stroke,
+            still: _turn.isAnimating ? 0 : 1,
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// A radar to read: one turn of the sweep finds the blips, then it rests, and
+/// its [rings] are named below the centre.
+class RadarScope extends StatefulWidget {
+  const RadarScope({
+    required this.size,
+    required this.blips,
+    required this.rings,
+    this.picked,
+    super.key,
+  });
+
+  final double size;
+  final List<Blip> blips;
+
+  /// Each ring's distance from the centre (0 to 1) and what it stands for.
+  final List<(double, String)> rings;
+  final int? picked;
+
+  /// Where the sweep rests, as on the app's icon.
+  static const rest = 0.13;
+
+  @override
+  State<RadarScope> createState() => _RadarScopeState();
+}
+
+class _RadarScopeState extends State<RadarScope>
+    with SingleTickerProviderStateMixin {
+  late final _turn = AnimationController(vsync: this, duration: Motion.sweep);
+
+  /// The blips' glow is gone by the time the sweep stops.
+  static const _stilling = Interval(0.6, 1);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_turn.isDismissed) {
+      _turn.run(context);
+    }
+  }
+
+  @override
+  void dispose() {
+    _turn.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final style = AppText.detail(context).copyWith(fontSize: 11);
+    final RadarScope(:size, :blips, :rings, :picked) = widget;
+    return SizedBox.square(
+      dimension: size,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          RepaintBoundary(
+            child: AnimatedBuilder(
+              animation: _turn,
+              builder: (context, _) {
+                final found = Motion.enter.transform(_turn.value);
+                return CustomPaint(
+                  size: Size.square(size),
+                  painter: RadarPainter(
+                    turn: (RadarScope.rest + found) % 1,
+                    found: found,
+                    still: _stilling.transform(_turn.value),
+                    ink: colors.outline.withValues(alpha: 0.55),
+                    sweepColor: colors.primary,
+                    blips: blips,
+                    ringAt: [for (final (at, _) in rings) at],
+                    picked: picked,
+                  ),
+                );
+              },
+            ),
+          ),
+          for (final (at, name) in rings)
+            Positioned(
+              left: 0,
+              right: 0,
+              top: size / 2 * (1 + at),
+              child: FractionalTranslation(
+                translation: const Offset(0, -0.5),
+                child: Center(
+                  child: ColoredBox(
+                    color: colors.surface,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 5),
+                      child: Text(name, style: style),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

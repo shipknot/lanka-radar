@@ -45,6 +45,12 @@ DateTime weekOf(FeedItem item) => switch (item.data['week']) {
   _ => item.published,
 };
 
+/// The page of the gazette's PDF a weekly notice starts on.
+int pageOf(FeedItem item) => switch (item.data['page']) {
+  final int page when page > 0 => page,
+  _ => 1,
+};
+
 /// One alert per weekly gazette among [seen], counting the notices published
 /// recently whose switch (Jobs or Exams) is on; oldest gazette first.
 List<WeeklyAlert> weeklyAlerts(

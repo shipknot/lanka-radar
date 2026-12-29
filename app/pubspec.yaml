@@ -9,7 +9,6 @@ environment:
 
 dependencies:
   android_intent_plus: ^6.1.0
-  animations: ^2.2.0
   drift: ^2.34.4
   drift_flutter: ^0.3.1
   equatable: ^3.0.0

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:lanka_radar/app/icons.dart';
 import 'package:lanka_radar/app/theme.dart';
+import 'package:lanka_radar/app/viz/press.dart';
+import 'package:lanka_radar/core/format/dates.dart';
 
 // The pieces the redesigned screens are made of. They run edge to edge and
 // bring their own margins, [pageMargin] from the sides for text.
@@ -123,11 +125,20 @@ class NameLine extends StatelessWidget {
 
 /// An icon in two tones on a round ground.
 class RoundIcon extends StatelessWidget {
-  const RoundIcon(this.icon, {this.size = 38, this.iconSize = 21, super.key});
+  const RoundIcon(
+    this.icon, {
+    this.size = 38,
+    this.iconSize = 21,
+    this.color,
+    super.key,
+  });
 
   final TwoTone icon;
   final double size;
   final double iconSize;
+
+  /// Teal without one.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -140,7 +151,7 @@ class RoundIcon extends StatelessWidget {
         color: colors.surfaceContainerHigh,
         shape: BoxShape.circle,
       ),
-      child: TwoToneIcon(icon, size: iconSize, color: colors.primary),
+      child: TwoToneIcon(icon, size: iconSize, color: color ?? colors.primary),
     );
   }
 }
@@ -229,20 +240,285 @@ class Note extends StatelessWidget {
   }
 }
 
-/// A row that opens a list of its own.
+/// What a screen puts first, on a card of its own.
+class Panel extends StatelessWidget {
+  const Panel({
+    required this.child,
+    this.onTap,
+    this.onLongPress,
+    this.margin = const EdgeInsets.fromLTRB(16, 0, 16, 16),
+    this.padding = const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+    super.key,
+  });
+
+  final Widget child;
+  final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
+  final EdgeInsetsGeometry margin;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final card = Material(
+      color: Theme.of(context).colorScheme.surfaceContainerLowest,
+      borderRadius: BorderRadius.circular(24),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        onLongPress: onLongPress,
+        child: Padding(padding: padding, child: child),
+      ),
+    );
+    return Padding(
+      padding: margin,
+      child: onTap == null ? card : Press(child: card),
+    );
+  }
+}
+
+/// What a [Panel] says: a large title beside its [mark], with quieter lines
+/// under it and [end] across from it. With large text the words take the whole
+/// width.
+class LeadWords extends StatelessWidget {
+  const LeadWords({
+    required this.mark,
+    required this.title,
+    this.size = 18,
+    this.lines = const [],
+    this.end,
+    super.key,
+  });
+
+  final Widget mark;
+  final String title;
+  final double size;
+  final List<Widget> lines;
+  final Widget? end;
+
+  @override
+  Widget build(BuildContext context) {
+    final large = MediaQuery.textScalerOf(context).scale(10) > 13;
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: AppText.row(context).copyWith(
+            fontSize: size,
+            fontWeight: FontWeight.w600,
+            letterSpacing: -size / 100,
+          ),
+          maxLines: large ? 5 : 3,
+          overflow: TextOverflow.ellipsis,
+        ),
+        for (final line in lines) ...[const SizedBox(height: 3), line],
+      ],
+    );
+    final end = this.end;
+    if (large) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [mark, ?end],
+          ),
+          const SizedBox(height: 12),
+          words,
+        ],
+      );
+    }
+    return Row(
+      children: [
+        mark,
+        const SizedBox(width: 14),
+        Expanded(child: words),
+        if (end != null) ...[const SizedBox(width: 14), end],
+      ],
+    );
+  }
+}
+
+/// A line under the title of [LeadWords]: quiet, or in [color] for what it is
+/// about.
+class LeadLine extends StatelessWidget {
+  const LeadLine(this.text, {this.color, super.key});
+
+  final String text;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    style: AppText.detail(context).copyWith(
+      fontSize: 14,
+      color: color,
+      fontWeight: color == null ? null : FontWeight.w600,
+      fontFeatures: tabular,
+    ),
+  );
+}
+
+/// The days left until [day], large.
+class DaysTo extends StatelessWidget {
+  const DaysTo(this.day, {required this.today, this.color, super.key});
+
+  final DateTime day;
+  final DateTime today;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final days = daysBetween(today, day);
+    final number = AppText.value(context).copyWith(fontSize: 26, color: color);
+    if (days < 2) {
+      return Text(
+        days == 0 ? 'Today' : 'Tomorrow',
+        style: number.copyWith(fontSize: 16),
+      );
+    }
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text('$days', style: number.copyWith(height: 1.1)),
+        Text('days', style: AppText.detail(context).copyWith(height: 1.1)),
+      ],
+    );
+  }
+}
+
+/// A row about one thing: its icon, a title with a quiet line under it, and
+/// [end], a word or two such as a date.
+class EntryRow extends StatelessWidget {
+  const EntryRow({
+    required this.icon,
+    required this.title,
+    this.span,
+    this.detail,
+    this.below,
+    this.end,
+    this.mark,
+    this.iconColor,
+    this.onTap,
+    this.onLongPress,
+    super.key,
+  });
+
+  final TwoTone icon;
+  final String title;
+
+  /// The title with some words picked out, shown in its place.
+  final InlineSpan? span;
+  final String? detail;
+
+  /// More under the detail, such as the line a search found.
+  final Widget? below;
+  final Widget? end;
+
+  /// An icon last in the row, such as the caret of one that opens in place.
+  final Widget? mark;
+
+  /// Teal without one.
+  final Color? iconColor;
+  final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
+
+  /// Whether text is so large that the end goes under the words, which need the
+  /// width.
+  static bool endsUnder(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(10) > 13;
+
+  @override
+  Widget build(BuildContext context) {
+    final under = endsUnder(context);
+    // Larger text needs more lines for the same words.
+    final more = MediaQuery.textScalerOf(context).scale(10) > 10 ? 2 : 0;
+    final end = this.end;
+    return MergeSemantics(
+      child: InkWell(
+        onTap: onTap,
+        onLongPress: onLongPress,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 61),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: pageMargin,
+              vertical: 10,
+            ),
+            child: Row(
+              children: [
+                RoundIcon(icon, color: iconColor),
+                const SizedBox(width: 13),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text.rich(
+                        span ?? TextSpan(text: title),
+                        style: AppText.row(context),
+                        maxLines: 3 + more,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      if (detail case final detail? when detail.isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          detail,
+                          style: AppText.detail(context),
+                          maxLines: 2 + more,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                      ?below,
+                      if (under) ?end,
+                    ],
+                  ),
+                ),
+                if (!under && end != null) ...[const SizedBox(width: 12), end],
+                if (mark case final mark?) ...[const SizedBox(width: 12), mark],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A date, a count or "New" at the end of a row: quiet, or in [color].
+class EndText extends StatelessWidget {
+  const EndText(this.text, {this.color, super.key});
+
+  final String text;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    style: AppText.detail(context).copyWith(
+      color: color,
+      fontWeight: color == null ? null : FontWeight.w600,
+      fontFeatures: tabular,
+    ),
+  );
+}
+
+/// A row that opens something, which its [mark] tells: a page of its own, one
+/// outside the app ([AppIcons.leave]) or a change to make ([AppIcons.edit]).
 class OpenRow extends StatelessWidget {
   const OpenRow({
     required this.icon,
     required this.name,
-    required this.detail,
     required this.onTap,
+    this.detail,
+    this.mark = AppIcons.next,
     super.key,
   });
 
   final TwoTone icon;
   final String name;
-  final String detail;
-  final VoidCallback onTap;
+  final String? detail;
+  final IconData mark;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -258,17 +534,21 @@ class OpenRow extends StatelessWidget {
           child: Row(
             children: [
               RoundIcon(icon),
-              const SizedBox(width: 12),
+              const SizedBox(width: 13),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(name, style: AppText.row(context)),
-                    Text(detail, style: AppText.detail(context)),
+                    if (detail case final detail?) ...[
+                      const SizedBox(height: 2),
+                      Text(detail, style: AppText.detail(context)),
+                    ],
                   ],
                 ),
               ),
-              Icon(AppIcons.next, size: 16, color: colors.onSurfaceVariant),
+              const SizedBox(width: 12),
+              Icon(mark, size: 17, color: colors.onSurfaceVariant),
             ],
           ),
         ),

@@ -6,10 +6,17 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lanka_radar/core/data/data_branch.dart';
 import 'package:lanka_radar/core/data/database.dart';
+import 'package:lanka_radar/core/data/feed_repository.dart';
 
 /// An empty database in memory.
 AppDatabase memoryDatabase() => AppDatabase(
   DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true),
+);
+
+/// As if the app had read the feed long ago: a fresh install first asks what
+/// to follow, over the tabs.
+Future<void> usedBefore(AppDatabase database) => database.saveFile(
+  FileRow(path: FeedRepository.indexPath, fetchedAt: DateTime(2026)),
 );
 
 /// A feed item as the workflow writes it.
@@ -97,6 +104,7 @@ class FakeBranch {
   FakeBranch() {
     files['datasets/holidays.json'] = '{"schema": 1, "holidays": []}';
     files['datasets/usd-lkr.json'] = '{"schema": 1, "rates": []}';
+    files['datasets/weekly-gazettes.json'] = '{"schema": 1, "gazettes": []}';
     files['status.json'] = '{"schema": 1, "sources": {}}';
     files['datasets/laugfs-gas.json'] = jsonEncode({
       'schema': 1,
