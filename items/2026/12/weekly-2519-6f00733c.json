@@ -1,0 +1,27 @@
+{
+  "id": "weekly-2519-6f00733c",
+  "source": "weekly",
+  "topic": "jobs",
+  "issuer": null,
+  "headline": {
+    "en": "Recruitment for the Post of Ayurveda Commissioner in North Western Provincial Council Public Service",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-12-11",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/Gazette%20I-II(A)%20(E)%20-%20(11.12.2026)%20-%20Press%20Passed_1798614361.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.11%20Part%20I-II%20A%20(S)%20press_1797576075.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%202026.12.11%20PRESS_1798614396.pdf"
+  },
+  "data": {
+    "week": "2026-12-11",
+    "section": "vacancies",
+    "page": 16,
+    "number": "2519",
+    "closes": "2027-01-08"
+  },
+  "alert": false
+}

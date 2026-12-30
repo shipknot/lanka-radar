@@ -1,0 +1,27 @@
+{
+  "id": "weekly-2519-1ecceea9",
+  "source": "weekly",
+  "topic": "jobs",
+  "issuer": "Ministry of Justice and National Integration",
+  "headline": {
+    "en": "Recruitment (Open) to Post in Grade III of the Primary Skilled Service Category - 2026",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-12-11",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/Gazette%20I-II(A)%20(E)%20-%20(11.12.2026)%20-%20Press%20Passed_1798614361.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/2026.12.11%20Part%20I-II%20A%20(S)%20press_1797576075.pdf",
+    "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/gazette-content/I-II%20A%20(T)%202026.12.11%20PRESS_1798614396.pdf"
+  },
+  "data": {
+    "week": "2026-12-11",
+    "section": "vacancies",
+    "page": 4,
+    "number": "2519",
+    "closes": "2027-01-11"
+  },
+  "alert": false
+}

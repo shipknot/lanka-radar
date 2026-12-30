@@ -1111,6 +1111,46 @@
         "weekly-2520-d891b65f",
         "weekly-2520-8adf450b"
       ]
+    },
+    "2026-12-11": {
+      "file": "gazette-content/Gazette I-II(A) (E) - (11.12.2026) - Press Passed_1798614361.pdf",
+      "reader": 2,
+      "number": "2519",
+      "notices": [
+        {
+          "section": "vacancies",
+          "title": "Recruitment (Open) to Post in Grade III of the Primary Skilled Service Category - 2026",
+          "page": 4,
+          "issuer": "Ministry of Justice and National Integration",
+          "closes": "2027-01-11"
+        },
+        {
+          "section": "vacancies",
+          "title": "Recruitment to the post of Registrar General of Companies",
+          "page": 11,
+          "issuer": "Department of the Registrar of Companies",
+          "closes": "2027-01-11"
+        },
+        {
+          "section": "vacancies",
+          "title": "Recruitment for the Post of Ayurveda Commissioner in North Western Provincial Council Public Service",
+          "page": 16,
+          "closes": "2027-01-08"
+        },
+        {
+          "section": "exams",
+          "title": "Common Competitive Examination for the Recruitment to Grade III posts in Sri Lanka Education Administrative Service, Sri Lanka Administrative Service, Sri Lanka Agricultural Service, Sri Lanka Planning Service, Sri Lanka Accountants Service, Sri Lanka Engineering Service, Sri Lanka Architects' Service and Sri Lanka Scientific Service - 2026",
+          "page": 22,
+          "issuer": "Amendment",
+          "closes": "2026-12-18"
+        }
+      ],
+      "items": [
+        "weekly-2519-1ecceea9",
+        "weekly-2519-54c98908",
+        "weekly-2519-6f00733c",
+        "weekly-2519-adc8fb87"
+      ]
     }
   }
 }
