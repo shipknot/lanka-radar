@@ -5201,9 +5201,12 @@
   },
   "2518/11": {
     "files": {
-      "ta": "extra-gazette-content/PG 8212 (T)_1797921778.pdf"
+      "ta": "extra-gazette-content/PG 8212 (T)_1797921778.pdf",
+      "si": "extra-gazette-content/PG 8212 - Filling Vacancy - IV-B - (S) 66A(1)(b)_1798621645.pdf",
+      "en": "extra-gazette-content/PG 8212 (E)  IV (B) Filling of a Vacancy 66A(1) (b)_1798621653.pdf"
     },
-    "reader": 6,
+    "reader": 7,
+    "title_en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE CHAVAKACHCHERI PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
     "title_ta": "(262 ஆம் அத்தியாயமான) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் சாவகச்சேரி பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
   },
   "2517/59": {
@@ -5382,9 +5385,25 @@
   "2518/08": {
     "files": {
       "si": "extra-gazette-content/PG 8216 (S)_1798545162.pdf",
-      "en": "extra-gazette-content/PG 8216 (E)_1798545174.pdf"
+      "en": "extra-gazette-content/PG 8216 (E)_1798545174.pdf",
+      "ta": "extra-gazette-content/PG 8216 (T)_1798621671.pdf"
     },
     "reader": 7,
-    "title_en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MUTUR PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
+    "title_en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE MUTUR PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
+    "title_ta": "(262 ஆம் அத்தியாயமான) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் மூதூர் பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
+  },
+  "2519/42": {
+    "files": {
+      "en": "extra-gazette-content/G 48835 (E)_1798621587.pdf"
+    },
+    "reader": 7,
+    "title_en": "DEBT RECOVERY (SPECIAL PROVISIONS) ACT Notification under Section 30"
+  },
+  "2519/41": {
+    "files": {
+      "en": "extra-gazette-content/G 48686 (E)_1798621554.pdf"
+    },
+    "reader": 7,
+    "title_en": "CIVIL PROCEDURE CODE Notification under Section 192"
   }
 }

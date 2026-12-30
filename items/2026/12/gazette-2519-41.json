@@ -1,0 +1,26 @@
+{
+  "id": "gazette-2519-41",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Central Bank of Sri Lanka",
+  "headline": {
+    "en": "CIVIL PROCEDURE CODE Notification under Section 192",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-12-18",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048686%20(E)_1798621554.pdf"
+  },
+  "data": {
+    "number": "2519/41",
+    "group": "prices-taxes",
+    "languages": [
+      "en"
+    ],
+    "title": "CIVIL PROCEDURE CODE Notification under Section 192"
+  },
+  "alert": true
+}
