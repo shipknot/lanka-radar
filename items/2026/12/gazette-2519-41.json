@@ -12,13 +12,15 @@
   "effective": null,
   "links": {
     "page": "https://documents.gov.lk/web/extra_gazettes",
-    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048686%20(E)_1798621554.pdf"
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048686%20(E)_1798621554.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048686%20(S)_1798631883.pdf"
   },
   "data": {
     "number": "2519/41",
     "group": "prices-taxes",
     "languages": [
-      "en"
+      "en",
+      "si"
     ],
     "title": "CIVIL PROCEDURE CODE Notification under Section 192"
   },

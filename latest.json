@@ -275,13 +275,15 @@
       "effective": null,
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048835%20(E)_1798621587.pdf"
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048835%20(E)_1798621587.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048835%20(S)_1798631897.pdf"
       },
       "data": {
         "number": "2519/42",
         "group": "prices-taxes",
         "languages": [
-          "en"
+          "en",
+          "si"
         ],
         "title": "DEBT RECOVERY (SPECIAL PROVISIONS) ACT Notification under Section 30"
       },
@@ -301,13 +303,15 @@
       "effective": null,
       "links": {
         "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048686%20(E)_1798621554.pdf"
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048686%20(E)_1798621554.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048686%20(S)_1798631883.pdf"
       },
       "data": {
         "number": "2519/41",
         "group": "prices-taxes",
         "languages": [
-          "en"
+          "en",
+          "si"
         ],
         "title": "CIVIL PROCEDURE CODE Notification under Section 192"
       },
@@ -364,6 +368,34 @@
           "en"
         ],
         "title": "PUBLIC UTILITIES COMMISSION OF SRI LANKA Publishing of Revised Expenditure Budget - 2026"
+      },
+      "alert": true
+    },
+    {
+      "id": "gazette-2519-33",
+      "source": "gazettes",
+      "topic": "gazettes",
+      "issuer": "Election Commission",
+      "headline": {
+        "en": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Batticaloa Municipal Council",
+        "ta": null
+      },
+      "keyNumbers": [],
+      "published": "2026-12-17",
+      "effective": null,
+      "links": {
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208238%20(E)_1798631944.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208238%20(S)_1798631936.pdf"
+      },
+      "data": {
+        "number": "2519/33",
+        "group": "elections",
+        "languages": [
+          "en",
+          "si"
+        ],
+        "title": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Batticaloa Municipal Council"
       },
       "alert": true
     },
@@ -6403,36 +6435,6 @@
       },
       "data": {
         "number": "2510/75",
-        "group": "elections",
-        "languages": [
-          "en",
-          "si",
-          "ta"
-        ],
-        "title": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE VENGALACHEDDIKULAM PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)"
-      },
-      "alert": true
-    },
-    {
-      "id": "gazette-2510-74",
-      "source": "gazettes",
-      "topic": "gazettes",
-      "issuer": "Election Commission",
-      "headline": {
-        "en": "FILLING OF A VACANCY IN THE OFFICE OF MEMBER OF THE VENGALACHEDDIKULAM PRADESHIYA SABHA UNDER SECTION 66A(1)(b) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262)",
-        "ta": "(262 ஆம் அத்தியாயம்) உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் 66அ(1)(ஆ) ஆம் பிரிவின் கீழ் வெங்கலச்செட்டிகுளம் பிரதேச சபையின் உறுப்பினர் ஒருவரின் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
-      },
-      "keyNumbers": [],
-      "published": "2026-10-15",
-      "effective": null,
-      "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes",
-        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208081%20(E)_1792743642.pdf",
-        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208081%20(S)_1793357366.pdf",
-        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208081%20(T)_1793089015.pdf"
-      },
-      "data": {
-        "number": "2510/74",
         "group": "elections",
         "languages": [
           "en",

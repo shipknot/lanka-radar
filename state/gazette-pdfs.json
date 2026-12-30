@@ -5394,6 +5394,7 @@
   },
   "2519/42": {
     "files": {
+      "si": "extra-gazette-content/G 48835 (S)_1798631897.pdf",
       "en": "extra-gazette-content/G 48835 (E)_1798621587.pdf"
     },
     "reader": 7,
@@ -5401,9 +5402,18 @@
   },
   "2519/41": {
     "files": {
+      "si": "extra-gazette-content/G 48686 (S)_1798631883.pdf",
       "en": "extra-gazette-content/G 48686 (E)_1798621554.pdf"
     },
     "reader": 7,
     "title_en": "CIVIL PROCEDURE CODE Notification under Section 192"
+  },
+  "2519/33": {
+    "files": {
+      "si": "extra-gazette-content/PG 8238 (S)_1798631936.pdf",
+      "en": "extra-gazette-content/PG 8238 (E)_1798631944.pdf"
+    },
+    "reader": 7,
+    "title_en": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Batticaloa Municipal Council"
   }
 }

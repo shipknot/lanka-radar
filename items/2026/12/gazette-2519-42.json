@@ -12,13 +12,15 @@
   "effective": null,
   "links": {
     "page": "https://documents.gov.lk/web/extra_gazettes",
-    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048835%20(E)_1798621587.pdf"
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048835%20(E)_1798621587.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/G%2048835%20(S)_1798631897.pdf"
   },
   "data": {
     "number": "2519/42",
     "group": "prices-taxes",
     "languages": [
-      "en"
+      "en",
+      "si"
     ],
     "title": "DEBT RECOVERY (SPECIAL PROVISIONS) ACT Notification under Section 30"
   },

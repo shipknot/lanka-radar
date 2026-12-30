@@ -1,0 +1,28 @@
+{
+  "id": "gazette-2519-33",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Election Commission",
+  "headline": {
+    "en": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Batticaloa Municipal Council",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2026-12-17",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes",
+    "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208238%20(E)_1798631944.pdf",
+    "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208238%20(S)_1798631936.pdf"
+  },
+  "data": {
+    "number": "2519/33",
+    "group": "elections",
+    "languages": [
+      "en",
+      "si"
+    ],
+    "title": "NOTICE UNDER SECTION 10A(1)(a) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) Batticaloa Municipal Council"
+  },
+  "alert": true
+}
