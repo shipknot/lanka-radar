@@ -9,18 +9,26 @@
       "issuer": "Election Commission",
       "headline": {
         "en": "Election Commission - Filling of a Vacancy in the Office of Mayor of the Kaduwela Muncipal Council under Section 66 (B) 2",
-        "ta": null
+        "ta": "2017 ஆம் ஆண்டின் 16 ஆம் இலக்க, உள்ளூர் அதிகார சபைகள் தேர்தல்கள் (திருத்தச்) சட்டத்தினால் திருத்தப்பட்ட உள்ளூர் அதிகார சபைகள் தேர்தல்கள் கட்டளைச் சட்டத்தின் (262 ஆம் அத்தியாயம்) 66ஆ(2) என்னும் பிரிவின் கீழ் கடுவெல மாநகர சபையின் மாநகர முதல்வர் பதவியிலான வெற்றிடத்தை நிரப்புதல்"
       },
       "keyNumbers": [],
       "published": "2027-01-01",
       "effective": null,
       "links": {
-        "page": "https://documents.gov.lk/web/extra_gazettes"
+        "page": "https://documents.gov.lk/web/extra_gazettes",
+        "pdf_en": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208280%20(E)_1798867445.pdf",
+        "pdf_si": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208280%20(S)_1798867419.pdf",
+        "pdf_ta": "https://documents.gov.lk/api/content-file-proxy?file=/extra-gazette-content/PG%208280%20%20(T)%20IV(B)%20%202017%20%C3%A0%C2%AE%C2%86%C3%A0%C2%AE%C2%AE%C3%A0%C2%AF%C2%8D%20%C3%A0%C2%AE%C2%86%C3%A0%C2%AE%C2%A3%C3%A0%C2%AF%C2%8D%C3%A0%C2%AE%C2%9F%C3%A0%C2%AE%C2%BF%C3%A0%C2%AE%C2%A9%C3%A0%C2%AF%C2%8D%20(2)_1798867467.pdf"
       },
       "data": {
         "number": "2521/47",
         "group": "elections",
-        "languages": []
+        "languages": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "title": "FILLING OF A VACANCY IN THE OFFICE OF MAYOR OF THE KADUWELA MUNICIPAL COUNCIL UNDER SECTION 66B(2) OF THE LOCAL AUTHORITIES ELECTIONS ORDINANCE (CHAPTER 262) AS AMENDED BY LOCAL AUTHORITIES ELECTION (AMENDMENT) ACT, No. 16 of 2017"
       },
       "alert": true
     }
