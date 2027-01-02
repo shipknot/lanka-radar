@@ -1,0 +1,22 @@
+{
+  "id": "gazette-2521-47",
+  "source": "gazettes",
+  "topic": "gazettes",
+  "issuer": "Election Commission",
+  "headline": {
+    "en": "Election Commission - Filling of a Vacancy in the Office of Mayor of the Kaduwela Muncipal Council under Section 66 (B) 2",
+    "ta": null
+  },
+  "keyNumbers": [],
+  "published": "2027-01-01",
+  "effective": null,
+  "links": {
+    "page": "https://documents.gov.lk/web/extra_gazettes"
+  },
+  "data": {
+    "number": "2521/47",
+    "group": "elections",
+    "languages": []
+  },
+  "alert": true
+}
